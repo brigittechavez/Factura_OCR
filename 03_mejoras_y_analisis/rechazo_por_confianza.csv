@@ -1,0 +1,61 @@
+motor,regla,umbral,aceptadas_pct,exactas_entre_aceptadas_pct,errores_que_pasan_pct
+easyocr,solo confianza,0.0,100.0,83.8,16.2
+easyocr,solo confianza,0.5,92.5,88.4,10.8
+easyocr,solo confianza,0.7,76.5,88.9,8.5
+easyocr,solo confianza,0.8,54.5,95.4,2.5
+easyocr,solo confianza,0.9,32.8,98.5,0.5
+easyocr,solo confianza,0.95,22.2,98.9,0.2
+easyocr,confianza + formato,0.0,95.0,88.2,11.2
+easyocr,confianza + formato,0.5,92.5,88.4,10.8
+easyocr,confianza + formato,0.7,76.5,88.9,8.5
+easyocr,confianza + formato,0.8,54.5,95.4,2.5
+easyocr,confianza + formato,0.9,32.8,98.5,0.5
+easyocr,confianza + formato,0.95,22.2,98.9,0.2
+paddleocr,solo confianza,0.0,100.0,94.5,5.5
+paddleocr,solo confianza,0.5,95.0,99.5,0.5
+paddleocr,solo confianza,0.7,95.0,99.5,0.5
+paddleocr,solo confianza,0.8,95.0,99.5,0.5
+paddleocr,solo confianza,0.9,95.0,99.5,0.5
+paddleocr,solo confianza,0.95,94.5,99.5,0.5
+paddleocr,confianza + formato,0.0,95.0,99.5,0.5
+paddleocr,confianza + formato,0.5,95.0,99.5,0.5
+paddleocr,confianza + formato,0.7,95.0,99.5,0.5
+paddleocr,confianza + formato,0.8,95.0,99.5,0.5
+paddleocr,confianza + formato,0.9,95.0,99.5,0.5
+paddleocr,confianza + formato,0.95,94.5,99.5,0.5
+rapidocr,solo confianza,0.0,100.0,83.0,17.0
+rapidocr,solo confianza,0.5,94.8,87.6,11.8
+rapidocr,solo confianza,0.7,94.2,87.5,11.8
+rapidocr,solo confianza,0.8,61.8,89.9,6.2
+rapidocr,solo confianza,0.9,13.2,96.2,0.5
+rapidocr,solo confianza,0.95,0.0,,0.0
+rapidocr,confianza + formato,0.0,90.2,90.6,8.5
+rapidocr,confianza + formato,0.5,90.2,90.6,8.5
+rapidocr,confianza + formato,0.7,89.8,90.5,8.5
+rapidocr,confianza + formato,0.8,60.5,90.9,5.5
+rapidocr,confianza + formato,0.9,13.2,96.2,0.5
+rapidocr,confianza + formato,0.95,0.0,,0.0
+tesseract,solo confianza,0.0,100.0,94.2,5.8
+tesseract,solo confianza,0.5,95.0,99.2,0.8
+tesseract,solo confianza,0.7,94.8,99.2,0.8
+tesseract,solo confianza,0.8,94.2,99.2,0.8
+tesseract,solo confianza,0.9,85.2,99.4,0.5
+tesseract,solo confianza,0.95,32.2,100.0,0.0
+tesseract,confianza + formato,0.0,95.0,99.2,0.8
+tesseract,confianza + formato,0.5,95.0,99.2,0.8
+tesseract,confianza + formato,0.7,94.8,99.2,0.8
+tesseract,confianza + formato,0.8,94.2,99.2,0.8
+tesseract,confianza + formato,0.9,85.2,99.4,0.5
+tesseract,confianza + formato,0.95,32.2,100.0,0.0
+votacion,solo confianza,0.0,100.0,94.2,5.8
+votacion,solo confianza,0.5,95.0,99.2,0.8
+votacion,solo confianza,0.7,95.0,99.2,0.8
+votacion,solo confianza,0.8,93.5,99.2,0.8
+votacion,solo confianza,0.9,49.2,98.5,0.8
+votacion,solo confianza,0.95,17.5,100.0,0.0
+votacion,confianza + formato,0.0,95.0,99.2,0.8
+votacion,confianza + formato,0.5,95.0,99.2,0.8
+votacion,confianza + formato,0.7,95.0,99.2,0.8
+votacion,confianza + formato,0.8,93.5,99.2,0.8
+votacion,confianza + formato,0.9,49.2,98.5,0.8
+votacion,confianza + formato,0.95,17.5,100.0,0.0

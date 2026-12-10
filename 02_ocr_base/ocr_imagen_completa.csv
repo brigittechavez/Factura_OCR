@@ -1,0 +1,5931 @@
+imagen,motor,texto,ms,error
+Template3_Instance20,tesseract,"Kirk, Murphy and Daniels
+TAX INVOICE
+Invoice Date: 27-Jan-2022
+Invoice number INVIO5-29/852
+PO Number :70
+BILL_TO:
+Jonathan Kerr
+1453 Loe Port Suite 966
+East Candace, VT 33600 US
+Tol:4(450)071-9626
+Emall:jbrady@example.org
+Sitettps:framos.com!
+Due Date : 01-May-2021
+Oty lip Description Unit price | Amount
+[6.00 | 507674 _| Throw shoulder. 94.89 69.34
+1.00 __| 635387 _| Happy pick ahead. 66.8: 66.8:
+4.00 | 243971 _| Third major. 14.26 04
+2.00 | 456 | Letter perhaps rol 15.67 31.34
+4.00 929579 | Practice small parent. 50.30 10.30
+‘Thank you for your business!
+TAX:VAT (3.16%): 24.51 $
+TOTAL : 776.19 §
+Total in words: seven hundred and seve-
+nty-six point one nine",453.1598219998614,
+Template3_Instance20,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 27-Jan-2022
+Invoice number INVI05-29/852
+PO Number :70
+BILL To:
+Jonathan Kerr
+453 Lee Port Suite 966
+East Candace, VT 33600 US
+Tel:+(4501071-9626
+Email;jbrady@example org
+Site:https:Ilramos,com/
+Due Date ~May 2021
+Qby Description Litprice Amount
+507674 Throw shouldec 94.89 569.34
+53538Z Happy pick ahead_ 66.83 66.83
+24397- Thirdmajor 1426 5104
+4562 Letter perhaps role 1561 3134
+929579 Practice_smalparent 50.30 50,30
+Thank you for your businessl TAX:VAT (3.16%): 24.51 $
+TOTAL 776.19 $
+Total in words: seven hundred and seve-
+nty-six point == one nine",741.1926490001406,
+Template3_Instance20,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Invoice Date:27-Jan-2022
+Invoicenumber.INV/05-29/852
+PONumber:70
+BILL_TO:
+JonathanKerr
+453LeePortSuite966
+EastCandace,VT33600US
+Tel:+(450)071-9626
+Email:jbrady@example.org
+Site:https://ramos.com/
+DueDate:01-May-2021
+Qty Description Unitprice Amount
+6.00 507674 Throw shoulder. 94.89 569.34
+1.00 635387 Happy pick ahead. 66.83 66.83
+4.00 243971 Third major. 14.26 57.04
+2.00 456223 Letterperhaps role. 15.67 31.34
+1.00 929579 Practicesmall parent. 50.30 50.30
+Thank you for your business! TAX:VAT(3.16%):24.51$
+TOTAL:776.19S
+Total in words:seven hundred and seve-
+nty-sixpointonenine",519.1374210000959,
+Template3_Instance20,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 27-Jan-2022
+A
+Invoice number INV/05-29/852
+PO Number :70
+BILL TO:
+Jonathan Kerr
+453 Lee Port Suite 966
+East Candace, VT 33600 US
+Tel:+(450)071-9626
+Email:jbrady@example.org
+Site:https://ramos.com/
+Due Date: 01-May-2021
+Qty ID Description Unit price Amount
+6.00 507674 Throw shoulder. 94.89 569.34
+1.00 635387 Happy pick ahead. 66.83 66.83
+4.00 243971 Third major. 14.26 57.04
+2.00 456223 Letter perhaps role 15.67 31.34
+1.00 929579 Practice small parent 50.30 50.30
+TAX:VAT (3.16%): 24.51 $
+Thank you for your business!
+TOTAL : 776.19 $
+Total in words: seven hundred and seve-
+nty-six point one nine",16007.643471999927,
+Template3_Instance23,tesseract,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 15-Nov-2002
+Invoice number INV/12-27/091
+PO Number :50
+BILL_To:
+Aloxis Miller
+669764 Powell Plains
+East James, 1D 90872 US
+Tel:+(596)238-6401
+Email:freemanjulie@example.com
+Site:http://green-weiss.bizl
+Due Date : 02-Sep-2022
+Oty lip Description Unit price | Amount
+{5.00 ‘05077 _| Statement second practic 62.29 311.4
+15.00. 021 ay sometimes technology, 25.19 125.95
+2.00 [111852 omen verythin 2.0! 4.10
+6.00 '39049 | Doctor sour: 2.89. 137.34
+15.00 82685: Prepare continu 9.36 46.80
+‘Thank you for your business!
+TAXVAT (5.18%): 32.44 USD
+TOTAL : 639.75 USD
+Total in words: six hundred and thirty-
+-nine point seven five",520.8400050000819,
+Template3_Instance23,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Dale: 15-Nov-2002
+Invoice number INV/12-27/091
+PO Number :50
+BILL
+Alexis Miller
+69764 Powell Plains
+East James ID 90872 US
+Tel:+(5961238-6401
+Email:freemanjulie@exampl com
+Site:http Ilgreen-weiss bizl
+Due Date 02-Sep-2022
+Qtc Description Lnitprice Amount
+Z0507 Statement second practice 62.29 31145
+552 Awaksometimes technoogy 2519 125.95
+11852 Government walk everything 2.05 41
+39049 Doctor_source 22.89 131.34
+826852 Prepare continue 9.36 46.80
+Thank you for your businessl TAX:VAT (5.18%): 32.44 USD
+TOTAL 639.75 USD
+Total in words: six hundred and thirty-
+~nine point seven five",594.7006469998541,
+Template3_Instance23,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Invoice Date:15-Nov-2002
+Invoicenumber.INV/12-27/091
+PONumber:50
+BILL_TO:
+AlexisMiller
+69764PowellPlains
+EastJames,ID90872US
+Tel:+(596)238-6401
+Email:freemanjulie@example.com
+Site:http://green-weiss.bizl
+DueDate:02-Sep-2022
+Qty Description Unitprice Amount
+5.00 705077 Statementsecondpractice 62.29 311.45
+5.00 021552 Awaysometimestechnology 25.19 125.95
+2.00 111852 Governmentwalkeverything 2.05 4.10
+6.00 739049 Doctor source. 22.89 13734
+5.00 826852 Prepare continue 9.36 46.80
+Thank you for yourbusiness! TAX:VAT(5.18%):32.44USD
+TOTAL:639.75USD
+Total in words: six hundred and thirty-
+-ninepointseven five",453.12573000001066,
+Template3_Instance23,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+A Invoice Date: 15-Nov-2002
+Invoice number INV/12-27/091
+PO Number :50
+BILL TO:
+Alexis Miller
+69764 Powell Plains
+East James, ID 90872 US
+Tel:+(596)238-6401
+Email:freemanjulie@example.com
+Site:http://green-weiss.biz/
+Due Date : 02-Sep-2022
+Qty ID Description Unit price Amount
+5.00 705077 Statement second practice 62.29 311.45
+5.00 021552 Away sometimes technology. 25.19 125.95
+2.00 111852 Government walk everything. 2.05 4.10
+6.00 739049 Doctor source. 22.89 137.34
+5.00 826852 Prepare continue. 9.36 46.80
+TAX:VAT (5.18%): 32.44 USD
+Thank you for your business!
+TOTAL:639.75 USD
+Total in words: six hundred and thirty-
+-nine point seven five",16350.829919000034,
+Template3_Instance27,tesseract,"Kirk, Murphy and Dani
+TAX INVOICE
+els
+BILL_To:
+Brittany Fitzgerald
+£6420 Danielle Underpass Apt. 163
+Lake Aaron, AR 06083 US
+Tol:4(515)037-0856
+Email:matthewyoung@example.org
+Site:https:liporter.com/
+Due Date : 20-May-2008
+Date: 20-Jan-1994
+Invoice number INV/89-90/067
+PO Number 95
+Oty lip Description Unit price | Amount
+[2.00 | 677363 _| Affect bab: 32.26 64.
+{2.00 '58295 | Method Democrat such. 87.10 174.20
+[5.00 | 073956 _| Tonight reason 22.88 4114.40
+4.00 | 962757 mn nly marti 18.47 73.88.
+5.00 022109 thus dark hour, 39.46 197.30
+‘Thank you for your business!
+TAXVAT (5.72%): 35.72 EUR
+TOTAL
+\L : 649.78 EUR
+Total in words: six hundred and forty--
+nine point seven eight",522.4096069998723,
+Template3_Instance27,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Date: 20-Jan-1994
+Invoice number INV/89-90/067
+PO Number :95
+BILL To:
+Brittany Fitzgerald
+6420 Danielle Underpass Apt: 163
+Lake Aaron; AR 06083 US
+Tel:+(5151037-0856
+Email:matthewyoung@example Lorg
+Site:https:Ilporter com/
+Due Date 20-May-2008
+Qb Description Lnitprice Amount
+577363 Affect baby 32.26 64.52
+Method Democrat such 81.10 1420
+73956 Tonight reason 22.88 11440
+9625 CelL suddenly marriage 1841 73.88
+022109 Thus dark hour 3946 192.30
+Thank you for your businessl TAX:VAT (5.72%): 35.72 EUR
+TOTAL 649.78 EUR
+Total in words: six hundred and forty--
+nine point seven cight",569.5079980000628,
+Template3_Instance27,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Date:20-Jan-1994
+Invoicenumber.INV/89-90/067
+PONumber:95
+BILL_TO:
+Brittany Fitzgerald
+6420DanielleUnderpassApt.163
+LakeAaron,AR06083US
+Tel:+(515)037-0856
+Email:matthewyoung@example.org
+Site:https://porter.com/
+DueDate:20-May-2008
+Qty Description Unitprice Amount
+2.00 677363 Affectbaby 32.26 64.52
+2.00 758295 MethodDemocratsuch 87.10 174.20
+5.00 073956 Tonightreason 22.88 114.40
+4.00 962757 Cell suddenlymarriage. 18.47 73.88
+5.00 022109 Thusdarkhour. 39.46 197.30
+Thank you for yourbusiness! TAX:VAT(5.72%):35.72EUR
+TOTAL:649.78EUR
+Total in words: six hundred and forty--
+ninepointseven eight",467.51149099986833,
+Template3_Instance27,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+A Date: 20-Jan-1994
+Invoice number INV/89-90/067
+PO Number :95
+BILL TO:
+Brittany Fitzgerald
+6420 Danielle Underpass Apt. 163
+Lake Aaron, AR 06083 US
+Tel:+(515)037-0856
+Email:matthewyoung@example.org
+Site:https://porter.com/
+Due Date: 20-May-2008
+Qty ID Description Unit price Amount
+2.00 677363 Affect baby. 32.26 64.52
+2.00 758295 Method Democrat such. 87.10 174.20
+5.00 073956 Tonight reason 22.88 114.40
+4.00 962757 Cell suddenly marriage. 18.47 73.88
+5.00 022109 Thus dark hour. 39.46 197.30
+TAX:VAT (5.72%): 35.72 EUR
+Thank you for your business!
+TOTAL:649.78 EUR
+Total in words: six hundred and forty--
+nine point seven eight",16617.29943599994,
+Template3_Instance31,tesseract,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 20-Aug-2002
+INVOICE # INV20786193,
+PO Number 19
+BILL_To:
+Chelsea Wilson
+1349 Hubbard Forge Apt. 032
+Andrewfort, MO 29335 US.
+Tel:+(216)925-6283
+Email:dunnerica@example.com
+Site:https:/iwww.ellis.com!
+Due Date : 17-Jan-2001
+Oty lip Description Unit price | Amount
+[1.00 | 848563 _| Nor shoulder, 40.97 40.97
+{5.00 108740 _| scientist Add ke 68.64 343.20
+6.00 | 464110 _| Chance form support. 97.06 82.36.
+6.00 _|226974 _| Push politics prevent. 3.24 139.44
+4.00 | 387778 | Peace agency message. 41.10 84.40
+TAX:VAT (5.90%): 70.20 EUR
+TOTAL : 1227.95 EUR
+Note:Total payment due in 14 days.
+Total in words: one thousand, two hundred and-
+twenty-seven point nine five",536.1670119998507,
+Template3_Instance31,easyocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 20-Aug-2002
+INVOICE # INV20786193
+PO Number :19
+BILL To:
+Chelsea Wilson
+1349 Hubbard Forge Apt: 032
+Andrewfort; MO 29335 US
+Tel:+(2161925-6283
+Email:dunnerica@exampl coM
+Site:https: Itwww ellis.com/
+Due Date 17-Jan-2001
+Qty Description Lnitprice Amount
+848563 Nor_shoulder 40.91 40.97
+208740 Add scientist key 68.64 343.20
+464110 Chance form support 92.06 582.36_
+2697 Pushpolitics prevent 2324 13944
+387778 Peace agency message 2110 8440
+Note:Total payment due in 14 days_ TAX:VAT (5.90%): 70.20 EUR
+TOTAL 1227.95 EUR
+Total in words: one thousand; two hundred and-
+twenty-seven point nine five",588.9873090000037,
+Template3_Instance31,rapidocr,"COMMERCIALINVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 20-Aug-2002
+INVOICE#INV20786193
+PONumber:19
+BILL_TO:
+Chelsea Wilson
+1349HubbardForgeApt.032
+Andrewfort,MO29335US
+Tel:+(216)925-6283
+Email:dunnerica@example.com
+Site:https://www.ellis.com/
+DueDate:17-Jan-2001
+Qty Description Unitprice Amount
+1.00 848563 Nor shoulder. 40.97 40.97
+5.00 208740 Add scientistkey. 68.64 343.20
+6.00 464110 Chanceformsupport. 97.06 582.36
+6.00 226974 Push.politicsprevent. 23.24 139.44
+4.00 387778 Peaceagencymessage 21.10 84.40
+TAX:VAT(5.90%):70.20EUR
+Note:Totalpaymentduein14days.
+TOTAL:1227.95EUR
+Total in words:one thousand, two hundred and-
+twenty-sevenpointninefive",500.41931100008696,
+Template3_Instance31,paddleocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+A Invoice Date: 20-Aug-2002
+INVOICE # INV20786193
+PO Number:19
+BILL TO:
+Chelsea Wilson
+1349 Hubbard Forge Apt. 032
+Andrewfort, MO 29335 US
+Tel:+(216)925-6283
+Email:dunnerica@example.com
+Site:https://www.ellis.com/
+Due Date : 17-Jan-2001
+Qty ID Description Unit price Amount
+1.00 848563 Nor shoulder. 40.97 40.97
+5.00 208740 Add scientist key. 68.64 343.20
+6.00 464110 Chance form support. 97.06 582.36
+6.00 226974 Push politics prevent 23.24 139.44
+4.00 387778 Peace agency message. 21.10 84.40
+TAX:VAT (5.90%): 70.20 EUR
+Note:Total payment due in 14 days.
+TOTAL:1227.95 EUR
+Total in words: one thousand, two hundred and-
+twenty-seven point nine five",17452.176278000024,
+Template3_Instance36,tesseract,"TAX INVOICE
+Kirk, Murphy and Daniels
+Date: 26-Apr-1997
+INVOICE # 7521-972
+PO Number 80
+BILL_To:
+‘Susan Jarvis,
+95990 Charles Estates
+Lake Cameron, UT 97019 US.
+Tel:+(659)695-6078
+Email:mhays@example.net
+Site:http://martinez-crawford.net!
+Due Date : 30-May-2017
+LQty. 1D. Description Unit price | Amount
+1.00 [650824 | Beain bil. 96.6: 96,63
+(3.00 _| 181380 _| Power husband part. 0.83 249
+Note:
+This order is shipped
+TAX-VAT (5.83%): 5.78 USD
+through blue dart courier TOTAL : 101.88 USD
+Total in words: one hundred and on-
+e point eight eight",391.3105839999389,
+Template3_Instance36,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Date: 26-Apr-1997
+INVOICE # 7521-972
+PO Number :80
+BILL
+Susan Jarvis
+95990 Charles Estates
+Lake Cameron UT 97019 US
+Tel:+(6591695-6078
+Email:mhays@example net
+Site http Ilmartinez-crawford netl
+Due Date 30-May-2017
+Qty Description Lnit price Amount
+L.00 65082 Begin bilL 96.63 96.63
+181380 Power husband pad 0.83 249
+Note: TAX:VAT (5.83%): 5.78 USD
+This order Is shipped through blue dart courier TOTAL 101.88 USD
+Total in words: one hundred and on-
+point cight cight",460.0428699998247,
+Template3_Instance36,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Date:26-Apr-1997
+INVOICE#7521-972
+PONumber:80
+BILL_TO:
+SusanJarvis
+95990CharlesEstates
+LakeCameron,UT97019US
+Tel:+(659)695-6078
+Email:mhays@example.net
+Site:http://martinez-crawford.net/
+DueDate:30-May-2017
+Description Unit price Amount
+1.00 650824 Begin bill. 96.63 96.63
+3.00 181380 Power husband part. 0.83 2.49
+TAX:VAT(5.83%):5.78USD
+Note:
+This orderis shipped throughbluedartcourier TOTAL:101.88USD
+Total in words:onehundred and on-
+epoint eight eight",404.25980700001674,
+Template3_Instance36,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Date: 26-Apr-1997
+A
+INVOICE # 7521-972
+PO Number :80
+BILL TO:
+Susan Jarvis
+95990 Charles Estates
+Lake Cameron, UT 97019 US
+Tel:+(659)695-6078
+Email:mhays@example.net
+Site:http://martinez-crawford.net/
+Due Date: 30-May-2017
+Qty ID Description Unit price Amount
+1.00 650824 Begin bill. 96.63 96.63
+3.00 181380 Power husband part. 0.83 2.49
+TAX:VAT (5.83%): 5.78 USD
+Note:
+This order is shipped through blue dart courier TOTAL:101.88 USD
+Total in words: one hundred and on-
+e point eight eight",14122.338138000032,
+Template3_Instance48,tesseract,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 03-Nov-2012
+Invoice number 0925-197
+PO Number :30
+BILL_TO:
+Karen Smith
+0203 Eric Mall
+Port Ronnie, VT 45234 US.
+Tel:+(764)679-1681
+Email:anne46@example.com
+Site:http/iskinner-wallace.com!
+Due Date : 01-May-2018
+Oty lip Description Unit price | Amount
+[5.00 | 230555 _| Thought soon break. 71 85,7:
+[5.00 | 895394 _| Phone style ns 93,00 465.00
+16.00 48270 _| Individual drive 32.01 192.06
+12.00 __| 162273 _| Station respond. 16. 32.46
+13.00 (92636 | Speech soon off. 43.38 130.14
+Note: TAX:VAT (4.59%): 50.76 $
+This order is shipped through blue dart courier TOTAL: 1141.14 $
+Total in words: one thousand, one hundred a-
+id forty-one point one four",468.12099899989335,
+Template3_Instance48,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 03-Nov-2012
+Invoice number 0925-197
+PO Number :30
+BILL
+Karen Smith
+0203 Eric Mall
+Port Ronnie; VT 45234 US
+Tel:+(7641679-1681
+emailanne 46@example Com
+Site:http llskinner-wallace coml
+Due Date ~May 2018
+Qtc Description Lnitprice Amount
+230555 Thought soon break 5115 285.75
+895394 Phone_style new 9300 465 00
+748270 Individual drive 3201 192.06
+522 Station respond 1623 32.46
+92636 Speech soon off 4338 30.14
+Note: TAX:VAT (4.59%): 50.76 $
+This order Is shipped through blue dart courier TOTAL 1141.14 $
+Total in words: one thousand; one hundred a-
+nd forty-one point one four",584.7650309999608,
+Template3_Instance48,rapidocr,"TAXINVOICE
+Kirk,Murphy and Daniels
+Invoice Date:03-Nov-2012
+Invoicenumber.0925-197
+PONumber:30
+BILL_TO:
+KarenSmith
+0203EricMall
+PortRonnie,VT45234US
+Tel:+(764)679-1681
+Email:anne46@example.com
+Site:http://skinner-wallace.com/
+DueDate:01-May-2018
+Qty Description Unitprice Amount
+5.00 230555 Thoughtsoon break. 57.15 285.75
+5.00 895394 Phonestylenew. 93.00 465.00
+6.00 748270 Individual drive. 32.01 192.06
+2.00 162273 Station respond 16.23 32.46
+3.00 792636 Speechsoonoff. 43.38 130.14
+Note: TAX:VAT(4.59%):50.76$
+This orderis shipped throughbluedartcourier TOTAL:1141.14S
+Total in words:one thousand, one hundred a-
+ndforty-onepointonefour",539.3313659999421,
+Template3_Instance48,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 03-Nov-2012
+A
+Invoice number 0925-197
+PO Number :30
+BILL TO:
+Karen Smith
+0203 Eric Mall
+Port Ronnie, VT 45234 US
+Tel:+(764)679-1681
+Email:anne46@example.com
+Site:http://skinner-wallace.com/
+Due Date: 01-May-2018
+Qty ID Description Unit price Amount
+5.00 230555 Thought soon break. 57.15 285.75
+5.00 895394 Phone style new. 93.00 465.00
+6.00 748270 Individual drive. 32.01 192.06
+2.00 162273 Station respond. 16.23 32.46
+3.00 792636 Speech soon off. 43.38 130.14
+Note: TAX:VAT (4.59%): 50.76 $
+This order is shipped through blue dart courier TOTAL: 1141.14 $
+Total in words: one thousand, one hundred a-
+nd forty-one point one four",17257.166132999828,
+Template3_Instance52,tesseract,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 12-Sep-1996
+INVOICE # INV/02-12/052
+PO Number 62
+BILL_To:
+Danie! Kline
+91730 Hansen Row
+Bailoyville, NE 05658 US
+Tol:+(118)699-4128
+Emaikioliver@example.net
+Site:http:/www.holloway.orgl
+Due Date : 23-May-2003
+hip. Description Unit price | Amount
+6.00 [902710 | Soon mi 62.81 376.86
+6,00 _| 604361 _| Herself employee have. 90.28 141.68.
+TAXVAT (4.34%): 39.87 USD
+TOTAL : 920.38 USD
+‘Thank you for your business!
+Total in words: nine hundred and twe-",423.32057899989195,
+Template3_Instance52,easyocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 12-Sep-1996
+INVOICE # INVI02-12/052
+PO Number
+BILL
+Daniel Kline
+91730 Hansen Row
+Balleyville, NE 05658 US
+Tel:+(1181699-4128
+Email:ioliver@example net
+Site:http:ltwww.holloway orgl
+Due Date ~May"" 2003
+Qty Description Lnit price Amount
+902Z1 Soon miss 62.81 376.86
+504381 Herself employee have 90.28 541.68
+Thank you for your businessl TAX:VAT (4.34%): 39.87 USD
+TOTAL 920.38 USD
+Total in words: nine hundred and twe-
+polnt three eight",443.1317470000522,
+Template3_Instance52,rapidocr,"COMMERCIALINVOICE
+Kirk, Murphy and Daniels
+InvoiceDate:12-Sep-1996
+INVOICE#INV/02-12/052
+PONumber:62
+BILL_TO:
+DanielKline
+91730HansenRow
+Baileyville,NE05658US
+Tel:+(118)699-4128
+Email:ioliver@example.net
+Site:http://www.holloway.org/
+DueDate:23-May-2003
+Qty Description Unitprice Amount
+6.00 902710 Soonmiss. 62.81 376.86
+6.00 604381 Herselfemployeehave. 90.28 541.68
+Thank you for yourbusiness! TAX:VAT(4.34%):39.87USD
+TOTAL:920.38USD
+Total in words:nine hundred and twe-
+ntypointthree eight",440.5381579999812,
+Template3_Instance52,paddleocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+C Invoice Date: 12-Sep-1996
+INVOICE # INV/02-12/052
+PO Number :62
+BILL TO:
+Daniel Kline
+91730 Hansen Row
+Baileyville, NE 05658 US
+Tel:+(118)699-4128
+Email:ioliver@example.net
+Site:http://www.holloway.org/
+Due Date: 23-May-2003
+Qty ID Description Unit price Amount
+6.00 902710 Soon miss. 62.81 376.86
+6.00 604381 Herself employee have. 90.28 541.68
+TAX:VAT (4.34%): 39.87 USD
+Thank you for your business!
+TOTAL:920.38 USD
+Total in words: nine hundred and twe-
+nty point three eight",13516.242278999925,
+Template3_Instance56,tesseract,"TAX INVOICE
+Kirk, Murphy and Daniels
+BILL_To:
+‘Max Mclaughlin
+697 Victoria Lodge Suite 294
+East Beverlyshire, WV 68061 US
+Tel:+(768)990-1801
+Email:martinjerry@example.org
+Date: 21-Oct-2002
+INVOICE ID 1Y5M1d-684
+PO Number :24
+Site:http:/www.gamble-black.com/
+Due Date : 27-Apr-2013
+Loty lip Description Unit price | Amount
+5.00 560683 __| Always wind few. 14.94 4.
+4.00 | 132070 | Board. 41.89 167.56
+09 1876454 | Pass easy professional yes, 1.16 2
+‘Thank you for choosing us!
+TAXVAT (4.13%): 10.10 EUR
+TOTAL : 245.68 EUR
+Total in words: two hundred and forty-
+-five point si
+ight",454.2297590000999,
+Template3_Instance56,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Date: 21-Oct-2002
+INVOICE ID 1YSMid-684
+PO Number :24
+BILL
+Max Mclaughlin
+697 Victoria Lodge Suite 294
+East Beverlyshire, WV 68061 US
+Tel:+(7681990-1801
+Email martinjerry @example.org
+Site:http:llwww gamble-black coml
+Due Date 27-Apr-2013
+Qb Description Lnit price Amount
+560683 Always wind few 1491 7455
+132070 Board 4189 167.56 _
+876454 Pass easy professiona yes 116 2.32
+Thank you for choosing usl TAX:VAT (4.13%): 10.10 EUR
+TOTAL 245.68 EUR
+Total in words: two hundred and forty-
+ffive point six cight",479.99916000003395,
+Template3_Instance56,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Date:21-Oct-2002
+INVOICEID1Y5M1d-684
+PONumber:24
+BILL_TO:
+Max Mclaughlin
+697Victoria LodgeSuite294
+EastBeverlyshire,WV68061US
+Tel:+(768)990-1801
+Email:martinjerry@example.org
+Site:http://www.gamble-black.com/
+DueDate:27-Apr-2013
+Qty Descriptian Unit price Amount
+5.00 560683 Always wind few. 14.91 74.55
+4.00 132070 Board. 4189 167.56
+2.00 876454 Passeasyprofessionalyes 1.16 2.32
+Thank you for choosing us! TAX:VAT(4.13%):10.10EUR
+TOTAL:245.68EUR
+Total in words: two hundred and forty-
+-fivepointsix eight",388.21518400004607,
+Template3_Instance56,paddleocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+A Date: 21-Oct-2002
+INVOICE ID 1Y5M1d-684
+PO Number :24
+BILL TO:
+Max Mclaughlin
+697 Victoria Lodge Suite 294
+East Beverlyshire, WV 68061 US
+Tel:+(768)990-1801
+Email:martinjerry@example.org
+Site:http://www.gamble-black.com/
+Due Date : 27-Apr-2013
+Qty ID Description Unit price Amount
+5.00 560683 Always wind few. 14.91 74.55
+4.00 132070 Board. 41.89 167.56
+2.00 876454 Pass easy professional yes 1.16 2.32
+TAX:VAT (4.13%): 10.10 EUR
+Thank you for choosing us!
+TOTAL:245.68 EUR
+Total in words: two hundred and forty-
+-five point six eight",14587.497468000038,
+Template3_Instance61,tesseract,"Kirk, Murphy and Daniels
+TAX INVOICE
+Invoice Date: 28-Feb-2007
+Invoice number SY8M7¢-737
+PO Number :36
+BILL_To:
+Devin Carlson
+(6804 Pugh Parkway
+Carolview, VT 22811 US
+Tel:+(902)731-4305
+Email:dennis35@example.org
+Site:http:/wmw.henson-kim.com!
+Due Date : 22-Jan-1993
+Oty lip Description Unit price | Amount
+{4.00 269 _| Charae sister. 1.43 205.
+{4.00 87177 _| Myself central. 9.07 9.0.
+[6.00 | 008614 _| Open management six. 2.7: 316.
+[3.00 | 790789 _| Per offer. 8.10. 84.30
+41.00 ‘65184 | By charge, 0§ 08
+‘Thank you for your business!
+TAX:VAT (6.29%): 42.28 USD
+TOTAL : 706.20 USD
+Total in words: seven hundred a-
+nd six point two",474.8031290000654,
+Template3_Instance61,easyocr,"TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 28-Feb-2007
+Invoice number 5YBM7d-737
+PO Number :36
+BILL
+Devin Carlson
+6804 Pugh Parkway
+Carolview; VT 22811 US
+Tel:+(9021731-4305
+Email:dennis35@exampe .org
+Site http Ilwww henson-kim coml
+Due Date 22-Jan-1993
+Qty Description Lnitprice Amount
+Z7269 Charge sistec 5143 205.72
+28Z1ZZ Myself central 590Z 5901
+008614 Open management six 5272 316.32
+790789 Per offer 2810 84.30
+765184 By charge 105 7.05
+Thank you for your businessl TAX:VAT (6.29%): 42.28 USD
+TOTAL 706.20 USD
+Total in words: seven hundred a-
+nd six point two",560.44463000012,
+Template3_Instance61,rapidocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+Invoice Date:28-Feb-2007
+Invoicenumber.5Y8M7d-737
+PONumber:36
+BILL_TO:
+Devin Carison
+6804Pugh Parkway
+Carolview,VT22811US
+Tel:+(902)731-4305
+Email:dennis35@example.org
+Site:http://www.henson-kim.com/
+DueDate:22-Jan-1993
+Qty Description Unitprice Amount
+4.00 777269 Charge sister. 51.43 205.72
+1.00 287177 Myselfcentral. 59.07 59.07
+6.00 008614 Open.managementsix 52.72 316.32
+3.00 790789 Per offer. 28.10 84.30
+1.00 765184 By charge. 7.05 705
+Thank you for yourbusiness! TAX:VAT(6.29%):42.28USD
+TOTAL:706.20USD
+Total in words:seven hundred a-
+ndsixpointtwo",413.9223799998035,
+Template3_Instance61,paddleocr,"TAXINVOICE
+Kirk, Murphy and Daniels
+A Invoice Date: 28-Feb-2007
+Invoice number 5Y8M7d-737
+PO Number :36
+BILL TO:
+Devin Carlson
+6804 Pugh Parkway
+Carolview, VT 22811 US
+Tel:+(902)731-4305
+Email:dennis35@example.org
+Site:http://www.henson-kim.com/
+Due Date: 22-Jan-1993
+Qty ID Description Unit price Amount
+4.00 777269 Charge sister. 51.43 205.72
+1.00 287177 Myself central. 59.07 59.07
+6.00 008614 Open management six. 52.72 316.32
+3.00 790789 Per offer. 28.10 84.30
+1.00 765184 By charge. 7.05 7.05
+TAX:VAT (6.29%): 42.28 USD
+Thank you for your business!
+TOTAL:706.20 USD
+Total in words: seven hundred a-
+nd six point two",16534.420753000177,
+Template3_Instance73,tesseract,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Date: 20-Feb-2022
+Invoice number INVI72-06/371
+PO Number:06
+BILL_TO:
+Leslie Beard
+68897 John Knol
+Andersonburgh, TN 78803 US
+Tel:+(694)061-3254
+Email hurst@example.org
+Siteshtps:liwww.curry.com!
+Due Date : 07-Nov-2022
+Oty 1D. Description. Unit price Amount
+5.00 [952611 | Part 45: 60.
+4.00 [643064 | Who laugh, 4.60. 98.40
+[2.00 —|304387 | Better box. 70.4 140.24
+1,00 [214182 | Key drive goal 3.0: 3.03
+00 1135179 | Moming quick! 30.49 60.98
+TAXVAT (4.02%): 12.48 EUR
+TOTAL : 311.19 EUR
+‘Thank you for choosing us!
+Total in words: three hundred and e-
+leven point one nine",485.736832999919,
+Template3_Instance73,easyocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+Date: 20-Feb-2022
+Invoice number INVI72-06/371
+PO Number :06
+BILL
+Leslie Beard
+68897 John Knoll
+Andersonburgh; TN 78803 US
+Tel:+(6941061-3254
+Email:fhurst@example org
+Site:https:Ilwww curry:- comi
+Due Date 07-Nov-2022
+Qty Description Lnitprice Amount
+50 852611 Party
+643964 Who laugh 24.60 9840
+30438Z Better_box Z012 140.24
+L.00 214182 Key drive goaL 303 303
+135179 Morning quickly 3049 60.98
+Thank you for choosing usl TAX:VAT (4.02%): 12.48 EUR
+TOTAL 311.19 EUR
+Total words: three hundred and
+leven point one ninc",553.2024609999553,
+Template3_Instance73,rapidocr,"COMMERCIALINVOICE
+Kirk, Murphy and Daniels
+Date: 20-Feb-2022
+Invoicenumber.INV/72-06/371
+PONumber:06
+BILL_TO:
+Leslie Beard
+68897JohnKnoll
+Andersonburgh,TN78803US
+Tel:+(694)061-3254
+Email:fhurst@example.org
+Site:https://www.curry.com/
+DueDate:07-Nov-2022
+Qty Description Unit price Amount
+5.00 852611 Party. 1.52 7.60
+4.00 643964 Who laugh. 24.60 98.40
+2.00 304387 Better box. 70.12 140.24
+1.00 214182 Key drive goal. 3.03 3.03
+2.00 135179 Morning quickly 30.49 60.98
+Thank you for choosing us! TAX:VAT(4.02%):12.48EUR
+TOTAL:311.19EUR
+Total in words: three hundred and e-
+levenpointonenine",445.6374769999911,
+Template3_Instance73,paddleocr,"COMMERCIAL INVOICE
+Kirk, Murphy and Daniels
+A Date: 20-Feb-2022
+Invoice number INV/72-06/371
+PO Number :06
+BILL TO:
+Leslie Beard
+68897 John Knoll
+Andersonburgh, TN 78803 US
+Tel:+(694)061-3254
+Email:fhurst@example.org
+Site:https://www.curry.com/
+Due Date: 07-Nov-2022
+Qty ID Description Unit price Amount
+5.00 852611 Party. 1.52 7.60
+4.00 643964 Who laugh. 24.60 98.40
+2.00 304387 Better box. 70.12 140.24
+1.00 214182 Key drive goal. 3.03 3.03
+2.00 135179 Morning quickly. 30.49 60.98
+TAX:VAT (4.02%): 12.48 EUR
+Thank you for choosing us!
+TOTAL:311.19 EUR
+Total in words: three hundred and e-
+leven point one nine",16389.429906000034,
+Template10_Instance0,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Date: 03-Jan-1994
+INVOICE # INV/30-14/832
+Mclean-Cochran
+Due Date : 06-Feb-2007
+Bill to:Michael Sparks
+4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Tol:+(311)738-8211
+Email:cjames@example.com
+Site:https:/www.chase-allen.org/
+iTems ‘quantmry PRICE TAK AMOUNT
+Prove amount se 100 $6454 $0.00 64.54
+‘Assume against 600 $6236 $0.00 $374.16
+DISCOUNT(2.14%): (-) 9.39
+TOTAL : 441.14 EUR
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for your busi
+Email:cjames@example.com",453.68034900002385,
+Template10_Instance0,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Date: 03-Jan-1994
+INVOICE INV/3O-14/832 CW
+Mclean-Cochran
+Due Date 06-Feb-2007 IhGhi
+Bill to:Michael Sparks
+4894 Melanie Pass Apt: 742
+Tammyland; SD 42587 US
+Tel:+(3111738-8211
+Email:cjames@example.com
+Site:https:Ilwww chase-allen orgl
+ITEMS QUANTiTY PRICE TAX AMOUNT
+Prove amount sell, 1.00 564.54 SO.OO 564.54
+Assume against 6.00 562.36 SO.OO 5374.16
+DISCOUNT(2.14%): (-) 9.39
+TOTAL 441.14 EUR
+Terms and Condilions
+will be charged payment not made within the due
+Thank you for your businessl
+Email:cjames@example.com",522.099333999904,
+Template10_Instance0,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+Date:03-Jan-1994
+INVOICE#INV/30-14/832
+Mclean-Cochran
+DueDate: 06-Feb-2007 HGH
+Bill to:Michael Sparks
+4894MelaniePassApt.742
+Tammyland,SD42587US
+Tel:+(311)738-8211
+Email:cjames@example.com
+Site:https://www.chase-allen.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Prove amount sell. 1.00 $64.54 $O.00 $64.54
+Assume against. 6.00 $62.36 $O.00 $374.16
+DISCOUNT(2.14%): (-) 9.39
+TOTAL:441.14EUR
+Termsand Conditions
+will be charged if payment is not made within the due date.
+Thankyouforyourbusiness!
+Email:cjames@example.com",409.55446199996004,
+Template10_Instance0,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Date: 03-Jan-1994
+INVOICE # INV/30-14/832
+Mclean-Cochran
+Due Date : 06-Feb-2007 HGH
+Bill to:Michael Sparks
+4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Tel:+(311)738-8211
+Email:cjames@example.com
+Site:https://www.chase-allen.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Prove amount sell. 1.00 $64.54 $0.00 $64.54
+Assume against. 6.00 $62.36 $0.00 $374.16
+DISCOUNT(2.14%): (-) 9.39
+TOTAL: 441.14 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:cjames@example.com",14416.303507000066,
+Template10_Instance8,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Date: 04-Jan-2012
+Invoice number INV51988270
+Mclean-Cochran
+Due Date : 14-Jul-2020
+Bill to:Isabella Hunt PhD.
+043 Amanda Manors Suite 320
+Josephstad, CA 45216 US
+Tel:+(082)726-5617
+Email:gtaylor@example.net
+Site:http://sawyer-robinson.com!
+Tews QUANTITY PRICE. TAK ‘AMOUNT
+Nor successful similar. 500 $4621 $000 $231.05
+Market account, 100 $7993. $0.00 $7993
+‘Shoulder plant government 400 $5561 $0.00 s222.44
+DISCOUNT(4.58%): (-) 24.43
+TOTAL : 553.86 §
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for your busi
+Email:cjames@example.com",442.4160779999511,
+Template10_Instance8,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Date: 04-Jan-2012
+Invoice number INV51988270 CW
+Mclean-Cochran
+Due Date 14-Jul-2020 IhGhi
+Bill to:Isabella Hunt PhD
+043 Amanda Manors Suite 320
+Josephstad, CA 45216 US
+Tel:+(0821726-5617
+Email:gtaylor@examp net
+Site:http: Ilsawyer-robinson com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Nor successful similar, 5,00 546.21 S0,00 8231,05
+Marke: account; 1.00 579.93 SO.OO 579.93
+Shoulder plant government 4.00 555.61 SO.OO 5222.44
+DISCOUNT(4.58%): (-) 24.43
+TOTAL 553.86 $
+Terms and Condilions
+will be charged payment not made within the due
+Thank you for your businessl
+Email:cjames@example.com",563.8861620000171,
+Template10_Instance8,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+Date:04-Jan-2012
+Invoice.number.INV51988270
+Mclean-Cochran
+DueDate:14-Jul-2020 GH
+Bill to:lsabella HuntPhD
+043AmandaManorsSuite320
+Josephstad,CA45216US
+Tel:+(082)726-5617
+Email:gtaylor@example.net
+Site:http://sawyer-robinson.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Nor successful similar. 5.00 $46.21 $0.00 $231.05
+Market account. 1.00 $0.00 $79.93
+Shoulder plant government. 4.00 $55.61 $O.00 $222.44
+DISCOUNT(4.58%): (-) 24.43
+TOTAL:553.86$
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:cjamesexample.com",417.48431799987884,
+Template10_Instance8,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Date: 04-Jan-2012
+Invoice number INV51988270
+Mclean-Cochran
+Due Date : 14-Jul-2020 HGH
+Bill to:Isabella Hunt PhD
+043 Amanda Manors Suite 320
+Josephstad, CA 45216 US
+Tel:+(082)726-5617
+Email:gtaylor@example.net
+Site:http://sawyer-robinson.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Nor successful similar. 5.00 $46.21 $0.00 $231.05
+Market account. 1.00 $79.93 $0.00 $79.93
+Shoulder plant government. 4.00 $55.61 $0.00 $222.44
+DISCOUNT(4.58%): (-) 24.43
+TOTAL: 553.86 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:cjames@example.com",15628.486535000093,
+Template10_Instance20,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Date: 15-Jun-2010
+Invoice number INVI77-36/572
+Mclean-Cochran
+Due Date : 15-Jan-2012,
+Bill to:Joseph Werner Jr.
+115 John Expressway Suite 634
+Graystad, WV 81295 US.
+Tel:+(535)328-7153
+;patelelizabeth@example.org
+Site:http:/iwww.moore.org/
+Tews QUANTITY PRICE. TAK ‘AMOUNT
+Care low despite, 5.00 sat2 $0.00 $40.60
+Necessary sconce assume. 3.00 $213 $000 $9.39
+Worker before. 200 © $9238 © $0.00 10476
+DISCOUNT(3.01%): (-) 7.07
+TOTAL : 234.94 EUR
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",463.1624890000694,
+Template10_Instance20,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Dale: 15-Jun-2010
+Invoice number INVI77-361572 CW
+Mclean-Cochran
+Due Date 15-Jan-2012 IhGhi
+Bill to:Joseph Werner Jr_
+115 John Expressway Suite 634
+Graystad, WV 81295 US
+Tel:+(5351328-7153
+Email:patelelizabeth @example.org
+Site:http: Ilwwwmoore orgl
+ITEMS QUANTITY PRICE TAX AMOUNT
+Care low despile 5,00 S8,12 S0,00 540.60
+Necessar Scence assume 3.00 53.13 SO.OO 59.39
+Worker before: 2.00 592.38 SO.OO 8184.76
+DISCOUNT(3.01%): (-) 7.07
+TOTAL 234.94 EUR
+Terms and Condilions
+will be charged payment not made within the due
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",580.9605499998725,
+Template10_Instance20,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+Date:15-Jun-2010
+Invoice.number.INV/77-36/572
+Mclean-Cochran
+DueDate:15-Jan-2012 HGH
+Bill to:JosephWerner Jr.
+115JohnExpresswaySuite634
+Graystad,WV81295US
+Tel:+(535)328-7153
+Email:patelelizabeth@example.org
+Site:http://www.moore.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Care low despite. 5.00 $8.12 $0.00 $40.60
+Necessary science assume. 3.00 $3.13 $0.00 $9.39
+Worker before. 2.00 $92.38 $O.00 $184.76
+DISCOUNT(3.01%): (-) 7.07
+TOTAL:234.94EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This orderis shipped through blue dart courier
+Email:cjames@example.com",418.8115619999735,
+Template10_Instance20,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Date: 15-Jun-2010
+Invoice number INV/77-36/572
+Mclean-Cochran
+Due Date : 15-Jan-2012 HGH
+Bill to:Joseph Werner Jr.
+115 John Expressway Suite 634
+Graystad, WV 81295 US
+Tel:+(535)328-7153
+Email:patelelizabeth@example.org
+Site:http://www.moore.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Care low despite. 5.00 $8.12 $0.00 $40.60
+Necessary science assume. 3.00 $3.13 $0.00 $9.39
+Worker before. 2.00 $92.38 $0.00 $184.76
+DISCOUNT(3.01%): (-) 7.07
+TOTAL: 234.94 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",16192.323446000046,
+Template10_Instance33,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Invoice Date: 11-Apr-2016
+Invoice number INV28013636
+Mclean-Cochran
+Due Date : 13-Apr-2008
+Bill to:Tracy Martin
+072 Brandon Alley Apt. 417
+Brookeside, KS 93132 US
+Tel:+(499)096-8766
+Email:cnash@example.org
+Site:http:/lyoung.info
+irems QUANTITY PRICE TAX AMOUNT
+Life attack ston 600 $28.15 $0.00 $168.0
+ts keep cause. 400 $1838 $0.00 $73.52
+Mysot this 500 $66.19 $0.00 $330.95
+Memory bad. 100 $3722 $000 sora
+Produce courtaave 100 sansa $0.00 si.t9
+DISCOUNT(3.01%): (-) 19.62
+TOTAL : 676.61
+‘Terms & Conditions
+4. Please sond payment within 8 days of receiving this invoice.
+There will be a 2.5% intrest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes,
+‘Thank you for choosing us!
+Email:cjames@example.com",502.86539500007166,
+Template10_Instance33,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Invoice Date 11-Apr-2016
+Invoice number INV28013636 CW
+Mclean-Cochran
+Due Date 13-Apr-2008 IhGhi
+Bill to: Tracy Martin
+072 Brandon Alley Apt: 417
+Brookeside_ KS 93132 US
+Tel:+(4991096-8766
+Email:cnash@example. Lorg
+Site:http:Ilyoung infol
+ITEMS QUANTITY PRICE TAX AMOUNT
+Life attack listen 6,00 528. 15 S0.00 8168.90
+Its keep cause. 4.00 518.38 SO.OO 573.52
+Myself this; 5,00 566,19 S0,00 5330.95
+Memory bad 1.00 537.22 SO.OO 537.22
+Produce court Ieave 1.00 541.19 SO.OO 541.19
+DISCOUNT(3.01%): (-) 19.62
+TOTAL 676.61 $
+Terms Conditions
+Please seno Daumentwithin days of receiving this invoice
+There will be 590 interest charge per month on Iate invoices
+Ploase include the Invoice number Vour davmontnotes
+Thank you for choosing usl
+Email:cjames@example.com",758.519600999989,
+Template10_Instance33,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+InvoiceDate:11-Apr-2016
+Invoice:number:INV28013636
+Mclean-Cochran
+Due Date:13-Apr-2008 GH
+Billto:Tracy Martin
+072BrandonAlleyApt.417
+Brookeside,KS93132US
+Tel:+(499)096-8766
+Email:cnash@example.org
+Site:http:/lyoung.infol
+ITEMS QUANTITY PRICE TAX AMOUNT
+Life attack listen. 6.00 $28.15 SO.00 $168.90
+Itskeep cause. 4.00 $18.38 $0.00 $73.52
+Myself this. 5.00 $66.19 $0.00 $330.95
+Memory bad. 1.00 $37.22 $0.00 $37.22
+Produce court leave. 1.00 $41,19 $O.00 $41.19
+DISCOUNT(3.01%): (-) 19.62
+TOTAL:676.61$
+Terms&Conditions
+1, Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge permonth on late invoices.
+2.Please include the Invoice number in your payment notes.
+Thank you for choosing us!
+Email:cjames@example.com",476.1362230001396,
+Template10_Instance33,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Invoice Date: 11-Apr-2016
+Invoice number INV28013636
+Mclean-Cochran
+Due Date : 13-Apr-2008 HGH
+Bill to:Tracy Martin
+072 Brandon Alley Apt. 417
+Brookeside, KS 93132 US
+Tel:+(499)096-8766
+Email:cnash@example.org
+Site:http://young.info/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Life attack listen. 6.00 $28.15 $0.00 $168.90
+Its keep cause. 4.00 $18.38 $0.00 $73.52
+Myself this. 5.00 $66.19 $0.00 $330.95
+Memory bad. 1.00 $37.22 $0.00 $37.22
+Produce court leave. 1.00 $41.19 $0.00 $41.19
+DISCOUNT(3.01%): (-) 19.62
+TOTAL:676.61 $
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Thank you for choosing us!
+Email:cjames@example.com",18669.599397999948,
+Template10_Instance40,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Invoice Date: 05-Apr-2009
+INVOICE # INV/53-80/010
+Mclean-Cochran
+Due Date : 28-Jul-1999
+Bill to:David Harris
+27765 Acosta Track
+Maryborough, OK 36600 US
+Tel:+(550)037-4329
+Email:kevinreilly@example.net
+Site:https:/ljohnson.com!
+iTems ‘quantmry PRICE TAK AMOUNT
+National reduce, 200 $9056 $0.00 ste1.12
+International style decade, 300 $1752 $0.00 $52.56
+DISCOUNT(3.3%): (-) 7.74
+TOTAL : 238.61 USD
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for your busi
+Email:cjames@example.com",399.9445089998517,
+Template10_Instance40,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Invoice Date 05-Apr-2009
+INVOICE INV/53-80/010
+Mclean-Cochran
+Due Date 28-Jul-1999 IhGhi
+Bill toDavid Harris
+27765 Acosta Track
+Maryborough_ OK 36600 US
+Tel:+(5501037-4329
+Email:kevinreilly@example net
+Site:https:Iljohnson coml
+ITEMS QUANTiTY PRICE TAX AMOUNT
+National reduce, 2.00 590.56 SO.OO 8181.12
+Intemalional style decade: 3.00 517.52 SO.OO 552.56
+DISCOUNT(3.3%): (-) 7.71
+TOTAL 238.61 USD
+Terms and Condilions
+will be charged payment not made within the due
+Thank you for your businessl
+Email:cjames@example.com",520.1868379999723,
+Template10_Instance40,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+InvoiceDate:05-Apr-2009
+INVOICE#INV/53-80/010
+Mclean-Cochran
+DueDate:28-Jul-1999 HGH
+Bill to:David Harris
+27765Acosta Track
+Maryborough,OK36600US
+Tel:+(550)037-4329
+Email:kevinreilly@example.net
+Site:https://johnson.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+National reduce, 2.00 $90.56 $O.00 $181.12
+Intemational style decade. 3.00 $17.52 $O.00 $52.56
+DISCOUNT(3.3%): (-) 7.71
+TOTAL:238.61USD
+Termsand Conditions
+will be charged if payment is not made within the due date.
+Thankyouforyourbusiness!
+Email:cjames@example.com",429.05429000006734,
+Template10_Instance40,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Invoice Date: 05-Apr-2009
+INVOICE # INV/53-80/010
+Mclean-Cochran
+Due Date : 28-Jul-1999 HGH
+Bill to:David Harris
+27765 Acosta Track
+Maryborough, OK 36600 US
+Tel:+(550)037-4329
+Email:kevinreilly@example.net
+Site:https://johnson.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+National reduce. 2.00 $90.56 $0.00 $181.12
+International style decade. 3.00 $17.52 $0.00 $52.56
+DISCOUNT(3.3%): (-) 7.71
+TOTAL: 238.61 USD
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:cjames@example.com",14688.929142999996,
+Template10_Instance49,tesseract,"Addres
+1894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Invoice Date: 06-Oct-2000
+INVOICE # INV/09-99/237
+Due Date : 27-May-2019
+Buyer
+helsea Mata
+8355 James Hill Apt. 290
+Ryanberg, Mi 47804 US
+Tel:+(010)034-8092
+Mclean-Cochran
+Email:steelejacob@example.org
+Site:https://www.scott.org/
+iTems ‘quantmry PRICE TAK
+Our eye. 500 $68.85 $0.00
+‘Program individual remember professional 600 sess $0.00
+DISCOUNT(2.61%): (-) 10.33
+TOTAL : 398.77 §
+‘Terms & Conditions
+4. Please sond payment within 8 days of receiving this invoice.
+There will be a 2.5% intrest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes,
+Note: All payments to be made in cash.
+Contact us for queries on these quotations.
+Email:cjames@example.com
+AMOUNT
+$344.25
+s5148",486.1388330000409,
+Template10_Instance49,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Invoice Date 06-Oct-2000
+INVOICE INV/09-99/237 CW
+Mclean-Cochran
+Due Date 27-May-2019 IhGhi
+Buyer Chelsea Mata
+8355 James Hill Apt: 290
+Ryanberg MI 47804 US
+Tel:+(0101034-8092
+Email:steelejacob @example.org
+Site:https:Ilwww scott orgl
+ITEMS QUANTiTY PRICE TAX AMOUNT
+Our eye- 5.00 568.85 SO.OO 5344.25
+Program individual remember professional: 6.00 58.58 SO.OO 551.48
+DISCOUNT(2.61%): (-) 10.33
+TOTAL 398.77 $
+Terms Conditions
+Please seno Daumentwithin days of receiving this invoice:
+There will be 590 interest charge per month on Iate invoices
+Ploase include the Invoice number your davmontnotes
+Note: All payments to be made in cash:
+Contact us for queries on these quotations_
+Email:cjames@example.com",686.7718089999926,
+Template10_Instance49,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+InvoiceDate:06-Oct-2000
+INVOICE#INV/09-99/237
+Mclean-Cochran
+Due Date : 27-May-2019 GH
+Buyer :Chelsea Mata
+8355JamesHillApt.290
+Ryanberg,MI47804US
+Tel:+(010)034-8092
+Email:steelejacob@example.org
+Site:https://www.scott.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Our eye. 5.00 $68.85 $0.00 $344.25
+Program individual rememberprofessional. 6.00 $8.58 $O.00 $51.48
+DISCOUNT(2.61%): (-) 10.33
+TOTAL:398.77$
+Terms&Conditions
+1, Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge permonth on late invoices.
+2.Please include the Invoice number in your payment notes.
+Note: All payments tobe made in cash.
+Contactusforqueries onthesequotations.
+Email:cjames@example.com",518.6417229999734,
+Template10_Instance49,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Invoice Date: 06-Oct-2000
+INVOICE # INV/09-99/237
+Mclean-Cochran
+Due Date : 27-May-2019 HGH
+Buyer :Chelsea Mata
+8355 James Hill Apt. 290
+Ryanberg, MI 47804 US
+Tel:+(010)034-8092
+Email:steelejacob@example.org
+Site:https://www.scott.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Our eye. 5.00 $68.85 $0.00 $344.25
+Program individual remember professional. 6.00 $8.58 $0.00 $51.48
+DISCOUNT(2.61%): (-) 10.33
+TOTAL:398.77 $
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note: All payments to be made in cash.
+Contact us for queries on these quotations.
+Email:cjames@example.com",16991.221487999836,
+Template10_Instance57,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Invoice Date: 05-Sep-2004
+Invoice number INV/13-61/410
+Mclean-Cochran
+Due Date : 22-Oct-2021
+Buyer :Stacy Banks MD
+704 Ashley Mission
+Lake Jasminetown, AR 32543 US
+Tel:+(003)889-3811
+Email:kelsey31@example.net
+Site:https:/iwww.parker.com!
+irems QUANTITY PRICE TAX AMOUNT
+Tey serve. 200 —ssam2_——-$0.00 $108.04
+County might 300 $8333 $000 $249.99
+Rather around number. 500 7782 $0.00 $389.10
+Bed technology. 100 $9513 $000 $95.13
+Expert wo. 500 s2842———$0.00 $192.10
+DISCOUNT(4.07%): (-) 42.4
+TOTAL : 1080.60 USD
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for choosing us!
+Email:cjames@example.com",529.2219430000387,
+Template10_Instance57,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Invoice Date 05-Sep-2004
+Invoice number INVI13-61/410 CW
+Mclean-Cochran
+Due Date 22-Oct-2021 IhGhi
+Buyer : Stacy Banks MD
+704 Ashley Mission
+Lake Jasminetown AR 32543 US
+Tel:+(0031889-3811
+Email:kelsey31@example net
+Site:https:Ilwww-parker coml
+ITEMS QUANTITY PRICE TAX AMOUNT
+Try service . 2.00 554.02 S0.00 S108.04
+Country might; 3.00 583.33 SO.OO 5249.99
+Rather around number; 5,00 577,82 S0,00 5389.10
+Bed technology. 1.00 595,13 SO.OO 595.13
+Expert two. 5.00 538.42 SO.OO 8192.10
+DISCOUNT(4.07%): (-) 42.1
+TOTAL 1080.60 USD
+Terms and Condilions
+will be charged payment not made within the due
+Thank you for choosing usl
+Email:cjames@example.com",667.0830420000584,
+Template10_Instance57,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+InvoiceDate:05-Sep-2004
+Invoice.number.INV/13-61/410
+Mclean-Cochran
+DueDate:22-Oct-2021 HGH
+Buyer :Stacy Banks MD
+704AshleyMission
+LakeJasminetown,AR32543US
+Tel:+(003)889-3811
+Email:kelsey31@example.net
+Site:https://www.parker.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Try service. 2.00 $54.02 SO.00 $108.04
+Country might. 3.00 $83.33 $0.00 $249.99
+Rather around number. 5.00 $77.82 $0.00 $389.10
+Bed technology. 1.00 $95.13 $0.00 $95.13
+Expert two. 5.00 $38.42 $O.00 $192.10
+DISCOUNT(4.07%): (-) 42.1
+TOTAL:1080.60USD
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:cjames@example.com",427.58529499997167,
+Template10_Instance57,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Invoice Date: 05-Sep-2004
+Invoice number INV/13-61/410
+Mclean-Cochran
+Due Date : 22-Oct-2021 HGH
+Buyer :Stacy Banks MD
+704 Ashley Mission
+Lake Jasminetown, AR 32543 US
+Tel:+(003)889-3811
+Email:kelsey31@example.net
+Site:https://www.parker.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Try service. 2.00 $54.02 $0.00 $108.04
+Country might. 3.00 $83.33 $0.00 $249.99
+Rather around number. 5.00 $77.82 $0.00 $389.10
+Bed technology. 1.00 $95.13 $0.00 $95.13
+Expert two. 5.00 $38.42 $0.00 $192.10
+DISCOUNT(4.07%): (-) 42.1
+TOTAL: 1080.60 USD
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:cjames@example.com",16489.602719000002,
+Template10_Instance61,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Date: 13-Oct-1998
+INVOICE 1D 6581-445
+Mclean-Cochran
+Due Date : 18-Mar-1996
+Bill o:Linda Humphrey
+7910 Maureen Tunnel Apt. 312
+Josephmouth, MS 21370 US
+Tel:+(240)841-1311
+Email:robert24@example.net
+Site:https://www.spencer-downs.com/
+irems QUANTITY PRICE TAX AMOUNT
+Protect groan investment modern 300 $7332 $0.00 $219.96
+Director modem story 300 $3295 $000 $98.85
+Success avaiable Pe $246.80
+Party sort teach. 100 $4561 $0.00 sist
+Support far a00 ssrs7 $0.00 sian
+DISCOUNT(3.1%): (-) 24.3
+TOTAL : 813.17§
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:cjames@example.com",531.1827939999603,
+Template10_Instance61,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Date: 13-Oct-1998
+INVOICE ID 6581-445 CW
+Mclean-Cochran
+Due Date 18-Mar-1996 IhGhi
+Bill to Linda Humphrey
+7910 Maureen Tunnel Apt: 312
+Josephmouth, MS 21370 US
+Tel:+(2401841-1311
+Email robert24@exampe net
+Site:https:Ilwww spencer-downs coml
+ITEMS QUANTITY PRICE TAX AMOUNT
+Protect green investment madern 3.00 573.32 S0.00 S219.96
+Director mocern story. 3.00 532.95 SO.OO 598.85
+Success available 5,00 549.36 S0,00 8246 80
+Party sor teach, 1.00 545.61 SO.OO 545.61
+Support Iar- 3.00 557.57 SO.OO 8172.71
+DISCOUNT(3.1%): (-) 24.3
+TOTAL 813.17 $
+Terms and Condilions
+will be charged payment not made within the due
+Note:Tota payment due in 14 days.
+Email:cjames@example.com",671.5723920001437,
+Template10_Instance61,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+Date: 13-Oct-1998
+INVOICEID6581-445
+Mclean-Cochran
+Due Date:18-Mar-1996 HGH
+Bill to:Linda Humphrey
+7910MaureenTunnelApt.312
+Josephmouth,MS21370US
+Tel:+(240)841-1311
+Email:robert24@example.net
+Site:https://www.spencer-downs.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Protect green investment modern. 3.00 $73.32 SO.00 $219.96
+Director modern story. 3.00 $32.95 $0.00 $98.85
+Success available. 5.00 $49.36 $0.00 $246.80
+Party sort teach. 1.00 $45.61 $0.00 $45.61
+Support far. 3.00 $57.57 $O.00 $172.71
+DISCOUNT(3.1%): (-) 24.3
+TOTAL:813.17$
+Termsand Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:cjamesexample.com",454.6635619999506,
+Template10_Instance61,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Date: 13-Oct-1998
+INVOICE ID 6581-445
+Mclean-Cochran
+Due Date : 18-Mar-1996 HGH
+Bill to:Linda Humphrey
+7910 Maureen Tunnel Apt. 312
+Josephmouth, MS 21370 US
+Tel:+(240)841-1311
+Email:robert24@example.net
+Site:https://www.spencer-downs.com/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Protect green investment modern. 3.00 $73.32 $0.00 $219.96
+Director modern story. 3.00 $32.95 $0.00 $98.85
+Success available. 5.00 $49.36 $0.00 $246.80
+Party sort teach. 1.00 $45.61 $0.00 $45.61
+Support far. 3.00 $57.57 $0.00 $172.71
+DISCOUNT(3.1%): (-) 24.3
+TOTAL : 813.17 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:cjames@example.com",16878.743501999907,
+Template10_Instance79,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Date: 04-May-1999
+Invoice number §829-412
+Mclean-Cochran
+Due Date : 05-Jul-1995,
+Buyer :Gary Wood
+98667 Donald Extension Suite 920
+‘South Stephaniefurt, LA 60784 US
+Tel:+(923)200-7748
+Email:christinelong@example.net
+Site:https://wwwjohnson.orgi
+Tews QUANTITY PRICE. TAK ‘AMOUNT
+Other we. 6.00 $983 $0.00 $50.58
+Loss responsibility natural 400 $8838 $0.00 335352
+‘Account ground song uti 400 $7208 $0.00 $288.16
+DISCOUNT(1.65%): (-) 11.57
+TOTAL: 717.55
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",479.4753749999927,
+Template10_Instance79,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Dale: 04-May-1999
+Invoice number 5829-412 CW
+Mclean-Cochran
+Due Date 05-Jul-1995 IhGhi
+Buyer Gary Wood
+98667 Donald Extension Suite 920
+South Stephaniefurt; LA 60784 US
+Tel:+(9231200-7748
+Email:christinelong@example net
+Site:https:Ilwww johnson orgl
+ITEMS QUANTITY PRICE TAX AMOUNT
+Other wie 6,00 59.93 S0,00 859,58
+Loss responsibility natural; 588.38 SO.OO 5353.52
+Account ground song until 4.00 572.04 SO.OO 5288.16
+DISCOUNT(1.65%): (-) 11.57
+TOTAL 717.55 $
+Terms and Condilions
+will be charged payment not made within the due
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",587.1282260000044,
+Template10_Instance79,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+Date: 04-May-1999
+Invoice.number5829-412
+Mclean-Cochran
+DueDate:05-Jul-1995 HGH
+Buyer :Gary Wood
+98667DonaldExtensionSuite920
+SouthStephaniefurt,LA60784US
+Tel:+(923)200-7748
+Email:christinelong@example.net
+Site:https://www.johnson.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Otherwe. 6.00 $9.93 $0.00 $59.58
+Loss responsibility natural. 4.00 $88.38 $0.00 $353.52
+Account ground song until, 4.00 $72.04 $O.00 $288.16
+DISCOUNT(1.65%): (-) 11.57
+TOTAL:717.55$
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This orderis shipped through blue dart courier
+Email:cjames@example.com",417.03021699981946,
+Template10_Instance79,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Date: 04-May-1999
+Invoice number 5829-412
+Mclean-Cochran
+Due Date : 05-Jul-1995 HGH
+Buyer :Gary Wood
+98667 Donald Extension Suite 920
+South Stephaniefurt, LA 60784 US
+Tel:+(923)200-7748
+Email:christinelong@example.net
+Site:https://www.johnson.org/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Other we. 6.00 $9.93 $0.00 $59.58
+Loss responsibility natural. 4.00 $88.38 $0.00 $353.52
+Account ground song until. 4.00 $72.04 $0.00 $288.16
+DISCOUNT(1.65%): (-) 11.57
+TOTAL : 717.55 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dart courier
+Email:cjames@example.com",16436.04835699989,
+Template10_Instance85,tesseract,"Address:4894 Melanie Pass Apt. 742,
+‘Tammyland, SD 42587 US
+Invoice Date: 28-Jan-2015
+INVOICE ID 4Y7M6d-136
+Mclean-Cochran
+Due Date : 30-Sep-2013
+Bill to:Lisa Walsh
+839 Christopher Gardens Suite 958
+Port Charles, PA 24457 US
+Tel:+(329)231-5564
+Email:stevenking@example.com
+Site:https://wang.biz!
+Tews QUANTITY PRICE. TAK ‘AMOUNT
+‘en relationship they. 300 $1035 $0.00 831.05
+Weite at tax. 100 $6577 $0.00 $657
+‘Song gt ty tough 1100 «$2556 $000 $25.58
+DISCOUNT(2.44%): (-) 2.99
+TOTAL : 127.40 USD
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for choosing us!
+Email:cjames@example.com",437.5176720000127,
+Template10_Instance85,easyocr,"Address:4894 Melanie Pass Apt: 742
+Tammyland SD 42587 US
+Invoice Date 28-Jan-2015
+INVOICE ID 4YZM6d-136
+Mclean-Cochran
+Due Date 30-Sep-2013 IhGhi
+Bill to:Lisa Walsh
+839 Christopher Gardens Suite 958
+Port Charles_ PA 24457 US
+Tel:+(3291231-5564
+Email:stevenking@example com
+Site:https:Ilwang bizl
+ITEMS QUANTITY PRICE TAX AMOUNT
+Ten relationship Ihey. 3,00 510.35 S0,00 531,05
+Wnte Iale Iax: 1.00 565.77 SO.OO 565.77
+Song girl try tough: 1.00 525.56 SO.OO 525.56
+DISCOUNT(2.44%): (-) 2.99
+TOTAL 127.40 USD
+Terms and Condilions
+will be charged payment not made within the due
+Thank you for choosing usl
+Email:cjames@example.com",595.703100000037,
+Template10_Instance85,rapidocr,"Address:4894MelaniePassApt.742
+Tammyland,SD42587US
+InvoiceDate:28-Jan-2015
+INVOICEID4Y7M6d-136
+Mclean-Cochran
+Due Date:30-Sep-2013 HGH
+Bill to:Lisa Walsh
+839ChristopherGardens Suite958
+PortCharles,PA24457US
+Tel:+(329)231-5564
+Email:stevenking@example.com
+Site:https:/wang.biz/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Ten relationship they. 3.00 $10.35 $0.00 $31.05
+Write late tax, 1.00 $65.77 $O.00 $65.77
+Song girl try tough. 1.00 $25.56 $O.00 $25.56
+DISCOUNT(2.44%): (-) 2.99
+TOTAL:127.40USD
+Termsand Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:cjames@example.com",457.4634909999986,
+Template10_Instance85,paddleocr,"Address:4894 Melanie Pass Apt. 742
+Tammyland, SD 42587 US
+Invoice Date: 28-Jan-2015
+INVOICE ID 4Y7M6d-136
+Mclean-Cochran
+Due Date : 30-Sep-2013 HGH
+Bill to:Lisa Walsh
+839 Christopher Gardens Suite 958
+Port Charles, PA 24457 US
+Tel:+(329)231-5564
+Email:stevenking@example.com
+Site:https://wang.biz/
+ITEMS QUANTITY PRICE TAX AMOUNT
+Ten relationship they. 3.00 $10.35 $0.00 $31.05
+Write late tax. 1.00 $65.77 $0.00 $65.77
+Song girl try tough. 1.00 $25.56 $0.00 $25.56
+DISCOUNT(2.44%): (-) 2.99
+TOTAL: 127.40 USD
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:cjames@example.com",15331.487885999877,
+Template11_Instance0,tesseract,"TAX INVOICE
+Invoice number INVI72-06/714
+Invoice Date: 20-Apr-2010
+Due Date : 25-Jul-2015
+Property range. $17.53
+Accept drug. $45.24
+Guess westem scientist $31.55
+Home join reach him. $28.56
+5.00
+2.00
+1.00
+2.00
+$87.65
+$90.48
+$31.55
+$57.12
+DISCOUNT(4.62%): (-) 12.33
+‘SUB_TOTAL : 266.80 $
+TAX:VAT (3.85%): 10.26 $
+TOTAL : 264.25
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Emailslisa97@example.org",383.68813700003557,
+Template11_Instance0,easyocr,"TAX INVOICE
+Invoice number INVI72-06/714
+Invoice Dale: 20-Apr-2010
+Due Date 25-Jul-2015
+Jtem Price Ofv Amount
+Property range_ S17.53 5.00 587.65
+Accept drug: S45.24 2.00 S90.48
+Guess western scientist. 531.55 1.00 531.55
+Home join reach him_ 528.56 2.00 557.12
+DISCOUNT(4.62%): 12.33
+SUB_TOTAL 266.80
+TAX:VAT (3.85%): 10.26
+TOTAL 264.25 $
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Note:Total payment due in 14 days_
+Email;Iisa97@example.org",462.32685300014964,
+Template11_Instance0,rapidocr,"TAXINVOICE
+InvoicenumberINV/72-06/714
+InvoiceDate:20-Apr-2010
+DueDate:25-Jul-2015
+item Price Qty Amount
+Property range. $17.53 5.00 $87.65
+Accept drug. $45.24 2.00 $90.48
+Guess western scientist. $31.55 1.00 $31.55
+Home join reach him. $28.56 2.00 $57.12
+DISCOUNT(4.62%):(-)12.33
+SUB_TOTAL:266.80S
+TAX:VAT (3.85%):10.26 $
+TOTAL:264.25$
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total paymentdue in14days.
+Email:lisa97@example.org",359.6294610001678,
+Template11_Instance0,paddleocr,"TAX INVOICE
+Invoice number INV/72-06/714
+Invoice Date: 20-Apr-2010
+Due Date : 25-Jul-2015
+Item Price Qty Amount
+Property range. $17.53 5.00 $87.65
+Accept drug. $45.24 2.00 $90.48
+Guess western scientist. $31.55 1.00 $31.55
+Home join reach him. $28.56 2.00 $57.12
+DISCOUNT(4.62%): (-) 12.33
+SUB TOTAL: 266.80 $
+TAX:VAT (3.85%): 10.26 $
+TOTAL: 264.25 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:lisa97@example.org",12721.815715000048,
+Template11_Instance3,tesseract,"COMMERCIAL INVOICE
+INVOICE # 2731-034
+Invoice Date: 27-Dec-2019
+Due Date : 14-Mar-1998
+Late word rich $94.10 5.00 470.50
+Identity behavior less. $40.28 3.00 $120.84
+DISCOUNT(2.39%): (-) 14.13
+‘SUB_TOTAL : 591.34 $
+TAX:VAT (3.29%): 19.48 $
+TOTAL : 587.05
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue art Fett oe xample.org",366.8864989999747,
+Template11_Instance3,easyocr,"COMMERCIAL INVOICE
+INVOICE # 2731-034
+Invoice Dale: 27-Dec-2019
+Due Date 14-Mar-1998
+Jtem Price Otv Amount
+Late word rich. 594.10 5.00 5470.50
+Identifyv behavior less 540.28 3.00 5120.84
+DISCOUNT(2.39%): 14.13
+SUB_TOTAL 591.34
+TAX:VAT (3.29%): 19.48
+TOTAL 587.05 $
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Note:
+This order is shipped through blue 'Eaziffyris @example org",382.99138100001073,
+Template11_Instance3,rapidocr,"COMMERCIALINVOICE
+INVOICE#2731-034
+InvoiceDate:27-Dec-2019
+DueDate:14-Mar-1998
+Item Price Qty Amount
+Late word rich. $94.10 5.00 $470.50
+Identifybehaviorless. $40.28 3.00 $120.84
+DISCOUNT(2.39%):(-)14.13
+SUB_TOTAL:591.34S
+TAX:VAT (3.29%): 19.48 $
+TOTAL:587.05$
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue glaraifnurisf@example.org",387.68042700007754,
+Template11_Instance3,paddleocr,"COMMERCIAL INVOICE
+INVOICE # 2731-034
+Invoice Date: 27-Dec-2019
+Due Date : 14-Mar-1998
+Item Price Qty Amount
+Late word rich. $94.10 5.00 $470.50
+Identify behavior less. $40.28 3.00 $120.84
+DISCOUNT(2.39%): (-) 14.13
+SUB TOTAL: 591.34 $
+TAX:VAT (3.29%): 19.48 $
+TOTAL: 587.05 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dantifourigf@example.org",12195.374076999997,
+Template11_Instance9,tesseract,"TAX INVOICE
+Invoice number INV83586011
+Date: 04-Aug-2018
+Due Date : 25-Mar-2013
+Marriage type finally $67.37 2.00 $134.74
+Difficut father. $30.68 6.00 $184.08
+DISCOUNT(2.93%): (-) 9.34
+‘SUB_TOTAL : 318.82 $
+TAXVAT (4.57%): 14.57 $
+TOTAL : 325.67$
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Emailslisa97@example.org",311.9502729998658,
+Template11_Instance9,easyocr,"TAX INVOICE
+Invoice number INV83586011
+Date: 04-Aug-2018
+Due Date 25-Mar-2013
+Item Price Otv Amount
+Marriage type finally: S67.37 2.00 5134.74
+Difficult father. 530.68 6.00 5184.08
+DISCOUNT(2.93%): 9.34
+SUB_TOTAL 318.82
+TAX:VAT (4.57%): 14.57 $
+TOTAL 325.67 $
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Note:Total payment due in 14 days_
+Email;Iisa97@example.org",387.1690230000695,
+Template11_Instance9,rapidocr,"TAXINVOICE
+InvoicenumberINV83586011
+Date:04-Aug-2018
+DueDate:25-Mar-2013
+Item Price Qty Amount
+Marriage type finally. $67.37 2.00 $134.74
+Difficult father. $30.68 6.00 $184.08
+DISCOUNT(2.93%):(-)9.34
+SUB_TOTAL:318.82$
+TAX:VAT (4.57%): 14.57 $
+TOTAL :325.67$
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:lisa97@example.org",402.82028299998274,
+Template11_Instance9,paddleocr,"TAX INVOICE
+Invoice number INV83586011
+Date: 04-Aug-2018
+Due Date : 25-Mar-2013
+Item Price Qty Amount
+Marriage type finally. $67.37 2.00 $134.74
+Difficult father. $30.68 6.00 $184.08
+DISCOUNT(2.93%): (-) 9.34
+SUB TOTAL: 318.82 $
+TAX:VAT (4.57%): 14.57 $
+TOTAL: 325.67 $
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+Email:lisa97@example.org",12230.658823000113,
+Template11_Instance11,tesseract,"COMMERCIAL INVOICE
+INVOICE ID 6y2M4d-626
+Invoice Date: 16-Mar-2016
+Due Date : 19-Feb-2002
+Me. $1.65 3.00 $4.95
+Lear report safe. $93.74 3.00 $281.22
+Serious training evening. $98.26 3.00 $294.78
+Health which pass painting. $78.51 4.00 $314.04
+Tax job reauire. $0.22 4.00 $0.88
+DISCOUNT(3.04%): (-) 27.23
+‘SUB_TOTAL : 895.87 EUR
+TAX:VAT (6.58%): 58.92 EUR
+TOTAL : 939.38 EUR
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue art Fett oe xample.org",390.8873550001317,
+Template11_Instance11,easyocr,"COMMERCIAL INVOICE
+INVOICE ID 6Y2M4d-626
+Invoice Dale: 16-Mar-2016
+Due Date 19-Feb-2002
+Jtem Price Otv Amouint
+Me. 51.65 3.00 54.95
+Learn report safe_ S93.74 3.00 5281.22
+Serious training evening S98.26 3.00 5294.78
+Health which pass painting 578.51 4.00 5314.04
+Tax job require. 50.22 4.00 S0.88
+DISCOUNT(3.04%): 27.23
+SUB_TOTAL 895.87 EUR
+TAX:VAT (6.58%): 58.92 EUR
+TOTAL 939.38 EUR
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Note:
+This order is shipped through blue 'Eaaifagrisf@example. ,org",525.3237659999286,
+Template11_Instance11,rapidocr,"COMMERCIALINVOICE
+INVOICEID6Y2M4d-626
+InvoiceDate:16-Mar-2016
+DueDate:19-Feb-2002
+Item Price Qty Amount
+Me. $1.65 3.00 $4.95
+Learn report safe. $93.74 3.00 $281.22
+Serious training evening $98.26 3.00 $294.78
+Health which pass painting. $78.51 4.00 $314.04
+Tax job require. $O.22 4.00 $O.88
+DISCOUNT(3.04%): (-) 27.23
+SUB_TOTAL:895.87EUR
+TAX:VAT (6.58%): 58.92EUR
+TOTAL:939.38 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue glaraifnurisf@example.org",396.89207800006443,
+Template11_Instance11,paddleocr,"COMMERCIAL INVOICE
+INVOICE ID 6Y2M4d-626
+Invoice Date: 16-Mar-2016
+Due Date : 19-Feb-2002
+Item Price Qty Amount
+Me. $1.65 3.00 $4.95
+Learn report safe. $93.74 3.00 $281.22
+Serious training evening. $98.26 3.00 $294.78
+Health which pass painting. $78.51 4.00 $314.04
+Tax job require. $0.22 4.00 $0.88
+DISCOUNT(3.04%): (-) 27.23
+SUB TOTAL: 895.87 EUR
+TAX:VAT (6.58%): 58.92 EUR
+TOTAL: 939.38 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note:
+This order is shipped through blue dan ifourig7@example.org",15239.171009000074,
+Template11_Instance12,tesseract,"COMMERCIAL INVOICE
+INVOICE # INV55188217
+Date: 22-Dec-1994
+Due Date : 13-Mar-2010
+Explain actually. $0.33 1.00 $0.33
+Especially maintain student. $26.26 6.00 $157.56
+Because bill player. $4.62 3.00 $13.86
+Third she detail. $29.47 1.00 $29.47
+Process six. $80.61 4.00 $322.44
+DISCOUNT(3.32%): (-) 17.39
+‘SUB_TOTAL : 523.66 USD
+TAXVAT (6.78%): 35.49 USD
+TOTAL : 536.48 USD
+Terms & Conditions
+4. Please sond payment within 8 days of receiving this invoice.
+‘There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes,
+Note:
+This order is shipped through blue art Fett oe xample.org",427.7134980000028,
+Template11_Instance12,easyocr,"COMMERCIAL INVOICE
+INVOICE # INV55188217
+Dale: 22-Dec-1994
+Due Date 13-Mar-2010
+Jtem Price Otv Amouint
+Explain actually. S0.33 1,00 S0.33
+Especially maintain student, 526.26 6.00 5157.56
+Because bill player. 54.62 3.00 513.86
+Third she detail, 529.47 1.00 529.47
+Process six: 580.61 4.00 5322.44
+DISCOUNT(3.32%): (-) 17.39
+SUB_TOTAL 523.66   USD
+TAX:VAT (6.78%): 35.49 USD
+TOTAL 536.48 USD
+Terms Conditions
+Please seno payment within days receiving this invoice.
+There will be 2.59 interes charge per month on late invoices
+ea55 include the Invoice number Uour payment notes
+Note:
+This order is shipped through blue EaifAyrist@example org",627.7749939999921,
+Template11_Instance12,rapidocr,"COMMERCIALINVOICE
+INVOICE#INV55188217
+Date:22-Dec-1994
+DueDate:13-Mar-2010
+Item Price Qty Amount
+Explain actually. $0.33 1.00 $0.33
+Especiallymaintainstudent. $26.26 6.00 $157.56
+Becausebill player. $4.62 3.00 $13.86
+Third she detail. $29.47 1.00 $29.47
+Processsix. $80.61 4.00 $322.44
+DISCOUNT(3.32%): (-) 17.39
+SUB_TOTAL:523.66USD
+TAX:VAT (6.78%): 35.49 USD
+TOTAL:536.48USD
+Terms&Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note:
+This order is shipped through blue glaraifnurisf@example.org",525.708313999985,
+Template11_Instance12,paddleocr,"COMMERCIAL INVOICE
+INVOICE # INV55188217
+Date: 22-Dec-1994
+Due Date : 13-Mar-2010
+Item Price Qty Amount
+Explain actually. $0.33 1.00 $0.33
+Especially maintain student. $26.26 6.00 $157.56
+Because bill player. $4.62 3.00 $13.86
+Third she detail. $29.47 1.00 $29.47
+Process six. $80.61 4.00 $322.44
+DISCOUNT(3.32%): (-) 17.39
+SUB TOTAL: 523.66 USD
+TAX:VAT (6.78%): 35.49 USD
+TOTAL: 536.48 USD
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note:
+This order is shipped through blue dantifourigf@example.org",16496.735862999914,
+Template11_Instance16,tesseract,"INVOICE
+INVOICE # 4492-370
+Invoice Date: 03-Apr-2018
+Due Date : 14-Jan-1994
+Third firm four choice. $3.05 2.00
+Voice take. $38.84 5.00
+Through argue. $59.16 2.00
+Center attention. $38.23 6.00
+$6.10
+$194.20
+$118.32
+$229.38
+DISCOUNT(1.03%): (-) 5.64
+‘SUB_TOTAL : 548.00 $
+TAX:VAT (3.70%): 20.30 $
+TOTAL : 558.87$
+Terms & Conditions
+4. Please sond payment within 8 days of receiving this invoice.
+‘There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes,
+Note:
+This order is shipped through blue dart epur
+56F@example.org",437.4699249999594,
+Template11_Instance16,easyocr,"INVOICE
+INVOICE # 4492-370
+Invoice Dale: 03-Apr-2018
+Due Date 14-Jan-1994
+Jtem Price Ofv Amount
+Third firm four choice 53.05 2.00 56.10
+Voice take 538.84 5.00 S194.20
+Through argue. 559.16 2.00 5118.32
+Center attention 538.23 6.00 5229.38
+DISCOUNT(1.03%): 5.64
+SUB_TOTAL 548.00
+TAX:VAT (3.70%): 20.30
+TOTAL 558.87 $
+Terms Conditions
+Please seno payment within days receiving this invoice.
+There will be 2.59 interes charge per month on late invoices
+ea55 include the Invoice number Uour payment notes
+Note:
+This order is shipped through blue 'Eaziffyris @example org",570.4372170000624,
+Template11_Instance16,rapidocr,"INVOICE
+INVOICE#4492-370
+Invoice Date:03-Apr-2018
+DueDate:14-Jan-1994
+ltem Price Oty Amount
+Third firm four choice. $3.05 2.00 $6.10
+Voice take. $38.84 5.00 $194.20
+Through argue. $59.16 2.00 $118.32
+Centerattention. $38.23 6.00 $229.38
+DISCOUNT(1.03%):(-) 5.64
+SUB_TOTAL:548.00S
+TAX:VAT (3.70%):20.30$
+TOTAL:558.87$
+Terms&Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note:
+This ordris shipped throughblue gmafnurief@example.org",391.82551900012186,
+Template11_Instance16,paddleocr,"INVOICE
+INVOICE # 4492-370
+Invoice Date: 03-Apr-2018
+Due Date : 14-Jan-1994
+Item Price Qty Amount
+Third firm four choice. $3.05 2.00 $6.10
+Voice take. $38.84 5.00 $194.20
+Through argue. $59.16 2.00 $118.32
+Center attention. $38.23 6.00 $229.38
+DISCOUNT(1.03%): (-) 5.64
+SUB TOTAL: 548.00 $
+TAX:VAT (3.70%): 20.30 $
+TOTAL: 558.87 $
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note:
+This order is shipped through blue dantifourigf@example.org",14298.09196999986,
+Template11_Instance21,tesseract,"TAX INVOICE
+INVOICE ID 1¥4M5d-631
+Date: 21-Mar-2018
+Due Date : 22-May-2001
+$27.93 4.00 $111.72
+Discussion player. $59.31 4.00 $237.24
+Never kind lay. $18.95 4.00 $75.80
+DISCOUNT(1.62%): (-) 6.88
+‘SUB_TOTAL : 424.76 EUR
+TAX:VAT (6.66%): 28.30 EUR
+TOTAL : 438.11 EUR
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Emailslisa97@example.org",333.83205300015106,
+Template11_Instance21,easyocr,"TAX INVOICE
+INVOICE ID 1Y4Msd-631
+Date: 21-Mar-2018
+Due Date 22-May-2001
+Jtem Price Olv Amount
+During possible raise_ 527.93 4.00 5111,72
+Discussion player. 559.31 4.00 5237.24
+Never kind lay_ 518.95 4.00 575.80
+DISCOUNT(1.62%): 6.88
+SUB_TOTAL 424.76 EUR
+TAX:VAT (6.66%): 28.30 EUR
+TOTAL 438.11 EUR
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Thank you for choosing us!
+Email;Iisa97@example.org",416.5168120000544,
+Template11_Instance21,rapidocr,"TAX INVOICE
+INVOICEID1Y4M5d-631
+Date:21-Mar-2018
+Due Date:22-May-2001
+Item Price Qty Amount
+During possibleraise. $27.93 4.00 $111.72
+Discussion player. $59.31 4.00 $237.24
+Neverkind lay. $18.95 4.00 $75.80
+DISCOUNT(1.62%): (-) 6.88
+SUB_TOTAL:424.76EUR
+TAX:VAT (6.66%): 28.30 EUR
+TOTAL:438.11EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:lisa97@example.org",357.3187060001146,
+Template11_Instance21,paddleocr,"TAX INVOICE
+INVOICE ID 1Y4M5d-631
+Date: 21-Mar-2018
+Due Date : 22-May-2001
+Item Price Qty Amount
+During possible raise. $27.93 4.00 $111.72
+Discussion player. $59.31 4.00 $237.24
+Never kind lay. $18.95 4.00 $75.80
+DISCOUNT(1.62%): (-) 6.88
+SUB_TOTAL: 424.76 EUR
+TAX:VAT (6.66%): 28.30 EUR
+TOTAL: 438.11 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for choosing us!
+Email:lisa97@example.org",12351.870359000031,
+Template11_Instance33,tesseract,"TAX INVOICE
+INVOICE ID INV58824280
+Date: 18-Sep-2015
+Due Date : 02-Aug-2022
+Option seem issue. $37.50 2.00 $75.00
+Above partner. $57.18 6.00 $343.08
+DISCOUNT(4.97%): (-) 20.78
+‘SUB_TOTAL : 418.08 EUR
+TAX:VAT (5.92%): 24.75 EUR
+TOTAL : 434.26 EUR
+‘Terms and Conditions
+'be charged if payment is not made within the due date.
+Note: All payments to be made in cash,
+Contact us for queries on these quatatians.se7@example.org",332.37466699984,
+Template11_Instance33,easyocr,"TAX INVOICE
+INVOICE ID INV58824280
+Date: 18-Sep-2015
+Due Date 02-Aug-2022
+Item Price Otv Amouint
+Option seem issue. 537.50 2.00 575.00
+Above partner. 557.18 6.00 5343.08
+DISCOUNT(4.97%): (-) 20.78
+SUB_TOTAL 418.08 EUR
+TAX:VAT (5.92%): 24.75 EUR
+TOTAL 434.26 EUR
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Note: All payments be made in cash_
+Contact us for querics on these qu '8tati94isa97@example: ,org",417.6859299998341,
+Template11_Instance33,rapidocr,"TAX INVOICE
+INVOICEIDINV58824280
+Date:18-Sep-2015
+Due Date : 02-Aug-2022
+Item Price Qty Amount
+Option seem issue. $37.50 2.00 $75.00
+Above partner. $57.18 6.00 $343.08
+DISCOUNT(4.97%): (-) 20.78
+SUB_TOTAL:418.08EUR
+TAX:VAT (5.92%): 24.75 EUR
+TOTAL:434.26EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note: All payments to be made in cash.",361.8342910001502,
+Template11_Instance33,paddleocr,"TAX INVOICE
+INVOICE ID INV58824280
+Date: 18-Sep-2015
+Due Date : 02-Aug-2022
+Item Price Qty Amount
+Option seem issue. $37.50 2.00 $75.00
+Above partner. $57.18 6.00 $343.08
+DISCOUNT(4.97%): (-) 20.78
+SUB_TOTAL: 418.08 EUR
+TAX:VAT (5.92%): 24.75 EUR
+TOTAL: 434.26 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Note: All payments to be made in cash.
+Contact us for queries on these quotationsag7@example.org",12074.196259000018,
+Template11_Instance40,tesseract,"COMMERCIAL INVOICE
+Invoice number INV/76-04/567
+Date: 15-Sep-1996
+Due Date : 19-Jul-2005
+Analysis force miss. $57.92 3.00 $173.76
+Popular wish matter. $31.77 2.00 $63.54
+Television cause season $20.81 1.00 $20.81
+As whom. $41.35 1.00 $41.35
+DISCOUNT(2.9%): (-) 8.68
+‘SUB_TOTAL : 299.46 EUR
+TAX:VAT (4.03%): 12.06 EUR
+TOTAL : 301.55 EUR
+‘Terms and Conditions
+will be charged if payment is not made within the due date.
+‘Thank you for your business!
+Emailslisa97@example.org",359.82548500010125,
+Template11_Instance40,easyocr,"COMMERCIAL INVOICE
+Invoice number INVI76-04/567
+Date: 15-Sep-1996
+Due Date 19-Jul-2005
+Jtem Price Ofv Amouunt
+Analysis force miss: S57.92 3.00 5173.76
+Popular wish matter. 531.77 2.00 563.54
+Television cause season. 520.81 1.00 520.81
+whom: 541.35 1.00 541.35
+DISCOUNT(2.9%): (-) 8.68
+SUB_TOTAL 299.46 EUR
+TAX:VAT (4.03%): 12.06 EUR
+TOTAL 301.55 EUR
+Terms ano Conditions
+will be charged payment _ not made within the due date_
+Thank you for your business!
+Email;Iisa97@example.org",467.24863000008554,
+Template11_Instance40,rapidocr,"COMMERCIALINVOICE
+InvoicenumberINV/76-04/567
+Date:15-Sep-1996
+DueDate:19-Jul-2005
+Item Price Qty Amount
+Analysisforcemiss. $57.92 3.00 $173.76
+Popularwishmatter. $31.77 2.00 $63.54
+Televisioncauseseason. $20.81 1.00 $20.81
+Aswhom. $41.35 1.00 $41.35
+DISCOUNT(2.9%): (-) 8.68
+SUB_TOTAL:299.46EUR
+TAX:VAT(4.03%):12.06EUR
+TOTAL:301.55EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:lisa97@example.org",365.5407170001581,
+Template11_Instance40,paddleocr,"COMMERCIAL INVOICE
+Invoice number INV/76-04/567
+Date: 15-Sep-1996
+Due Date : 19-Jul-2005
+Item Price Qty Amount
+Analysis force miss. $57.92 3.00 $173.76
+Popular wish matter. $31.77 2.00 $63.54
+Television cause season. $20.81 1.00 $20.81
+As whom. $41.35 1.00 $41.35
+DISCOUNT(2.9%): (-) 8.68
+SUB TOTAL: 299.46 EUR
+TAX:VAT (4.03%): 12.06 EUR
+TOTAL: 301.55 EUR
+Terms and Conditions
+will be charged if payment is not made within the due date.
+Thank you for your business!
+Email:lisa97@example.org",12839.259647000063,
+Template11_Instance42,tesseract,"TAX INVOICE
+Invoice number INV25702396
+Invoice Date: 08-Feb-2021
+Due Date : 11-Dec-2009
+Employee physical grow. $4.57 1.00 $4.57
+Cut best feeling single. $70.18 5.00 $350.90
+Position knowledge. $13.26 2.00 $26.52
+DISCOUNT(1.22%): (-) 4.66
+‘SUB_TOTAL : 381.99 EUR
+TAX:VAT (5.45%): 20.82 EUR
+TOTAL : 391.46 EUR
+Terms & Conditions
+4. Please sond payment within 8 days of receiving this invoice.
+‘There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes,
+Thank you for choosing us!
+Emailslisa97@example.org",428.0930019999687,
+Template11_Instance42,easyocr,"TAX INVOICE
+Invoice number INV25702396
+Invoice Dale: 08-Feb-2021
+Due Date 11-Dec-2009
+Jtem Price Olv Amount
+Employee physical grow. 54.57 1.00 54,57
+Cut best feeling single. 570.18 5.00 5350.90
+Position knowledge_ S13.26 2.00 526.52
+DISCOUNT(1.22%):
+SUB_TOTAL 381.99 EUR
+TAX:VAT (5.45%): 20.82 EUR
+TOTAL 391.46 EUR
+Terms Conditions
+Ple35 e seno payment within days receiving this invoice.
+There will be 2.59 interes charge per month on late invoices
+ea55 include the Invoice number Uour payment notes
+Thank you for choosing us!
+Email;Iisa97@example.org",530.6575659999453,
+Template11_Instance42,rapidocr,"TAXINVOICE
+InvoicenumberINV25702396
+InvoiceDate:08-Feb-2021
+DueDate:11-Dec-2009
+Item Price Qty Amount
+Employeephysicalgrow. $4.57 1.00 $4.57
+Cutbestfeeling single $70.18 5.00 $350.90
+Positionknowledge. $13.26 2.00 $26.52
+DISCOUNT(1.22%):(-) 4.66
+SUB_TOTAL:381.99EUR
+TAX:VAT (5.45%): 20.82 EUR
+TOTAL:391.46EUR
+Terms&Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Thank you for choosing us!
+Email:lisa97@example.org",460.811903999911,
+Template11_Instance42,paddleocr,"TAX INVOICE
+Invoice number INV25702396
+Invoice Date: 08-Feb-2021
+Due Date : 11-Dec-2009
+Item Price Qty Amount
+Employee physical grow. $4.57 1.00 $4.57
+Cut best feeling single. $70.18 5.00 $350.90
+Position knowledge. $13.26 2.00 $26.52
+DISCOUNT(1.22%): (-) 4.66
+SUB TOTAL: 381.99 EUR
+TAX:VAT (5.45%): 20.82 EUR
+TOTAL:391.46 EUR
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Thank you for choosing us!
+Email:lisa97@example.org",15805.976764999969,
+Template23_Instance15,tesseract,"TAX INVOICE
+King, Richards and Roy INVOICE 1D INvi41-39/592
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill o:April Reese
+393 Eric Summit
+Rachelburgh, NV 70405 US
+Tel:+(628)525-2497 aR
+Email:joseph24@example.com
+Site:https:/inguyen.com/
+Item Price Quantity Amount
+Lot serious. 79.94 4.00 79.94
+Laugh your administration 94.02 4.00 376.08
+TOTAL : 453.88 EUR
+Total in words: four hundred and fifty-
+three point eight eight",346.59290699983103,
+Template23_Instance15,easyocr,"TAX INVOICE
+King; Richards and Roy INVOICE ID INV/41-39/592
+Email:smithjeffrey@example net Thank you for choosing usl
+Bill to:April Reese
+393 Eric Summit
+Rachelburgh, NV 70405 US
+Tel:+(628)525-3497 Date 12-Jun-2002
+Email:joseph24@example com
+Site:https:Ilnguyen coml
+Item Price Quantity Amount
+Lot serious: 79.94 79.94
+Laugh your administration. 94.02 4.00 376.08
+TOTAL 453.88 EUR
+Total in words: four hundred and fifty --
+three point eight eight",370.28041999997185,
+Template23_Instance15,rapidocr,"TAXINVOICE
+King, Richards and Roy INVOICEID INV/41-39/592
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:April Reese
+393EricSummit
+Rachelburgh,NV70405US
+Tel:+(628)525-3497 Date:12-Jun-2002
+Email:joseph24@example.com
+Site:https://nguyen.com/
+Item Price Quantity Amount
+Lot serious. 79.94 1.00 79.94
+Laugh youradministration. 94.02 4.00 376.08
+TOTAL:453.88EUR
+Total in words: four hundred and fifty--
+three point eight eight",335.86359100013397,
+Template23_Instance15,paddleocr,"TAX INVOICE
+King, Richards and Roy INVOICE ID INV/41-39/592
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:April Reese
+393 Eric Summit
+Rachelburgh, NV 70405 US
+Tel:+(628)525-3497 Date: 12-Jun-2002
+Email:joseph24@example.com
+Site:https://nguyen.com/
+Item Price Quantity Amount
+Lot serious. 79.94 1.00 79.94
+Laugh your administration. 94.02 4.00 376.08
+TOTAL: 453.88 EUR
+Total in words: four hundred and fifty--
+three point eight eight",11656.254584999942,
+Template23_Instance26,tesseract,"COMMERCIAL INVOICE
+King, Richards and Roy INVOICE # INV/11-58/329
+Email:smithjeffrey@example.net Note:
+will leneyen Cole This order is shipped through blue dart courier
+530 Morris Lodge Suite 515
+West Richard, NV 18880 US
+Eee cement eee ii Invoice Date: 09-May-1994
+Site:https://moore-giles. biz!
+Item Price Quantity Amount
+Floor alone else. 9.41 6.00 56.46
+Many whose. 74.53 4.00 298.12
+Official 28.85 6.00 173.10
+Ask long machine. 3.73 6.00 22.38
+Enjoy film thing 76.65 6.00 459.90
+TOTAL : 1037.84 EUR
+Total in words: one thousand and thirty-
+-seven point eight four",465.6161670000074,
+Template23_Instance26,easyocr,"COMMERCIAL INVOICE
+King; Richards and Roy INVOICE INVI11-58/329
+Email:smithjeffrey@example net Note:
+Bill to Bryan Cole This order is shipped through blue dart courier
+530 Morris Lodge Suite 515
+West Richard, NV 18880 US
+Tel:+(0321644-5551 Invoice Date: 09-May-1994
+Email:youngmark@example com
+Site:https:Ilmoore-giles bizl
+Item Price Quantity Amount
+Floor alone else_ 9.41 6.00 56.46
+Many - whose. 74.53 4.00 298.
+Official. 28.85 6.00 173.10
+Ask long machine 3.73 6.00 22.38
+Enjoy film thing 76.65 6.00 459.90
+TOTAL 1037.84 EUR
+Total in words: one thousand and thirty-
+seven point eight four",538.9107969999714,
+Template23_Instance26,rapidocr,"COMMERCIALINVOICE
+King, Richards and Roy INVOICE#INV/11-58/329
+Email:smithjeffrey@example.net Note:.
+Billto:BryanCole This order is shipped through blue dart courier
+530 Morris Lodge Suite 515
+WestRichard,NV18880US
+Tel:+(032)644-5551 Invoice Date:09-May-1994
+Email:youngmark@example.com
+Site:https:/moore-giles.biz/
+Item Price Quantity Amount
+Floor alone else. 9.41 6.00 56.46
+Many whose. 74.53 4.00 298.12
+Official. 28.85 6.00 173.10
+Asklongmachine. 3.73 6.00 22.38
+Enjoy film thing. 76.65 6.00 459.90
+TOTAL:1037.84EUR
+Total in words:one thousand and thirty-
+-sevenpointeightfour",408.56501899997966,
+Template23_Instance26,paddleocr,"COMMERCIALINVOICE
+King, Richards and Roy INVOICE # INV/11-58/329
+Email:smithjeffrey@example.net Note:
+Bill to:Bryan Cole This order is shipped through blue dart courier
+530 Morris Lodge Suite 515
+West Richard, NV 18880 US
+Tel:+(032)644-5551 Invoice Date: 09-May-1994
+Email:youngmark@example.com
+Site:https://moore-giles.biz/
+Item Price Quantity Amount
+Floor alone else. 9.41 6.00 56.46
+Many whose. 74.53 4.00 298.12
+Official. 28.85 6.00 173.10
+Ask long machine. 3.73 6.00 22.38
+Enjoy film thing. 76.65 6.00 459.90
+TOTAL: 1037.84 EUR
+Total in words: one thousand and thirty-
+-seven point eight four",15768.294228000059,
+Template23_Instance28,tesseract,"COMMERCIAL INVOICE
+King, Richards and Roy Invoice number INV33761478
+Note:
+Email:smithjeffrey@example.net
+This order is shipped through blue dart courier
+Bill to:Bobby Lewis
+57801 Jesse Drive
+New Kathy, NM 01112 US
+Tel:+(484)039-2077 i Oct:
+Petiecrosbecaisiniats Invoice Date: 31-Oct-2006
+Site:https://martinez-coleman.com!
+Item Price Quantity Amount
+Live citizen necessary. 79.42 4.00 317.68
+Next begin. 70.55 2.00 141.10
+New table company. 13.99 4.00 55.96
+TOTAL : 515.02
+Total in words: five hundred and fi-
+fteen point zero two",420.4170850000537,
+Template23_Instance28,easyocr,"COMMERCIAL INVOICE
+King; Richards and Roy Invoice number INV33761478
+Email:smithjeffrey@example net Note:
+Bill to Bobby Lewis This order is shipped through blue dart courier
+57801 Jesse Drive
+New Kathy, NM 01112 US
+Tel:+(4841039-2077 Invoice Date: 31-Oct-2006
+Email:joshua85 @example org
+Site:https:Ilmartinez-coleman coml
+Item Price Quantity Amount
+Live citizen necessary. 79.42 4.00 317.68
+Next begin. 70.55 2.00 141.10
+New table company 13.99 4.00 55.96
+TOTAL 515.02 $
+Total in words: five hundred and fi-
+fteen point zero two",439.80387500005236,
+Template23_Instance28,rapidocr,"COMMERCIALINVOICE
+King, Richards and Roy InvoicenumberINV33761478
+Email:smithjeffrey@example.net Note:
+Bill to:Bobby Lewis This order is shipped through bluedart courier
+57801Jesse Drive
+NewKathy,NM01112US
+Tel:+(484)039-2077 InvoiceDate:31-Oct-2006
+Email:joshua85@example.org
+Site:https://martinez-coleman.com/
+Item Price Quantity Amount
+Live citizen necessary. 79.42 4.00 317.68
+Next begin. 70.55 2.00 141.10
+Newtablecompany. 13.99 4.00 55.96
+TOTAL:515.02$
+Total inwords:fivehundred andfi-
+fteenpointzerotwo",380.781486999922,
+Template23_Instance28,paddleocr,"COMMERCIAL INVOICE
+King, Richards and Roy Invoice number INV33761478
+Email:smithjeffrey@example.net Note:
+Bill to:Bobby Lewis This order is shipped through blue dart courier
+57801 Jesse Drive
+New Kathy, NM 01112 US
+Tel:+(484)039-2077 Invoice Date: 31-Oct-2006
+Email:joshua85@example.org
+Site:https://martinez-coleman.com/
+Item Price Quantity Amount
+Live citizen necessary. 79.42 4.00 317.68
+Next begin. 70.55 2.00 141.10
+New table company. 13.99 4.00 55.96
+TOTAL : 515.02 $
+Total in words: five hundred and fi-
+fteen point zero two",13411.701609000147,
+Template23_Instance31,tesseract,"INVOICE
+Invoice number INV/87-96/362
+King, Richards and Roy
+Email:smithjeffrey@example.net
+Bill to:Gregory Weeks
+23913 Daniels Glens
+‘South Nicholaschester, NJ 51834 US
+Tel:+(141)038-5922
+Email:brian76@example.com
+Site:https://vega.com!
+Item
+‘Once check eye.
+Boy again.
+Bill
+Season.
+Total in words: seven hundred and seven-
+ty-five point seven five
+Thank you for choosing us!
+Price
+6.39
+97.34
+26.38
+44.89
+Quantity
+5.00
+5.00
+4.00
+3.00
+TOTAL : 775.75 §
+Date: 20-Feb-2011
+Amount
+31.95
+486.70
+105.52
+134.67",420.0525109999944,
+Template23_Instance31,easyocr,"INVOICE
+King; Richards and Roy Invoice number INV/87-96/362
+Email:smithjeffrey@example net Thank you for choosing usl
+Bill to:Gregory Weeks
+23913 Danicls Glens
+South Nicholaschester; NJ 51834 US
+Tel:+(1411038-5922 Date 20-Feb-2011
+Email:brian76@example.com
+Site:https:Ilvega.coml
+Item Price Quantity Amount
+Once check eye. 6.39 5.00 31.95
+Boy again 97.34 5.00 486.70
+Bill. 26.38 4.00 105.52
+Season_ 44.89 3.00 134. .67
+TOTAL 775.75 $
+Total in words: seven hundred and seven-
+ty-five point seven five",487.4158120001084,
+Template23_Instance31,rapidocr,"INVOICE
+King, Richards and Roy InvoicenumberINV/87-96/362
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:GregoryWeeks
+23913 Daniels Glens
+SouthNicholaschester,NJ51834US
+Tel:+(141)038-5922 Date:20-Feb-2011
+Email:brian76@example.com
+Site:https://vega.com
+Item Price Quantity Amount
+Once check eye. 6.39 5.00 31.95
+Boy again. 97.34 5.00 486.70
+Bill. 26.38 4.00 105.52
+Season. 44.89 3.00 134.67
+TOTAL:775.75$
+Total in words:seven hundredand seven-
+ty-fivepoint seven five",370.0844100001177,
+Template23_Instance31,paddleocr,"INVOICE
+King, Richards and Roy Invoice number INV/87-96/362
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:Gregory Weeks
+23913 Daniels Glens
+South Nicholaschester, NJ 51834 US
+Tel:+(141)038-5922 Date: 20-Feb-2011
+Email:brian76@example.com
+Site:https://vega.com/
+Item Price Quantity Amount
+Once check eye. 6.39 5.00 31.95
+Boy again. 97.34 5.00 486.70
+Bill. 26.38 4.00 105.52
+Season. 44.89 3.00 134.67
+TOTAL : 775.75 $
+Total in words: seven hundred and seven-
+ty-five point seven five",13969.461435000085,
+Template23_Instance32,tesseract,"INVOICE
+King, Richards and Roy INVOICE ID INV/26-08/854
+Note:
+Email:smithjeffrey@example.net
+This order is shipped through blue dart courier
+Bill to:Mark Rodriguez
+1846 Walker Views Apt. 977
+East Danny, VT 83443 US
+Tel:4(238)516-7271 ii
+Email:hurleyandrea@example.com Dates O9-Jur 1994
+Site:http:/iwww.foster-gibbs.com!
+Item Price Quantity Amount
+Almost clear stand. 17.32 5.00 86.60
+Whom treat. 32.53 5.00 162.65
+Social citizen probably. 87.35 1.00 87.35
+Vote school new. 17.50 2.00 35.00
+Lead other us Mr. 91.51 6.00 549.06
+TOTAL : 917.10 USD
+Total in words: nine hundred and s-
+‘eventeen point one",447.6025110000137,
+Template23_Instance32,easyocr,"INVOICE
+King; Richards and Roy INVOICE ID INV/26-08/854
+Email:smithjeffrey@example net Note:
+Bill to:Mark Rodriguez This order is shipped through blue dart courier
+846 Walker Views Apt: 977
+East Danny, VT 83443 US
+Tel:+(2381516-7271 Date 09-Jul-1994
+Email:hurleyandrea@example com
+Site:http Ilwww foster-gibbs coml
+Item Price Quantity Amount
+Almost clear stand: 17.32 5.00 86.60
+Whom treat: 32.53 5.00 162.65
+Social citizen probably_ 87.35 1.00 87.35
+Vote school new: 17.50 2.00 35.00
+Lead other us Mr. 91.51 6.00 549.06
+TOTAL 917.10 USD
+Total in words:  nine hundred and $-
+oventeen point one",521.6551799999252,
+Template23_Instance32,rapidocr,"INVOICE
+King, Richards and Roy INVOICEIDINV/26-08/854
+Email:smithjeffrey@example.net Note:
+Billto:MarkRodriguez This order is shipped through bluedart courier
+846 Walker Views Apt.977
+EastDannyVT83443US
+Tel:+(238)516-7271 Date:09-Jul-1994
+Email:hurleyandrea@example.com
+Site:http:/www.foster-gibbs.com/
+Item Price Quantity Amount
+Almost clear stand. 17.32 5.00 86.60
+Whom treat. 32.53 5.00 162.65
+Social citizen probably. 87.35 1.00 87.35
+Voteschoolnew. 17.50 2.00 35.00
+Lead other us Mr. 91.51 6.00 549.06
+TOTAL:917.10USD
+Total inwords:ninehundred ands-
+eventeenpointone",415.0786759998937,
+Template23_Instance32,paddleocr,"INVOICE
+King, Richards and Roy INVOICE ID INV/26-08/854
+Email:smithjeffrey@example.net Note:
+Bill to:Mark Rodriguez This order is shipped through blue dart courier
+846 Walker Views Apt. 977
+East Danny, VT 83443 US
+Tel:+(238)516-7271 Date: 09-Jul-1994
+Email:hurleyandrea@example.com
+Site:http://www.foster-gibbs.com/
+Item Price Quantity Amount
+Almost clear stand. 17.32 5.00 86.60
+Whom treat. 32.53 5.00 162.65
+Social citizen probably. 87.35 1.00 87.35
+Vote school new. 17.50 2.00 35.00
+Lead other us Mr. 91.51 6.00 549.06
+TOTAL : 917.10 USD
+Total in words: nine hundred and s-
+eventeen point one",15598.257964999902,
+Template23_Instance33,tesseract,"King, Richards and Roy
+Email:smithjeffrey@example.net
+Buyer :Nathan Hughes
+5232 Jones Station Suite 289
+Josephside, FM 97991 US
+Tel:+(773)809-5673
+Email:maria22@example.net
+Site:httpsi//berry-dominguez.com!
+Item
+State over.
+Social interview.
+It keep health.
+‘Campaign know beautiful
+Total in words: six hundred and sixt-
+y-six point nine nine
+INVOICE
+INVOICE ID INVI79-24/035
+Note:Total payment due in 14 days.
+Price
+62.36
+50.51
+69.11
+84.47
+Invoice Date: 09-Dec-2018
+Quantity
+3.00
+2.00
+3.00
+2.00
+TOTAL : 666.99 EUR
+Amount
+187.08
+101.02
+207.33
+168.94",392.87182199996096,
+Template23_Instance33,easyocr,"INVOICE
+King; Richards and Roy INVOICE ID INV/79-24/035
+Email:smithjeffrey@example net Note:Total payment due in 14 days_
+Buyer :Nathan Hughes
+5232 Jones Station Suite 289
+Josephside, FM 97991 US
+Tel:+(7731809-5673 Invoice Date: 09-Dec-2018
+Email:maria22@example_ Anet
+Site:https:Ilberry-dominguez coml
+Item Price Quantity Amount
+State over. 62.36 3.00 187.08
+Social interview. 50.51 2.00 101.02
+It keep health: 69.11 3.00 207.33
+Campaign know beautiful. 84.47 2.00 168.94
+TOTAL 666.99 EUR
+Total in words: six hundred and sixt-
+y-six point nine nine",464.01859499997045,
+Template23_Instance33,rapidocr,"INVOICE
+King, Richards and Roy INVOICEIDINV/79-24/035
+Email:smithjeffrey@example.net Note:Total payment due in 14 days.
+Buyer :Nathan Hughes
+5232Jones Station Suite289
+Josephside,FM97991US
+Tel:+(773)809-5673 InvoiceDate:09-Dec-2018
+Email:maria22@example.net
+Site:https://berry-dominguez.com/
+Item Price Quantity Amount
+State over. 62.36 3.00 187.08
+Social interview. 50.51 2.00 101.02
+Itkeephealth. 69.11 3.00 207.33
+Campaignknowbeautiful. 84.47 2.00 168.94
+TOTAL:666.99EUR
+Total in words:six hundredand sixt-
+y-six point nine nine",366.94660199987084,
+Template23_Instance33,paddleocr,"INVOICE
+King, Richards and Roy INVOICE ID INV/79-24/035
+Email:smithjeffrey@example.net Note:Total payment due in 14 days.
+Buyer :Nathan Hughes
+5232 Jones Station Suite 289
+Josephside, FM 97991 US
+Tel:+(773)809-5673 Invoice Date: 09-Dec-2018
+Email:maria22@example.net
+Site:https://berry-dominguez.com/
+Item Price Quantity Amount
+State over. 62.36 3.00 187.08
+Social interview. 50.51 2.00 101.02
+It keep health. 69.11 3.00 207.33
+Campaign know beautiful. 84.47 2.00 168.94
+TOTAL: 666.99 EUR
+Total in words: six hundred and sixt-
+y-six point nine nine",13765.573417000041,
+Template23_Instance49,tesseract,"INVOICE
+King, Richards and Roy INVOICE ID INVS5708148
+Email:smithjettrey@example.net Thank you for your business!
+Bill to:John Harrison
+168599 Miller Row Apt. 174
+West Alexisburgh, MS 52283 US
+Tel:+(210)915-6559 Fe
+Email:ronaldhill@example.org Dalen zeueranis
+Site:http:/iwww.stewart.org!
+Item Price Quantity Amount
+Skin current. 98.23 3.00 294.69
+Maybe feel remain. 48.39 3.00 145.17
+Impact cost yeah 88.26 1.00 88.26
+Fear decade. 26.28 3.00 78.84
+TOTAL : 626.18 EUR
+Total in words: six hundred and twent-
+y-six point one eight",402.14178500013986,
+Template23_Instance49,easyocr,"INVOICE
+King; Richards and Roy INVOICE ID INV55708148
+Email:smithjeffrey@example net Thank you for your businessl
+Bill to:John Harrison
+68599 Miller Row Apt: 174
+West Alexisburgh_ MS 52283 US
+Tel:+(2101915-6559 Date 22-Jan-2018
+Emailronaldhill@example org
+Site:http Ilwww stewart orgl
+Item Price Quantity Amount
+Skin current: 98.23 3.00 294.69
+Maybe feel remain_ 48.39 3.00 145.17
+Impact cost yeah_ 88.26 1,00 88.26
+Fear decade: 26.28 3.00 78.84
+TOTAL 626.18 EUR
+Total in words: six hundred and twent-
+y-six point one eight",481.700710000041,
+Template23_Instance49,rapidocr,"INVOICE
+King, Richards and Roy INVOICEIDINV55708148
+Email:smithjeffrey@example.net Thank you for your business!
+Bill to:John Harrison
+68599MillerRowApt.174
+WestAlexisburgh,MS52283US
+Tel:+(210)915-6559 Date:22-Jan-2018
+Email:ronaldhill@example.org
+Site:http:/www.stewart.org/
+Item Price Quantity Amount
+Skin current. 98.23 3.00 294.69
+Maybe feel remain. 48.39 3.00 145.17
+Impact cost yeah. 88.26 1.00 88.26
+Feardecade. 26.28 3.00 78.84
+TOTAL:626.18EUR
+Total in words:six hundredand twent-
+y-six point one eight",403.32807100003265,
+Template23_Instance49,paddleocr,"INVOICE
+King, Richards and Roy INVOICE ID INV55708148
+Email:smithjeffrey@example.net Thank you for your business!
+Bill to:John Harrison
+68599 Miller Row Apt. 174
+West Alexisburgh, MS 52283 US
+Tel:+(210)915-6559 Date: 22-Jan-2018
+Email:ronaldhill@example.org
+Site:http://www.stewart.org/
+Item Price Quantity Amount
+Skin current. 98.23 3.00 294.69
+Maybe feel remain. 48.39 3.00 145.17
+Impact cost yeah. 88.26 1.00 88.26
+Fear decade. 26.28 3.00 78.84
+TOTAL: 626.18 EUR
+Total in words: six hundred and twent-
+y-six point one eight",13823.84915900002,
+Template23_Instance75,tesseract,"COMMERCIAL INVOICE
+King, Richards and Roy Invoice number INV/81-23/644
+Email:smithjeffrey@example.net Note:Total payment due in 14 days.
+Bill to:Stephanie Lynch
+6417 Shaw Squares Apt. 201
+Meguirehaven, MS 74684 US
+Tel:4(637)351-3129 ; ne
+Email:kevinrichmond@example.net Invotoe Date: 29-Jan-2020
+Site:https://www.rodriguez-knapp.com/
+Item Price Quantity Amount
+By education third. 98.36 2.00 196.72
+Meeting team. 31.00 1.00 31.00
+Politics wide. 36.01 4.00 144.04
+Offer rise well. 43.65 3.00 130.95
+TOTAL : 509.35 §
+Total in words: five hundred and
+ne point three five",432.13912600003823,
+Template23_Instance75,easyocr,"COMMERCIAL INVOICE
+King; Richards and Roy Invoice number INVI81-23/644
+Email:smithjeffrey@example net Note:Total payment due in 14 days_
+Bill to:Stephanie Lynch
+6417 Shaw Squares Apt: 201
+Mcguirehaven, MS 74684 US
+Tel:+(6371351-3129 Invoice Date: 29-Jan-2020
+Email:kevinrichmond@example net
+Site:https:Ilwww rodriguez-knapp.coml
+Item Price Quantity Amount
+By education third. 98.36 2.00 196.72
+Meeting team_ 31.00 1.00 31.00
+Politics wide. 36.01 4.00 144.04
+Offer rise well: 43.65 3.00 130.95
+TOTAL 509.35
+Total in words: five hundred and ni-
+ne point three five",465.57195900004444,
+Template23_Instance75,rapidocr,"COMMERCIALINVOICE
+King, Richards and Roy InvoicenumberINV/81-23/644
+Email:smithjeffrey@example.net Note:Total payment due in 14 days.
+Bill to:Stephanie Lynch
+6417ShawSquaresApt.201
+Mcguirehaven,MS74684US
+Tel:+(637)351-3129 InvoiceDate:29-Jan-2020
+Email:kevinrichmond@example.net
+Site:https://www.rodriguez-knapp.com/
+Item Price Quantity Amount
+By education third. 98.36 2.00 196.72
+Meeting team. 31.00 1.00 31.00
+Politics wide. 36.01 4.00 144.04
+Offerrisewell. 43.65 3.00 130.95
+TOTAL:509.35$
+Total in words:five hundred and ni-
+nepointthree five",376.77507000012156,
+Template23_Instance75,paddleocr,"COMMERCIAL INVOICE
+King, Richards and Roy Invoice number INV/81-23/644
+Email:smithjeffrey@example.net Note:Total payment due in 14 days.
+Bill to:Stephanie Lynch
+6417 Shaw Squares Apt. 201
+Mcguirehaven, MS 74684 US
+Tel:+(637)351-3129 Invoice Date: 29-Jan-2020
+Email:kevinrichmond@example.net
+Site:https://www.rodriguez-knapp.com/
+Item Price Quantity Amount
+By education third. 98.36 2.00 196.72
+Meeting team. 31.00 1.00 31.00
+Politics wide. 36.01 4.00 144.04
+Offer rise well. 43.65 3.00 130.95
+TOTAL : 509.35 $
+Total in words: five hundred and ni-
+ne point three five",14236.883865999971,
+Template23_Instance82,tesseract,"COMMERCIAL INVOICE
+King, Richards and Roy INVOICE # 25M90-049
+Email:smithjftrey@example.net Thank you for choosing us!
+Bill toxJames Greene It
+3457 David Dale Apt. 417
+North Andreastad, PR 91430 US
+Tel:+(894)263-8527 ; pipes
+Email:donaldhill@example.com levoice.Pisten BEIuteaOes:
+Site:http:/iwwrw.lopez.net!
+Item Price Quantity Amount
+‘Campaign term nation, 1.62 6.00 9.72
+It these risk possible. 90.57 6.00 543.42
+Message phone. 41.50 6.00 249.00
+Later game describe. 10.11 2.00 20.22
+TOTAL : 854.04 USD
+Total in words: eight hundred and fift-
+y-four point zero four",425.4942509999182,
+Template23_Instance82,easyocr,"COMMERCIAL INVOICE
+King; Richards and Roy INVOICE 2YSM9d-049
+Email:smithjeffrey@example net Thank you for choosing usl
+Bill to:James Greene
+3457 David Dale Apt: 417
+North Andreastad PR 91430 US
+Tel:+(8941263-8527 Invoice Date: 07-Jul-2006
+Email:donaldhill@example com
+Site:http Ilwww lopez netl
+Item Price Quantity Amount
+Campaign term nation_ 1.62 6.00 9.72
+It these risk possible: 90.57 6.00 543.42
+Message phone_ 41.50 6.00 249.00
+Later game describe_ 10.11 2.00 20.22
+TOTAL 854.04 USD
+Total in words: eight hundred and fift-
+y-four point zero four",489.72566599991296,
+Template23_Instance82,rapidocr,"COMMERCIALINVOICE
+King, Richards and Roy INVOICE#2Y5M9d-049
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:JamesGreene Il
+3457David Dale Apt.417
+NorthAndreastad,PR91430US
+Tel:+(894)263-8527 InvoiceDate:07-Jul-2006
+Email:donaldhill@example.com
+Site:http://www.lopez.net/
+Item Price Quantity Amount
+Campaignterm nation. 1.62 6.00 9.72
+It these risk possible. 90.57 6.00 543.42
+Message phone. 41.50 6.00 249.00
+Later game describe. 10.11 2.00 20.22
+TOTAL:854.04USD
+Total in words:eight hundred and fift-
+y-four point zerofour",384.28838200002247,
+Template23_Instance82,paddleocr,"COMMERCIALINVOICE
+King, Richards and Roy INVOICE # 2Y5M9d-049
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:James Greene II
+3457 David Dale Apt. 417
+North Andreastad, PR 91430 US
+Tel:+(894)263-8527 Invoice Date: 07-Jul-2006
+Email:donaldhill@example.com
+Site:http://www.lopez.net/
+Item Price Quantity Amount
+Campaign term nation. 1.62 6.00 9.72
+It these risk possible. 90.57 6.00 543.42
+Message phone. 41.50 6.00 249.00
+Later game describe. 10.11 2.00 20.22
+TOTAL: 854.04 USD
+Total in words: eight hundred and fift-
+y-four point zero four",14534.97355400009,
+Template23_Instance86,tesseract,"INVOICE
+King, Richards and Roy INVOICE # 7133-185
+Email:smithjffrey@example.net Thank you for choosing us!
+Bill o:Laura Marshall
+73405 Brady Greon Suite 980
+Brownshire, DE 42413 US
+Tel:+(098)903-5803 ; sare
+eS claary Invoice Date: 04-Jan-2005
+Site:http:Ihaynes.com!
+Item Price Quantity Amount
+Language pressure election 83.74 6.00 502.44
+Face myself. 81.40 4.00 325.60
+First management. 651 1.00 651
+Party after pull challenge. 32.45 5.00 162.25
+Remain onto upon 67.29 5.00 336.45
+TOTAL : 1373.51 USD
+Total in words: one thousand, three hundred ai
+d seventy-three point five one",435.6319700000313,
+Template23_Instance86,easyocr,"INVOICE
+King; Richards and Roy INVOICE 7133-
+Email:smithjeffrey@example net Thank you for choosing usl
+Bill to:Laura Marshall
+73405 Brady Green Suite 980
+Brownshire, DE 42413 US
+Tel:+(0981903-5803 Invoice Date: 04-Jan-2005
+Email:Imcknight@example org
+Site:http Ilhaynes coml
+Item Price Quantity Amount
+Language pressure election . 83.74 6.00 502.44
+Face myself: 81.40 4.00 325.60
+First management. 6.51 1.00 6.51
+Party after pull . challenge_ 32.45 5.00 162.25
+Remain onto upon. 67.29 5.00 336.45
+TOTAL 1373.51 USD
+Total in words: one thousand, three hundred an-
+seventy-three point five one",532.9774120000366,
+Template23_Instance86,rapidocr,"INVOICE
+King, Richards and Roy INVOICE#7133-185
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:Laura Marshall
+73405Brady Green Suite980
+Brownshire,DE42413US
+Tel:+(098)903-5803 InvoiceDate:04-Jan-2005
+Email:lmcknight@example.org
+Site:http://haynes.com/
+Item Price Quantity Amount
+Languagepressure election. 83.74 6.00 502.44
+Face myself. 81.40 4.00 325.60
+First management. 6.51 1.00 6.51
+Party after pull challenge. 32.45 5.00 162.25
+Remainontoupon. 67.29 5.00 336.45
+TOTAL:1373.51USD
+Total in words:one thousand, three hundred an-
+d seventy-three point five one",390.9973300001184,
+Template23_Instance86,paddleocr,"INVOICE
+King, Richards and Roy INVOICE # 7133-185
+Email:smithjeffrey@example.net Thank you for choosing us!
+Bill to:Laura Marshall
+73405 Brady Green Suite 980
+Brownshire, DE 42413 US
+Tel:+(098)903-5803 Invoice Date: 04-Jan-2005
+Email:Imcknight@example.org
+Site:http://haynes.com/
+Item Price Quantity Amount
+Language pressure election. 83.74 6.00 502.44
+Face myself. 81.40 4.00 325.60
+First management. 6.51 1.00 6.51
+Party after pull challenge. 32.45 5.00 162.25
+Remain onto upon. 67.29 5.00 336.45
+TOTAL: 1373.51 USD
+Total in words: one thousand, three hundred an-
+d seventy-three point five one",15264.995420000105,
+Template30_Instance0,tesseract,"TAX INVOICE
+Invoice number 3Y3M2d-501
+Date: 19-Oct-1994
+SHIP_TO:
+John Kent
+'80942 Daniel Trafficway Suite 168
+Cynthia, NV 46650 US.
+Tol:+(394)917-0446
+Email:michaeljacobs@example.org
+Site:httpsisiwwrw.williamson.org!
+Oty Desei Unit Price Amount
+6.00 Nearly other see. 43.81 | 262.86
+4.00 __ Find television expect. 79.90 319.60
+‘Stock before medical, 31.87 31.87
+Total in words: six hundred and twent- ‘SUB_TOTAL : 614.33 USD
+y-four point zero one
+1. Please send payment within 8 days of receiving this invoice.
+‘There will be a 2.5% intorest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",447.6873969999815,
+Template30_Instance0,easyocr,"TAX INVOICE
+Invoice number 3Y3M2d-501
+Date: 19-Oct-1994
+SHIP To;
+John Kent
+80942 Daniel Trafficway Suite 168
+New Cynthia, NV 46650 US
+Tel:+(3941917-0446
+Email:michaeljacobs@example.org
+Site;https:Ilwww williamson,org/
+QLL Dexcriptin LiPrice IOUIL
+6.00 Nearly other see. 43.81 262.86
+Find television expect: 79.90 319.60
+1.00 Stock before medical 31.87 31.87
+Total in words:  six hundred and twent- SUB_TOTAL 614.33 USD
+y-four point zero one
+Terms Conditions
+Please send payment within days receiving this invoice
+Thero will be 590 intorest charge per month on Iate invoices.
+Please include the Invoice number in your payment notes",536.8396189999203,
+Template30_Instance0,rapidocr,"TAXINVOICE
+Invoicenumber3Y3M2d-501
+Date: 19-Oct-1994
+SHIP_TO:
+JohnKent
+80942DanielTrafficwaySuite168
+NewCynthia,NV46650US
+Tel:+(394)917-0446
+Email:michaeljacobs@example.org
+Site:https:/l/www.williamson.org/
+Qty Description Unit Price Amount
+6.00 Nearlyothersee. 43.81 262.86
+4.00 Find television expect. 79.90 319.60
+1.00 Stockbeforemedical. 31.87 31.87
+Total in words:six hundred and twent- SUB_TOTAL:614.33USD
+y-fourpointzeroone
+Terms&Conditions
+1.Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices
+2. Please include the Invoice number in your payment notes.",424.97331399999894,
+Template30_Instance0,paddleocr,"TAX INVOICE
+Invoice number 3Y3M2d-501
+Date: 19-Oct-1994
+SHIP TO:
+John Kent
+80942 Daniel Trafficway Suite 168
+New Cynthia, NV 46650 US
+Tel:+(394)917-0446
+Email:michaeljacobs@example.org
+Site:https://www.williamson.org/
+Qty Description Unit Price Amount
+6.00 Nearly other see. 43.81 262.86
+4.00 Find television expect 79.90 319.60
+1.00 Stock before medical. 31.87 31.87
+Total in words: six hundred and twent- SUB TOTAL: 614.33 USD
+y-four point zero one
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",14773.976391999895,
+Template30_Instance1,tesseract,"COMMERCIAL INVOICE
+INVOICE # 3Y8M1d-551
+Invoice Date: 18-Sep-2012
+SHIP_TO:
+Tiffany Stokes
+278 Terri Shoals
+South Lance, FL 42103 US
+Tol:+(377)488-9542
+Emailallenmartin@example.net
+Site:https:/iwwrw james-taylor.com!
+rip 4
+4.00 Collection interview. 362.72
+3.00 Car south well. 234.36
+Total in words: six hundred and ‘SUB_TOTAL : 597.08 USD
+{ght point six seven
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",368.40257300013945,
+Template30_Instance1,easyocr,"COMMERCIAL INVOICE
+INVOICE # 3Y8MId-551
+Invoice Date: 18-Sep-2012
+SHIP To;
+Tiffany Stokes
+278 Terri Shoals
+South Lance, FL 42103 US
+Tel:+(3771488-9542
+Email:allenmartin@example net
+Site:https:Itwww james-taylor: comi
+OLl Description LiFrice Amqunt
+Collection interview. 90.68 362.72
+3.00 Car south well: 78.12 234.36
+Total in words:  six hundred and ei- SUB_TOTAL 597.08 USD
+ght point six seven
+Terms and Conditions
+will be charged = payment not made within the due date_",411.96441799979766,
+Template30_Instance1,rapidocr,"COMMERCIALINVOICE
+INVOICE#3Y8M1d-551
+InvoiceDate:18-Sep-2012
+SHIP_TO:
+TiffanyStokes
+278Terri Shoals
+SouthLance,FL42103US
+Tel:+(377)488-9542
+Email:allenmartin@example.net
+Site:https://www.james-taylor.com/
+Qty Description Unit Price Amount
+4.00 Collection interview 90.68 362.72
+3.00 Car south well. 78.12 234.36
+Total in words:sixhundred and ei- SUB_TOTAL:597.08USD
+ghtpointsixseven
+Terms and Conditions
+will be charged if payment is not made within the due date.",365.62087700008306,
+Template30_Instance1,paddleocr,"COMMERCIAL INVOICE
+INVOICE #3Y8M1d-551
+Invoice Date: 18-Sep-2012
+SHIP_TO:
+Tiffany Stokes
+278 Terri Shoals
+South Lance, FL 42103 US
+Tel:+(377)488-9542
+Email:allenmartin@example.net
+Site:https://www.james-taylor.com/
+Qty Description Unit Price Amount
+4.00 Collection interview. 90.68 362.72
+3.00 Car south well. 78.12 234.36
+Total in words: six hundred and ei- SUB TOTAL : 597.08 USD
+ght point six seven
+Terms and Conditions
+will be charged if payment is not made within the due date.",12177.912336999952,
+Template30_Instance22,tesseract,"INVOICE
+INVOICE # INVe3490304
+Date: 22-Jan-2003
+Jasmine Warren
+441406 Ethan Cliff
+‘South Anthony, OK 77334 US
+‘Unit Pri
+| Qty _Deseriptis Amount
+1.00. Actually political. 28.12 28.12
+6.00 _Choice specific. 32.17
+,3.00 __| Reason career outside. 75.62
+12,00 | Culture should, 67.64 | 135.28
+2.00 et pull away. 30,09 60.18
+Total in words: six hundred and fi- ‘SUB_TOTAL : 643.46 $
+fty point four six
+‘Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+‘There will be a 2.5% intorest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",423.2361330000458,
+Template30_Instance22,easyocr,"INVOICE
+INVOICE # INV83490394
+Date: 22-Jan-2003
+SHIP To;
+Jasminc Warren
+41406 Ethan Cliff
+South Anthony; OK 77334 US
+Tel:+(1691761-6158
+Email:jenniferSO@example org
+Site;http licisneros.org/
+QLY Descriptio LiFrice AmWW
+1.00 Actually political 28.12 28.12
+Choice specific 32.17 193.02
+3.00 Reason career outside 75.62 226.86
+LOO Culture should_ 67.64 135.28
+Get pull away: 30.09 60.18
+Total in words:  six hundred and fi- SUB_TOTAL 643.46
+fty point four six
+Terms Conditions
+Please send payment within days receiving this invoice
+Thero will be 59 intcrest charge per month on Iate invoices:
+Please include the Invoice number in your payment notes",579.8361849999765,
+Template30_Instance22,rapidocr,"INVOICE
+INVOICE#INV83490394
+Date:22-Jan-2003
+SHIP_TO:
+JasmineWarren
+41406EthanCliff
+SouthAnthony,OK77334US
+Tel:+(169)761-6158
+Email:jennifer50@example.org
+Site:http:l/cisneros.org/
+Qty Description Unit Price Amount
+1.00 Actually political. 28.12 28.12
+6.00 Choice specific. 32.17 193.02
+3.00 Reason careeroutside 75.62 226.86
+2.00 Culture should. 67.64 135.28
+2.00 Get pull away. 30.09 60.18
+Total inwords:sixhundredandfi- SUB_TOTAL:643.46S
+fty pointfour six
+Terms&Conditions
+1.Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices
+2. Please include the Invoice number in your payment notes.",449.33585300009327,
+Template30_Instance22,paddleocr,"INVOICE
+INVOICE # INV83490394
+Date: 22-Jan-2003
+SHIP TO:
+Jasmine Warren
+41406 Ethan Cliff
+South Anthony, OK 77334 US
+Tel:+(169)761-6158
+Email:jennifer50@example.org
+Site:http://cisneros.org/
+Qty Description Unit Price Amount
+1.00 Actually political. 28.12 28.12
+6.00 Choice specific. 32.17 193.02
+3.00 Reason career outside. 75.62 226.86
+2.00 Culture should. 67.64 135.28
+2.00 Get pull away. 30.09 60.18
+Total in words: six hundred and fi- SUB TOTAL: 643.46 $
+fty point four six
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",15699.735502000067,
+Template30_Instance36,tesseract,"COMMERCIAL INVOICE
+INVOICE ID INVi30-09/141
+Invoice Date: 20-May-2008
+SHIP_TO:
+‘Anne Hernandez
+213 Tina Terrace Apt. 265,
+Larsonborg, NH 96068 US
+Tol:+(670)770-3939
+Email:briangregory@example.org
+Site:http:/www.cdominguez.com!
+Deseription
+4.00 Tough meet cell, 97.02
+5.00 Father cup. 28.85 444.25
+Total in words: five hundred and f- ‘SUB_TOTAL : 532.33 §
+ifty-two point one
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",344.4345030000022,
+Template30_Instance36,easyocr,"COMMERCIAL INVOICE
+INVOICE ID INVI30-09/141
+Invoice Date: 20-May-2006
+SHIP To;
+Anne Hemandcz
+213 Tina Terrace Apt: 265
+Larsonberg NH 96068 US
+Tel:+(6701770-3939
+Email:briangregory@example.org
+Site;http:Ilwww dominguez coml
+OLl Dscription LiFrice Amqunt
+Tough meet cell 97.02 388.08
+Father cup: 28.85 144.25
+Total in words: five hundred and SUB_TOTAL 532.33
+ifty-two point one
+Terms and Conditions
+will be charged = payment not made within the due date_",396.45785800007616,
+Template30_Instance36,rapidocr,"COMMERCIALINVOICE
+INVOICEIDINV/30-09/141
+Invoice Date: 20-May-2006
+SHIP_TO:
+Anne Hernandez
+213Tina TerraceApt.265
+Larsonberg,NH96068US
+Tel:+(670)770-3939
+Email:briangregory@example.org
+Site:http:llwww.dominguez.com/
+Qty Description Unit Price Amount
+4.00 Tough meet cell. 97.02 388.08
+5.00 Father cup. 28.85 144.25
+Total inwords:fivehundredandf- SUB_TOTAL:532.33S
+ifty-twopointone
+Terms and Conditions
+will be charged if payment is not made within the due date.",368.1019709999873,
+Template30_Instance36,paddleocr,"COMMERCIAL INVOICE
+INVOICE ID INV/30-09/141
+Invoice Date: 20-May-2006
+SHIP_TO:
+Anne Hernandez
+213 Tina Terrace Apt. 265
+Larsonberg, NH 96068 US
+Tel:+(670)770-3939
+Email:briangregory@example.org
+Site:http://www.dominguez.com/
+Qty Description Unit Price Amount
+4.00 Tough meet cell. 97.02 388.08
+5.00 Father cup. 28.85 144.25
+Total in words: five hundred and f- SUB TOTAL : 532.33 $
+ifty-two point one
+Terms and Conditions
+will be charged if payment is not made within the due date.",12392.884819000074,
+Template30_Instance39,tesseract,"COMMERCIAL INVOICE
+Invoice number INV45701038
+Invoice Date: 26-Apr-2001
+SHIP_TO:
+Larry Tran
+92319 David Ramp
+island, AK 28357 US
+Tol:e(746)443-1152
+Emalegonzalez@example.com
+Amount
+2.00 Team home. 47.22 94.44
+1,00 __ Need heart. 12.78 12.78.
+5.00 Part stil. 7.49 ___ 37.45
+3.00 Kid need. 48.49 145.47
+Total in words: two hundred and eight-
+yenine point six seven
+1. Please send payment within 8 days of receiving this invoice.
+‘There will be a 2.5% intorest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+‘SUB_TOTAL : 290.14 USD",406.44418900001256,
+Template30_Instance39,easyocr,"COMMERCIAL INVOICE
+Invoice number INV45701038
+Invoice Date: 26-Apr-2001
+SHIP To;
+Larty Tran
+92319 David Ramp
+Lewisland_ AK 28357 US
+Tel:+(7461413-1152
+Email:egonzalez@examplecom
+Site;http:Ilwww pope,coml
+OLL DAcripliu LiFrice MIUMMIT
+2.00 Team home 47.22 94.44
+1.00 Need heart: 12.78 12.78
+5.00 Part still_ 7.449 37.45
+Kid need. 48.49 145.47
+Total in words: two hundred and eight- SUB_TOTAL 290.14 USD
+y-nine point six seven
+Terms Conditions
+Please send payment within days receiving this invoice
+Thero will be 590 intorest charge per month on Iate invoices.
+Please include the Invoice number in your payment notes",551.6916680001032,
+Template30_Instance39,rapidocr,"COMMERCIALINVOICE
+InvoicenumberINV45701038
+InvoiceDate:26-Apr-2001
+SHIP_TO:
+LarryTran
+92319DavidRamp
+Lewisland,AK28357US
+Tel:+(746)413-1152
+Email:egonzalez@example.com
+Site:http://www.pope.com/
+Oty Deseription Unit Price Amount
+2.00 Teamhome. 47.22 94.44
+1.00 Need heart. 12.78 12.78
+5.00 Part still. 7.49 37.45
+3.00 Kid need. 48.49 145.47
+Total in words: two hundred and eight- SUB_TOTAL:290.14USD
+y-ninepointsixseven
+Terms&Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices
+2. Please include the Invoice number in your payment notes.",449.3663790001392,
+Template30_Instance39,paddleocr,"COMMERCIAL INVOICE
+Invoice number INV45701038
+Invoice Date: 26-Apr-2001
+SHIP_TO:
+Larry Tran
+92319 David Ramp
+Lewisland, AK 28357 US
+Tel:+(746)413-1152
+Email:egonzalez@example.com
+Site:http://www.pope.com/
+Qty Description Unit Price Amount
+2.00 Team home. 47.22 94.44
+1.00 Need heart. 12.78 12.78
+5.00 Part still. 7.49 37.45
+3.00 Kid need. 48.49 145.47
+Total in words: two hundred and eight- SUB TOTAL: 290.14 USD
+y-nine point six seven
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",15479.264461999946,
+Template30_Instance44,tesseract,"COMMERCIAL INVOICE
+Invoice number 8206-373
+Invoice Date: 01-Oct-2012
+SHIP_TO:
+Paula Lopez
+‘5943 Amber Mews Suite 390
+Gillborough, UT 27313 US.
+Tel:+(575)980-4400
+Email:toddgolden@example.org
+Site:https:/icastilo-mclaughlin.org/
+Qty _| Description Amount
+3.00 __| Husband husband. 166.68
+5.00 __ Beyond piece. 291.40.
+2.00 | Follow talk war. 98.98
+Total in words: five hundred and fifty- ‘SUB_TOTAL : 557.06 USD
+-one point three seven
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",377.34012700002495,
+Template30_Instance44,easyocr,"COMMERCIAL INVOICE
+Invoice number 8206-373
+Invoice Date: 01-Oct-2012
+SHIP To;
+Paula Lopez
+5943 Amber Mews Suite 390
+Gillborough; UT 27313 US
+Tel:+(5751980-4400
+Email:toddgolden@example org
+Site:https Ilcastillo-mclaughlin orgl
+QLL Deicriptiun LiPrice AMIOMMIL
+3.00 Husband husband 55.56 166.68
+5.00 Beyond piece. 58.28 291.40
+Follow talk war: 49.49 98.98
+Total in words: five hundred and fltty - SUB_TOTAL 557.06 USD
+~one point three seven
+Terms and Conditions
+will be charged = payment not made within the due date_",461.6474439999365,
+Template30_Instance44,rapidocr,"COMMERCIALINVOICE
+Invoicenumber8206-373
+Invoice Date:01-Oct-2012
+SHIP_TO:
+Paula Lopez
+5943AmberMewsSuite390
+Gillborough,UT27313US
+Tel:+(575)980-4400
+Email:toddgolden@example.org
+Site:https:/lcastillo-mclaughlin.org/
+Qty Description Unit Price Amount
+3.00 Husband husband. 55.56 166.68
+5.00 Beyond piece. 58.28 291.40
+2.00 Followtalk war. 49.49 98.98
+Total in words: five hundred and fifty- SUB_TOTAL:557.06USD
+-onepointthreeseven
+Terms and Conditions
+will be charged if payment is not made within the due date.",365.98402200002056,
+Template30_Instance44,paddleocr,"COMMERCIAL INVOICE
+Invoice number 8206-373
+Invoice Date: 01-Oct-2012
+SHIP_TO:
+Paula Lopez
+5943 Amber Mews Suite 390
+Gillborough, UT 27313 US
+Tel:+(575)980-4400
+Email:toddgolden@example.org
+Site:https://castillo-mclaughlin.org/
+Qty Description Unit Price Amount
+3.00 Husband husband. 55.56 166.68
+5.00 Beyond piece. 58.28 291.40
+2.00 Follow talk war. 49.49 98.98
+Total in words: five hundred and fifty- SUB TOTAL: 557.06 USD
+-one point three seven
+Terms and Conditions
+will be charged if payment is not made within the due date.",12666.52094999995,
+Template30_Instance47,tesseract,"COMMERCIAL INVOICE
+INVOICE ID INV40637025
+Invoice Date: 19-Feb-2021
+SHIP_TO:
+Timothy White
+15930 Montes Junctions
+‘Bowmanport, Vi 41925 US
+Tol:+(812)824-6249
+Emal:chudson@example net
+Description Am
+2.00 Service raise. 63.68 127.36
+4.00 Begin able. 5.83 23.32
+Total in words: one hundred and fift- ‘SUB_TOTAL : 150.68 §
+y-four point two two
+1. Please send payment within 8 days of receiving this invoice.
+‘There will be a 2.5% intorest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",384.50385900000583,
+Template30_Instance47,easyocr,"COMMERCIAL INVOICE
+INVOICE ID INV40637025
+Invoice Date: 19-Feb-2021
+SHIP To;
+Timothy White
+15930 Montes Junctions
+Bowmanport; VI 41925 US
+Tel:+(8121824-6249
+Email:chudson@example net
+Site:http ligraham-guerrero coml
+QL Description LiFrice AmquML
+2.00 Service raise. 63.68 127.36
+Begin able_ 5.83 23.32
+Total in words: ono hundred and fift- SUB_TOTAL 150.68
+y-four point two two
+Terms Conditions
+Please send payment within days receiving this invoice
+Thero will be 59 intcrest charge per month on Iate invoices:
+Please include the Invoice number in your payment notes",490.1280520000455,
+Template30_Instance47,rapidocr,"COMMERCIALINVOICE
+INVOICEIDINV40637025
+InvoiceDate:19-Feb-2021
+SHIP_TO:
+TimothyWhite
+15930MontesJunctions
+Bowmanport,VI41925US
+Tel:+(812)824-6249
+Email:chudson@example.net
+Site:http:/lgraham-guerrero.com/
+Qty Description Unit Price Amount
+2.00 Serviceraise. 63.68 127.36
+4.00 Begin able. 5.83 23.32
+Total inwords:onehundredand fift- SUB_TOTAL:150.68S
+y-fourpointtwotwo
+Terms&Conditions
+1.Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",408.9455169998928,
+Template30_Instance47,paddleocr,"COMMERCIAL INVOICE
+INVOICE ID INV40637025
+Invoice Date: 19-Feb-2021
+SHIP_TO:
+Timothy White
+15930 Montes Junctions
+Bowmanport, VI 41925 US
+Tel:+(812)824-6249
+Email:chudson@example.net
+Site:http://graham-guerrero.com/
+Qty Description Unit Price Amount
+2.00 Service raise. 63.68 127.36
+4.00 Begin able. 5.83 23.32
+Total in words: one hundred and fift- SUB TOTAL : 150.68 $
+y-four point two two
+Terms & Conditions
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.",15208.521138999913,
+Template30_Instance52,tesseract,"TAX INVOICE
+INVOICE 1D 7572-817
+Date: 29-Nov-2012
+5317 Janet Avenue Apt. 340
+‘Morenoburgh, VI 69116 US.
+Tol:+(745)156-9447
+Email:cpadilla@example.org
+Site:https:/hwww.henry-schmitt.info!
+Oty Unit “Amount
+5.00 10.66 53.30
+|5.00___| Difference together. 20.67 | _ 103.35
+6.00 | Arm, 81.84 491.04
+Total in words: six hundred and for- ‘SUB_TOTAL : 647.69 USD
+ty-seven point eight
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",346.6446850000011,
+Template30_Instance52,easyocr,"TAX INVOICE
+INVOICE ID 7572-817
+Date: 29-Nov-2012
+SHIP To;
+Kara Fisher
+5317 Janet Avenue Apt: 340
+Morenoburgh 69116 US
+Tel:+(7451156-9447
+Email:cpadilla@example org
+Site:https Ilwww henry-schmitt infol
+QLL Deicriptiun LiPrice AMIOM[
+5.00 Federal hot: 10.66 53.30
+5.00 Difference together. 20.67 103.35
+Arm 81.84 491.04
+Total in words: six hundred and for- SUB_TOTAL 647.69 USD
+ty-seven point eight
+Terms and Conditions
+will be charged = payment not made within the due date_",449.4813650001106,
+Template30_Instance52,rapidocr,"TAXINVOICE
+INVOICEID7572-817
+Date:29-Nov-2012
+SHIP_TO:
+Kara Fisher
+5317JanetAvenueApt.340
+Morenoburgh,VI69116US
+Tel:+(745)156-9447
+Email:cpadilla@example.org
+Site:https://www.henry-schmitt.info/
+Qty Description Unit Price Amount
+5.00 Federal hot. 10.66 53.30
+5.00 Difference together. 20.67 103.35
+6.00 Arm. 81.84 491.04
+Total in words: six hundred and for- SUB_TOTAL:647.69USD
+ty-sevenpointeight
+Terms and Conditions
+will be charged if payment is not made within the due date.",376.2378409999201,
+Template30_Instance52,paddleocr,"TAX INVOICE
+INVOICE ID 7572-817
+Date: 29-Nov-2012
+SHIP_TO:
+Kara Fisher
+5317 Janet Avenue Apt. 340
+Morenoburgh, VI 69116 US
+Tel:+(745)156-9447
+Email:cpadilla@example.org
+Site:https://www.henry-schmitt.info/
+Qty Description Unit Price Amount
+5.00 Federal hot. 10.66 53.30
+5.00 Difference together. 20.67 103.35
+6.00 Arm. 81.84 491.04
+Total in words: six hundred and for- SUB TOTAL: 647.69 USD
+ty-seven point eight
+Terms and Conditions
+will be charged if payment is not made within the due date.",12255.885256999818,
+Template30_Instance55,tesseract,"INVOICE
+INVOICE # INV42884772
+Invoice Date: 19-Sep-2006
+SHIP_TO:
+Mark Jon
+6131 Duran Rue Apt. 618
+Christopherborough, SC 91307 US
+Tel:+(540}434-7297
+Emalslester@oxampleorg
+:lhwww.murphy.com!
+ription A
+11.00 Safe onto might. 49.81 49.81
+3.00 Carry in plant. 87.78 263.34
+Total in words: three hundred and si- SUB_TOTAL : 313.15 EUR
+xteen point two eight
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",341.1781820000215,
+Template30_Instance55,easyocr,"INVOICE
+INVOICE # INV42884772
+Invoice Date: 19-Sep-2006
+SHIP To;
+Mark Joncs
+6131 Duran Rue Apt: 618
+Christopherborough; SC 91307 US
+Tel:+(5401434-7297
+Email:slester@example.org
+Site:http Ilwww murphy coml
+QL Description MilPice AmqumL
+JOO Safe onto might. 49.81 49.81
+3.00 Carry_in plant: 87.78 263.34
+Total in words: three hundred and si- SUB_TOTAL 313.15 EUR
+xteen point two eight
+Terms and Conditions
+will be charged = payment not made within the due date_",411.2585749999198,
+Template30_Instance55,rapidocr,"INVOICE
+INVOICE#INV42884772
+InvoiceDate:19-Sep-2006
+SHIP_TO:
+Mark Jones
+6131DuranRueApt.618
+Christopherborough,SC91307US
+Tel:+(540)434-7297
+Email:slester@example.org
+Site:http://www.murphy.com/
+Qty Description Unit Price Amount
+1.00 Safe onto might. 49.81 49.81
+3.00 Carry inplant. 87.78 263.34
+Total inwords:three hundredand si- SUB_TOTAL:313.15EUR
+xteenpointtwo eight
+Terms and Conditions
+will be charged if payment is not made within the due date.",339.05681200008075,
+Template30_Instance55,paddleocr,"INVOICE
+INVOICE # INV42884772
+Invoice Date: 19-Sep-2006
+SHIP_TO:
+Mark Jones
+6131 Duran Rue Apt. 618
+Christopherborough, SC 91307 US
+Tel:+(540)434-7297
+Email:slester@example.org
+Site:http://www.murphy.com/
+Qty Deseription Unit Price Amount
+1.00 Safe onto might. 49.81 49.81
+3.00 Carry in plant. 87.78 263.34
+Total in words: three hundred and si- SUB TOTAL : 313.15 EUR
+xteen point two eight
+Terms and Conditions
+will be charged if payment is not made within the due date.",11979.037607999999,
+Template30_Instance63,tesseract,"TAX INVOICE
+Invoice number 7577-976
+Invoice Date: 20-Oct-2013
+SHIP_TO:
+Mary Lewis
+747 Reyes Court
+East Tyler, AZ 46746 US
+Tol:+(827}465-0223
+Email:tuckerdavid@example.net
+Site:https:/iwwrw jackson. bizs
+3.00 Whatever happy people.
+1,00 Meeting allow off.
+Total in words: one hundred and n- ‘SUB_TOTAL : 188.75 §
+inety point seven
+‘Terms and Conditions
+will bo charged if payment is not made within the due date.",321.6134819999752,
+Template30_Instance63,easyocr,"TAX INVOICE
+Invoice number 7577-976
+Invoice Date: 20-Oct-2013
+SHIP To;
+Mary Lewis
+747 Reyes Court
+East Tyler, AZ 46746 US
+Tel:+(3271465-0223
+Email:tuckerdavid@example.net
+Site:https Ilwww jackson bizl
+QLl Description MnilPrice AmqumL
+3.00 Whatever_happy people_ 57.54 172.62
+1.00 Meeting allow off. 16.13 16.13
+Total in words: one hundred and n- SUB_TOTAL 188.75
+inety point seven
+Terms and Conditions
+will be charged = payment not made within the due date_",403.44433199993546,
+Template30_Instance63,rapidocr,"TAXINVOICE
+Invoicenumber7577-976
+Invoice Date:20-Oct-2013
+SHIP_TO:
+Mary Lewis
+747ReyesCourt
+EastTyler,AZ46746US
+Tel:+(327)465-0223
+Email:tuckerdavid@example.net
+Site:https:/l/www.jackson.bizl
+Qty Description Unit Price Amount
+3.00 Whatever happypeople. 57.54 172.62
+1.00 Meetingallowoff. 16.13 16.13
+Total inwords:onehundredand n- SUB_TOTAL:188.75S
+inetypointseven
+Terms and Conditions
+will be charged if payment is not made within the due date.",342.07699199987474,
+Template30_Instance63,paddleocr,"TAX INVOICE
+Invoice number 7577-976
+Invoice Date: 20-Oct-2013
+SHIP_TO:
+Mary Lewis
+747 Reyes Court
+East Tyler, AZ 46746 US
+Tel:+(327)465-0223
+Email:tuckerdavid@example.net
+Site:https://www.jackson.biz/
+Qty Description Unit Price Amount
+3.00 Whatever happy people. 57.54 172.62
+1.00 Meeting allow off. 16.13 16.13
+Total in words: one hundred and n- SUB TOTAL: 188.75 $
+inety point seven
+Terms and Conditions
+will be charged if payment is not made within the due date.",11778.144978,
+Template49_Instance6,tesseract,"Robinson-Carson
+GSTIN 37LTOQASACEIZS
+‘Address:28713 Hart Fort Suite 267
+‘Stewarttown, Ml 55458 US
+Buyer :Penny Edwards
+39164 Bruce Ramp Suite 587
+West Jessicaberg, LA 28277 US
+Tel:+(496)846-3929
+Email:palmerhelen@oxample.org
+Site:http:/iwww.adams.com/
+62 06
+. ‘Oe. Date: 22-May-2017
+INVOICE ID 4YSMS0-287
+@
+°
+e@o
+BILL_10:
+Bianca Prince
+‘5071 Weaver Parks Apt. 117
+Bakerchester, TN 28929 US
+Tel:+(490)165-2880
+Emailsrbriggs@example.net
+Site:http://schmidt.com/
+Group federal quite.
+Seat under.
+Site lawyer instead easy.
+‘Shoulder such song require.
+$15.9; 5.00 $79.60
+$45.47 2.00 $90.94
+$19.96 4.00 $79.84
+$16.03 1.00 $16.03
+‘SUB_TOTAL : 266.41 EUR
+BALANCE DUE : 275.94 EUR
+Total in words: two hundred and sevent-
+y-five point nine four",487.63300299992807,
+Template49_Instance6,easyocr,"Robinson-Carson
+GSTIN 37LTOQASACEIZS Date: 22-May-2017
+INVOICE ID 4YSMSd-387
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Buyer :Penny Edwards BILL
+39164 Bruce Ramp Suite 587 Bianca Prince
+West Jessical berg LA 28277 US 5071 Weaver Parks Apt: 117
+Tel:+(4961846-3929 Bakerchester; TN 28929 US
+Email:palmerhelen@examplc org Tel:+(4901165-2880
+Site:http Ihwww adams comi Email:rbriggs@example net
+Sito http Ilschmidt com/
+Item Price Otv Amount
+Group federal quite. S15.92 5.00 S79.60
+Seat under. S45.47 2.00 S90.94
+Site lawyer instead easy: S19.96 4.00 579.84
+Shoulder such song require_ S16.03 1.00 516.03
+SUB_TOTAL 266.41 EUR
+BALANCE DUE 275.94 EUR
+Total in words: two hundred and sevent-
+y-five point nine four",606.069271000024,
+Template49_Instance6,rapidocr,"Robinson-Carson
+Date: 22-May-2017
+GSTIN37LTOQASACEIZS
+INVOICEID4Y5M5d-387
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Buyer:PennyEdwards BILL_TO:
+39164BruceRampSuite587 Bianca Prince
+West Jessicaberg,LA28277US 5071WeaverParksApt.117
+Tel:+(496)846-3929 Bakerchester,TN28929US
+Email:palmerhelen@example.org Tel:+(490)165-2880
+Site:http://www.adams.com/ Email:rbriggs@example.net
+Site:http://schmidt.com/
+Item Price Qty Amount
+Group federal quite. $15.92 5.00 $79.60
+Seat under. $45.47 2.00 $90.94
+Site lawyer instead easy. $19.96 4.00 $79.84
+Shoulder such song require. $16.03 1.00 $16.03
+SUBTOTAL:266.41EUR
+BALANCEDUE:275.94EUR
+Total in words:two hundred and sevent-
+y-five point nine four",494.31153699993047,
+Template49_Instance6,paddleocr,"Robinson-Carson
+Date: 22-May-2017
+GSTIN 37LTOQASACEIZS
+INVOICE ID 4Y5M5d-387
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Penny Edwards BILL_TO:
+39164 Bruce Ramp Suite 587 Bianca Prince
+West Jessicaberg, LA 28277 US 5071 Weaver Parks Apt. 117
+Tel:+(496)846-3929 Bakerchester, TN 28929 US
+Email:palmerhelen@example.org Tel:+(490)165-2880
+Site:http://www.adams.com/ Email:rbriggs@example.net
+Site:http://schmidt.com/
+Item Price Qty Amount
+Group federal quite. $15.92 5.00 $79.60
+Seat under. $45.47 2.00 $90.94
+Site lawyer instead easy. $19.96 4.00 $79.84
+Shoulder such song require. $16.03 1.00 $16.03
+SUB TOTAL:266.41 EUR
+BALANCE DUE: 275.94 EUR
+Total in words: two hundred and sevent-
+y-five point nine four",16088.159739000048,
+Template49_Instance9,tesseract,"Robinson-Carson
+GSTIN 37LTOQASACEIZS
+‘Address:28713 Hart Fort Suite 267
+‘Stewarttown, Ml 55458 US
+Bill o:Morgan Walker
+301 Gutierrez Trafficway
+North Arielhaven, TN 26123 US
+Tel:+(702)729-3859
+Sitezhttp://hill.com/
+62 06
+. ‘e_Date: 09-Feb-2000
+Invoice number 1966-282
+@
+°
+e@o
+BILL 10:
+Benjamin Walton
+71364 Robin Terrace
+Rodriguezport, AK 88291 US
+Tel:+(609)231-4280
+Email:iwilliams@example.net
+Site:https:/iwww.martin-leonard.com!
+Phone country identify.
+Threat list.
+Image detail
+Set election.
+$36.9. 3.00 $110.79
+$59.18 5.00 $295.90
+$11.46 2.00 $22.92
+$29.54 5.00 $147.70
+SUB_TOTAL : 57.31 $
+BALANCE DUE : 606.07 $
+Total in words: six hundred and si-
+x point zero seven,",456.4174350000485,
+Template49_Instance9,easyocr,"Robinson-Carson
+Date 0g-Feb-2OOO
+GSTIN 37LTOQASACEIZS
+Address:28713 Hart Fort Suite 267 Invoice number 1966-282
+Stewarttown; MI 55458 US
+Bill to:Morgan Walker BILL_TO:
+301 Gutierrez Trafficway Benjamin Walton
+North Arielhaven TN 28123 US 71364 Robin Terrace
+Tel:+(7021729-3859 Rodriguezport, AK 88291 US
+Email:zcarroll@example org Tel:+(6091231-4280
+Site:http:Ilhill coml Email:iwilliams@example net
+Sito https Ilwww martin-lconard coml
+Item Price Otv Amount
+Phone country identify. S36.93 3.00 S110.79
+Threat list, S59.18 5.00 S295.90
+Image detail. S11.46 2.00 522.92
+Set election_ S29.54 5.00 S147.70
+SUB_TOTAL 577.31
+BALANCE DUE 606.07 $
+Total in words: six hundred and si-
+point zero seven",578.7716820000242,
+Template49_Instance9,rapidocr,"Robinson-Carson
+Date:09-Feb-2000
+GSTIN37LTOQASACEIZS Invoicenumber1966-282
+Address:28713HartFortSuite267 80
+Stewarttown,MI55458US
+Bill to:MorganWalker BILL_TO:
+301GutierrezTrafficway BenjaminWalton
+NorthArielhaven,TN28123US 71364RobinTerrace
+Tel:+(702)729-3859 Rodriguezport,AK88291US
+Email:zcarroll@example.org Tel:+(609)231-4280
+Site:http://hill.com/ Email:iwilliams@example.net
+Site:https://www.martin-leonard.com/
+Item Price Qty Amount
+Phonecountry identify. $36.93 3.00 $110.79
+Threat list. $59.18 5.00 $295.90
+Image detail. $11.46 2.00 $22.92
+Set election. $29.54 5.00 $147.70
+SUBTOTAL:577.31S
+BALANCEDUE:606.07$
+Total in words: six hundred and si-
+xpointzero seven",464.4803780001894,
+Template49_Instance9,paddleocr,"Robinson-Carson
+Date: 09-Feb-2000
+GSTIN 37LTOQASACEIZS
+Invoice number 1966-282
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Bill to:Morgan Walker BILL_TO:
+301 Gutierrez Trafficway Benjamin Walton
+North Arielhaven, TN 28123 US 71364 Robin Terrace
+Tel:+(702)729-3859 Rodriguezport, AK 88291 US
+Email:zcarroll@example.org Tel:+(609)231-4280
+Site:http://hill.com/ Email:iwilliams@example.net
+Site:https://www.martin-leonard.com/
+Item Price Qty Amount
+Phone country identify. $36.93 3.00 $110.79
+Threat list. $59.18 5.00 $295.90
+Image detail. $11.46 2.00 $22.92
+Set election. $29.54 5.00 $147.70
+SUB TOTAL: 577.31 $
+BALANCE DUE : 606.07 $
+Total in words: six hundred and si-
+x point zero seven",15756.504798999913,
+Template49_Instance10,tesseract,"Robinson-Carson
+GSTIN 37LTOQASACEIZS
+‘Address:28713 Hart Fort Suite 267
+‘Stewarttown, Ml 55458 US
+Buyer :Kimberly Moran
+5404 Sandy Plains Apt. 291
+‘South Michael, ME 34122 US
+Tel:(754)794-5690
+Email:bryan26@example.com
+Site:http:/www.rowland-rodriguez.com!
+62 06
+eo e
+ee je
+BILL_TO:
+Shelby Forbes
+463 David Lodge Apt. 17
+Now Caroline, ME 28962 US
+Tol:+(489)111-7062
+Nor.
+‘Stop concern.
+Dark also everybody.
+$67.39 4.00 $269.56
+$84.27 4.00 $337.08
+$18.10 2.00 $36.20
+‘SUB_TOTAL : 642.84 USD
+BALANCE DUE : 638.53 USD
+Total in words: six hundred and thirty-
+eight point five three",467.4155799998516,
+Template49_Instance10,easyocr,"Robinson-Carson
+Date 12-Jul-2003
+GSTIN 37LTOQASACEIZS
+INVOICE # 5714-920
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Buyer :Kimberly Moran BILL_TO=
+5404 Sandy Plains Apt: 291 Shelby Forbes
+South Michael; ME 34122 US 463 David Lodge Apt 177
+Tel:+(7541794-5690 New Caroline, ME 28962 US
+Email:bryan26@example com Tel:+ (4891111-7062
+Site:http Ilwww rowland-rodriguez coml Email:gallaghermelissa @examp com
+Site https Ilmunoz-gutierrez coml
+Jtem Price Olv Amount
+Nor: S67.39 JOO S269.56
+Stop concern S84.27 S337.08
+Dark also everybody. S18.10 2.00 536.20
+SUB_TOTAL 642.84 USD
+BALANCE DUE 638.53 USD
+Total in words: six hundred and thirty-
+~eight point five three",577.4682850001227,
+Template49_Instance10,rapidocr,"Robinson-Carson
+Date:12-Jul-2003
+GSTIN37LTOQASACEIZS INVOICE#5714-920
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Buyer :Kimberly Moran BILL TO:
+5404SandyPlainsApt.291 ShelbyForbes
+SouthMichael,ME34122US 463David Lodge Apt.177
+Tel:+(754)794-5690 NewCaroline,ME28962US
+Email:bryan26@example.com Tel:+(489)111-7062
+Site:http://www.rowland-rodriguez.com/ Email:gallaghermelissa@example.com
+Site:https://munoz-gutierrez.com/
+Item Price Qty Amount
+Nor. $67.39 4.00 $269.56
+Stop concern. $84.27 4.00 $337.08
+Dark also everybody. $18.10 2.00 $36.20
+SUBTOTAL:642.84USD
+BALANCEDUE:638.53USD
+Total in words: six hundred and thirty-
+-eightpointfive three",498.7100170001213,
+Template49_Instance10,paddleocr,"Robinson-Carson
+Date: 12-Jul-2003
+GSTIN 37LTOQASACEIZS
+INVOICE # 5714-920
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Kimberly Moran BILL_TO:
+5404 Sandy Plains Apt. 291 Shelby Forbes
+South Michael, ME 34122 US 463 David Lodge Apt. 177
+Tel:+(754)794-5690 New Caroline, ME 28962 US
+Email:bryan26@example.com Tel:+(489)111-7062
+Site:http://www.rowland-rodriguez.com/ Email:gallaghermelissa@example.com
+Site:https://munoz-gutierrez.com/
+Item Price Qty Amount
+Nor. $67.39 4.00 $269.56
+Stop concern. $84.27 4.00 $337.08
+Dark also everybody. $18.10 2.00 $36.20
+SUB TOTAL:642.84 USD
+BALANCE DUE: 638.53 USD
+Total in words: six hundred and thirty-
+-eight point five three",15876.550454000153,
+Template49_Instance20,tesseract,"Robinson-Carson
+GSTIN 37LTOQASACEIZS
+‘Address:28713 Hart Fort Suite 267
+‘Stewarttown, Ml 55458 US
+Buyer :Nicole Ramirez
+58224 Moore Haven Apt. 730
+West Jamesburgh, NE 09549 US
+Tel:+(613)205-0108
+Email:jenniferflowers@example.org
+Site:https:/www.morton-oconnor.com/
+260
+bse foe, Date: 25-Apr-2009
+4 INVOICE ID INV28216462
+eo
+e@ eo
+BILL_TO:
+‘Spencer Hale
+26437 Huber Islands
+‘South Shannon,
+Tol:+(255)213-7651
+Email:cathyS5@example.net
+Site:https:/james-alvarez.info!
+IE 29660 US
+Build she produce.
+Discover.
+Six should act law.
+Population development.
+Beyond lear.
+$196.98
+$532.14
+$27.76
+$83.19
+$213.90
+‘SUB_TOTAL : 1053.97 §
+BALANCE DUE : 1082.90 $
+$65.66 3.00
+$88.69 6.00
+$27.76 1.00
+$83.19 1.00
+$42.78 5.00
+Total in words:
+ne thousand and
+ghty-two point nine",526.345235000008,
+Template49_Instance20,easyocr,"Robinson-Carson
+GSTIN 37LTOQASACEIZS Date: 25-Apr-2009
+INVOICE ID INV282 6462
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Buyer :Nicole Ramirez BILL_TO:
+58224 Moore Haven Apt: 730 Spencer Hale
+West Jamesburgh, NE 09549 US 26437 Huber Islands
+Tel:+(6131205-0106 South Shannon ME 29660 US
+Email:jenniferflowers@example org Tel:+(2551213-7651
+Site:https:Ilwww morton-oconnor coml Email:cathy55@example net
+Site https Iljames-alvarcz infol
+Jtem Price Otv Amouunt
+Build she produce. S65.66 3.00 S196.98
+Discover. S88.69 6.00 S532.14
+Six should act law; S27.76 1,00 527.76
+Population development: S83.19 .00 583.19
+Beyond earn; S42.78 5.00 S213.90
+SUB_TOTAL 1053.97
+BALANCE DUE 1082.90 $
+Total in words: one thousand and
+ghty-two point nine",642.7507240000523,
+Template49_Instance20,rapidocr,"Robinson-Carson
+Date: 25-Apr-2009
+GSTIN37LTOQASACEIZS
+INVOICEIDINV28216462
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Buyer:Nicole Ramirez BILL_TO:
+58224Moore HavenApt.730 Spencer Hale
+WestJamesburgh,NE09549US 26437 Huber Islands
+Tel:+(613)205-0106 SouthShannon,ME29660US
+Email:jenniferflowersexample.org Tel:+(255)213-7651
+Site:https://www.morton-oconnor.com/ Email:cathy55@example.net
+Site:https://james-alvarez.info/
+Item Price Qty Amount
+Build she produce. $65.66 3.00 $196.98
+Discover. $88.69 6.00 $532.14
+Six shouldactlaw. $27.76 1.00 $27.76
+Populationdevelopment. $83.19 1.00 $83.19
+Beyondlearn. $42.78 5.00 $213.90
+SUB_TOTAL:1053.97$
+BALANCEDUE:1082.90S
+Total in words:one thousand and ei-
+ghty-twopointnine",579.6501980003086,
+Template49_Instance20,paddleocr,"Robinson-Carson
+Date: 25-Apr-2009
+GSTIN 37LTOQASACEIZS
+INVOICE ID INV28216462
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Nicole Ramirez BILL_TO:
+58224 Moore Haven Apt. 730 Spencer Hale
+West Jamesburgh, NE 09549 US 26437 Huber Islands
+Tel:+(613)205-0106 South Shannon, ME 29660 US
+Email:jenniferflowers@example.org Tel:+(255)213-7651
+Site:https://www.morton-oconnor.com/ Email:cathy55@example.net
+Site:https://james-alvarez.info/
+Item Price Qty Amount
+Build she produce. $65.66 3.00 $196.98
+Discover. $88.69 6.00 $532.14
+Six should act law. $27.76 1.00 $27.76
+Population development. $83.19 1.00 $83.19
+Beyond learn. $42.78 5.00 $213.90
+SUB TOTAL: 1053.97 $
+BALANCE DUE: 1082.90 $
+Total in words: one thousand and ei-
+ghty-two point nine",18077.68360299997,
+Template49_Instance22,tesseract,"Robinson-Carson 62 90 e
+GSTIN S7LTOQASACEIZS ° Oe oe noun tt7
+‘Address:28713 Hart Fort Suite 267 29 °
+‘Stewarttown, MI 55458 US ° ed
+©@ S000
+Buyer :Daniel Welch BILL_TO:
+992 Wright Brooks Apt. 833, Zachary Morgan
+South Todd, MI 34511 US 4103 Robin Brooks
+Tel:#(782)983-3530 Teron Ms ac6 Us
+Email:browntaylor@example.com jo
+chekoisies Email:elisnicole@example.net
+Sitezhttps://www.cox.com/
+Site:https:/iwww.lopez.com!
+Production analysis know. $47.23 4.00 $188.92
+Or development. $86.23 2.00 $172.46
+‘SUB_TOTAL : 361.38 EUR
+BALANCE DUE : 374.19 EUR
+Total in words: three hundred and seve-
+nty-four point one nine",453.6383270001352,
+Template49_Instance22,easyocr,"Robinson-Carson
+Date 18-Dec-2016
+GSTIN 37LTOQASACEIZS
+INVOICE ID 4082-117
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Buyer Daniel Welch BILL_TO:
+992 Wright Brooks Apt: 833 Zachary Morgan
+South Todd, MI 34511 US 103 Robin Brooks
+Tel:+(7821983-3530 Taylorfort; MS 88256 US
+Email:browntaylor@example com Tel:+(3941194-0118
+Site:https:Ilwww cox comi Email;ellisnicole @example net
+Sito https Ilwww lopez coml
+Jtem Price Ofv Amount
+Production analysis know S47.23 S188.92
+Or development S86.23 2.00 S172.46
+SUB_TOTAL 361.38 EUR
+BALANCE DUE 374.19 EUR
+Total in words: three hundred and seve-
+nty-four point one nine",517.45820799988,
+Template49_Instance22,rapidocr,"Robinson-Carson
+Date:18-Dec-2016
+GSTIN37LTOQASACEIZS
+INVOICEID4082-117
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Buyer:Daniel Welch BILL_TO:
+992Wright BrooksApt.833 Zachary Morgan
+SouthTodd,MI34511US 103RobinBrooks
+Tel:+(782)983-3530 Taylorfort,MS88256US
+Email:browntaylor@example.com Tel:+(394)194-0118
+Site:https://www.cox.com/ Email:ellisnicole@example.net
+Site:https://www.lopez.com/
+Item Price Qty Amount
+Productionanalysisknow. $47.23 4.00 $188.92
+Ordevelopment. $86.23 2.00 $172.46
+SUBTOTAL:361.38EUR
+BALANCEDUE:374.19EUR
+Total in words:three hundred and seve-
+nty-fourpointonenine",462.6305560000219,
+Template49_Instance22,paddleocr,"Robinson-Carson
+Date: 18-Dec-2016
+GSTIN 37LTOQASACEIZS
+INVOICE ID 4082-117
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Daniel Welch BILL_TO:
+992 Wright Brooks Apt. 833 Zachary Morgan
+South Todd, MI 34511 US 103 Robin Brooks
+Tel:+(782)983-3530 Taylorfort, MS 88256 US
+Email:browntaylor@example.com Tel:+(394)194-0118
+Site:https://www.cox.com/ Email:ellisnicole@example.net
+Site:https://www.lopez.com/
+Item Price Qty Amount
+Production analysis know. $47.23 4.00 $188.92
+Or development. $86.23 2.00 $172.46
+SUB TOTAL: 361.38 EUR
+BALANCE DUE: 374.19 EUR
+Total in words: three hundred and seve-
+nty-four point one nine",14742.73782499995,
+Template49_Instance26,tesseract,"Robinson-Carson 62 90 e
+carn an soGaancers So 25 imate nberavazats
+‘Address:28713 Hart Fort Suite 267 29 °
+‘Stewarttown, MI 55458 US ° ed
+©@ S000
+Jonna Maxwell BILL_To:
+Valleys Suite 991 Mr. Travis Medonald
+Lake Troychester, LA 74214 US 277 Campbell Circe Apt. 657
+Tel:+(220)755-1273 Port Chrstinachester, AK 42291 US
+Email:aimeescott@example.org Tol:+(925)007-2497
+Site:http://www.robertson.com/
+Di CSO At |
+Start identify baby happen. $58.54 1.00 $58.54
+Place audience. $57.73 6.00 $346.38
+‘SUB_TOTAL : 404.92 USD
+BALANCE DUE : 401.42 USD
+Total in words: four hundred and -
+‘one point four two",492.03955999973914,
+Template49_Instance26,easyocr,"Robinson-Carson
+Invoice Dale: 23-Oci-2017
+GSTIN 37LTOQASACEIZS
+Address:28713 Hart Fort Suite 267 Invoice number 4Y3M2d-618
+Stewarttown; MI 55458 US
+Buyer :Donna Maxwell BILL_TO:
+286 Julie Valleys Suite 991 Travis Mcdonald
+Lake Troychester; LA 74214 US 277 Campbell Circle Apt: 667
+Tel:+(2201755-1273 Port Christinachester; AK 42291 US
+Email:aimeescott@examplc org Tel:+(9251007-2497
+Site:http Ilwww robertson coml Email:dennismelissa@example.org
+Sito:http Ilwright org/
+Jtem Price Ofv Amount
+Start identify baby happen. S58.54 S58.54
+Place audience. S57.73 6.00 S346.38
+SUB_TOTAL 404.92 USD
+BALANCE DUE 401.42 USD
+Total in words: four hundred and
+one point four two",517.045914999926,
+Template49_Instance26,rapidocr,"Robinson-Carson
+InvoiceDate:23-Oct-2017
+GSTIN37LTOQASACEIZS
+Invoicenumber4Y3M2d-618
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+QQ
+Buyer:Donna Maxwell BILL_TO:
+286Julie Valleys Suite 991 Mr.Travis Mcdonald
+LakeTroychester,LA74214US 277CampbellCircleApt.667
+Tel:+(220)755-1273 PortChristinachester,AK42291US
+Email:aimeescott@example.org Tel:+(925)007-2497
+Site:http://www.robertson.com/ Email:dennismelissa@example.org
+Site:http:/lwright.org/
+Item Price Qty Amount
+Start identify baby happen. $58.54 1.00 $58.54
+Place audience. $57.73 6.00 $346.38
+SUBTOTAL:404.92USD
+BALANCEDUE:401.42USD
+Total in words:four hundred and -
+onepointfourtwo",513.2265389997883,
+Template49_Instance26,paddleocr,"Robinson-Carson
+Invoice Date: 23-Oct-2017
+GSTIN 37LTOQASACEIZS
+Invoice number 4Y3M2d-618
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer:Donna Maxwell BILL_TO:
+286 Julie Valleys Suite 991 Mr. Travis Mcdonald
+Lake Troychester, LA 74214 US 277 Campbell Circle Apt. 667
+Tel:+(220)755-1273 Port Christinachester, AK 42291 US
+Email:aimeescott@example.org Tel:+(925)007-2497
+Site:http://www.robertson.com/ Email:dennismelissa@example.org
+Site:http://wright.org/
+Item Price Qty Amount
+Start identify baby happen. $58.54 1.00 $58.54
+Place audience. $57.73 6.00 $346.38
+SUB TOTAL:404.92 USD
+BALANCE DUE: 401.42 USD
+Total in words: four hundred and -
+one point four two",15164.065928000127,
+Template49_Instance38,tesseract,"Robinson-Carson 62 90 e
+carn an soGaancers BoB 25 ice nmnber ssmtacz0
+‘Address:28713 Hart Fort Suite 267 29 °
+‘Stewarttown, MI 55458 US ° ed
+©@ S000
+BILL_TO:
+3114 Mcintosh Stravenue Apt. 997 Hannah Mekinney
+New Michaelfort, GA 40639 US 41506 Holland Manor Suite 684
+Tel:+(737)207-6895 West Ronaldview, WV 49672 US
+Tol:+(855)597-9858
+Email:daniel07@example.org
+Site:http:!vww.davis.net!
+Email:gshelton@example.org
+Site:http://gibson.com!
+‘Over or page. $80.86 5.00 $404.30
+Source task $39.84 1.00 $39.84
+Include bag article. $72.23 5.00 $361.15
+‘SUB_TOTAL : 805.29 USD
+BALANCE DUE : 839.17 USD
+Total in words: eight hundred and thir-
+ty:nine point one seven",484.93248199974914,
+Template49_Instance38,easyocr,"Robinson-Carson
+Date 06-Dec-2022
+GSTIN 37LTOQASACEIZS
+Invoice number 3YSMId-320
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Buyer Candice Koch BILL_TO:
+3114 Mcintosh Stravenue Apt: 997 Hannah Mckinney
+New Michaelfort, GA 40639 US 1506 Holland Manor Suite 684
+Tel:+(7371207-6895 West Ronaldview; WV 49672 US
+Email:gshelton@examplc org Tel:+ (8551597-9858
+Site:http Ilgibson coml Email:daniel07 @example.org
+Sito http Ilwww davis netl
+Jtem Price Olv Amount
+Over or page. S80.86 5.00 S404.30
+Source task; S39.84 .00 539.84
+Include bag article. S72.23 5.00 S361.15
+SUB_TOTAL 805.29 USD
+BALANCE DUE 839.17 USD
+Total in words: cight hundred and thir-
+ty-nine point one seven",564.4487489998937,
+Template49_Instance38,rapidocr,"Robinson-Carson
+Date:06-Dec-2022
+GSTIN37LTOQASACEIZS
+Invoicenumber3Y5M1d-320
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Buyer:CandiceKoch BILL TO:
+3114McintoshStravenueApt.997 Hannah Mckinney
+NewMichaelfort,GA40639US 1506Holland Manor Suite 684
+Tel:+(737)207-6895 WestRonaldview,WV49672US
+Email:gshelton@example.org Tel:+(855)597-9858
+Site:http://gibson.com/ Email:daniel07@example.org
+Site:http://www.davis.net/
+Item Price Qty Amount
+Overorpage. $80.86 5.00 $404.30
+Sourcetask. $39.84 1.00 $39.84
+Include bag article. $72.23 5.00 $361.15
+SUBTOTAL:805.29USD
+BALANCEDUE:839.17USD
+Total in words: eight hundred and thir-
+ty-ninepointoneseven",468.9462760002243,
+Template49_Instance38,paddleocr,"Robinson-Carson
+Date: 06-Dec-2022
+GSTIN 37LTOQASACEIZS
+Invoice number 3Y5M1d-320
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Candice Koch BILL_TO:
+3114 Mcintosh Stravenue Apt. 997 Hannah Mckinney
+New Michaelfort, GA 40639 US 1506 Holland Manor Suite 684
+Tel:+(737)207-6895 West Ronaldview, WV 49672 US
+Email:gshelton@example.org Tel:+(855)597-9858
+Site:http://gibson.com/ Email:daniel07@example.org
+Site:http://www.davis.net/
+Item Price Qty Amount
+Over or page. $80.86 5.00 $404.30
+Source task. $39.84 1.00 $39.84
+Include bag article. $72.23 5.00 $361.15
+SUB TOTAL: 805.29 USD
+BALANCE DUE: 839.17 USD
+Total in words: eight hundred and thir-
+ty-nine point one seven",15595.73719700029,
+Template49_Instance43,tesseract,"Robinson-Carson
+GSTIN 37LTOQASACEIZS
+‘Address:28713 Hart Fort Suite 267
+‘Stewarttown, Ml 55458 US
+Buyer ‘Jessica Jenkins DDS
+262 Gonzalez Turnpike
+Bushborough, SC 70455 US
+Tel:#(072)209-8441
+Email:wilsonadam@example.org
+Site:https:/green-marshall.net!
+260
+sss woe
+@
+ee
+e
+BILL_TO:
+Danielle Cruz
+59551 Townsend Gateway Suite 733
+West Rayhaven, NH 93858 US,
+Tol:+(962}544-0322
+jones@example.org
+lowe-cummings.com/
+Produce fly.
+Hotel.
+$5.43
+$23.21
+1.00
+5.00
+$5.43
+$116.05
+‘SUB_TOTAL : 121.48 EUR
+BALANCE DUE : 124.65 EUR
+Total in words: one hundred and twent-
+y-four point six five",463.7538179999865,
+Template49_Instance43,easyocr,"Robinson-Carson
+GSTIN 37LTOQASACEIZS Date: 16-Sep-2019
+Address:28713 Hart Fort Suite 267 Invoice number 6145-609
+Stewarttown; MI 55458 US
+Buyer : Jessica Jenkins DDS BILL To:
+262 Gonzalez Turnpike Danielle Cruz
+Bushborough SC 70455 US 59551 Townsend Gateway Sulte 733
+Tel:+(0721209-8441 West Rayhaven; NH 93858 US
+Email:wilsonadam@example org Tel:+(9621544-0322
+Site:https:Ilgreen-marshall netl Email:zjones@example.org
+Sitehttps:Illowe-cummings coml
+Jtem Price Ofv Amount
+Produce fly. S5.43 .00 S5.43
+Hotel. S23.21 5.00 S116.05
+SUB_TOTAL 121.48 EUR
+BALANCE DUE : 124.65 EUR
+Total in words: one hundred and twent-
+y-four point six five",511.03024099984395,
+Template49_Instance43,rapidocr,"Robinson-Carson
+Date:16-Sep-2019
+GSTIN37LTOQASACEIZS
+Address:28713HartFortSuite267 Invoicenumber6145-609
+Stewarttown,MI55458US
+Buyer:JessicaJenkinsDDS BILL_TO:
+262GonzalezTurnpike Danielle Cruz
+Bushborough,SC70455US 59551TownsendGatewaySuite733
+Tel:+(072)209-8441 WestRayhaven,NH93858US
+Email:wilsonadam@example.org Tel:+(962)544-0322
+Site:https://green-marshall.net/ Email:zjones@example.org
+Site:https://lowe-cummings.com/
+Item Price Qty Amount
+Produce fly. $5.43 1.00 $5.43
+Hotel. $23.21 5.00 $116.05
+SUBTOTAL:121.48EUR
+BALANCEDUE:124.65EUR
+Total in words:one hundred and twent-
+y-four pointsixfive",455.6609149999531,
+Template49_Instance43,paddleocr,"Robinson-Carson
+Date: 16-Sep-2019
+GSTIN 37LTOQASACEIZS
+Invoice number 6145-609
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Buyer :Jessica Jenkins DDS BILL_TO:
+262 Gonzalez Turnpike Danielle Cruz
+Bushborough, SC 70455 US 59551 Townsend Gateway Suite 733
+Tel:+(072)209-8441 West Rayhaven, NH 93858 US
+Email:wilsonadam@example.org Tel:+(962)544-0322
+Site:https://green-marshall.net/ Email:zjones@example.org
+Site:https://lowe-cummings.com/
+Item Price Qty Amount
+Produce fly. $5.43 1.00 $5.43
+Hotel. $23.21 5.00 $116.05
+SUB TOTAL: 121.48 EUR
+BALANCE DUE: 124.65 EUR
+Total in words: one hundred and twent-
+y-four point six five",15000.290590000077,
+Template49_Instance64,tesseract,"Robinson-Carson 62 90 e
+carn an soGaancers So 25 iste mmber nve-oae4
+‘Address:28713 Hart Fort Suite 267 29 °
+‘Stewarttown, MI 55458 US ° ed
+©@ S000
+Bill to:Teresa Brooks BILL_TO:
+3377 Wood Rapid Sharon Moore
+West Karla, WA 33122 US 26876 Devin Meadow
+Tel:+(090)082-9620 Grayview, MS 52817 US
+Tel:+(062}495-1
+Email:robertod0@example.org
+Site:https:iwww jones-johnston.net!
+Email:stevendavis@example.org
+Site:httpsil/reeves.com/
+Road catch table. $31.63 6.00 $189.78
+From no describe. $62.88 6.00 $377.28
+‘SUB_TOTAL : 567.06 EUR
+BALANCE DUE : 578.68 EUR
+Total in words: five hundred and sevent-
+yceight point six eight",464.23905900019236,
+Template49_Instance64,easyocr,"Robinson-Carson
+Date 28-Jun-1997
+GSTIN 37LTOQASACEIZS Invoice number INV/76-01/394
+Address:28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Bill to: Teresa Brooks BILL_TO:
+3377 Wood Rapid Sharon Moore
+West Karla, WA 33122 US 26876 Devin Meadow
+Tel:+(0901082-9620 Grayview, MS 52817 US
+Email:stevendavis@example org Tel:+ (0621495-1848
+Site:https Ilreeves. conv Email-roberto40@example org
+Sito https Ilwww jones-johnston netl
+Jtem Price Ofv Amount
+Road catch table_ S31.63 6.00 S189.78
+From no describe S62.88 6.00 5377.28
+SUB_TOTAL 567.06 EUR
+BALANCE DUE 578.68 EUR
+Total in words:  five hundred and sevent-
+y-eight point six eight",517.4033949997465,
+Template49_Instance64,rapidocr,"Robinson-Carson
+Date: 28-Jun-1997
+GSTIN37LTOQASACEIZS
+InvoicenumberINV/76-01/394
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Bill to:Teresa Brooks BILL_TO:
+3377Wood Rapid Sharon Moore
+WestKarla,WA33122US 26876DevinMeadow
+Tel:+(090)082-9620 Grayview,MS52817US
+Email:stevendavis@example.org Tel:+(062)495-1848
+Site:https://reeves.com/ Email:roberto40@example.org
+Site:https://www.jones-johnston.net/
+Item Price Qty Amount
+Roadcatchtable. $31.63 6.00 $189.78
+From no describe. $62.88 6.00 $377.28
+SUBTOTAL:567.06EUR
+BALANCEDUE:578.68EUR
+Total in words:five hundred and sevent-
+y-eight point six eight",455.9883419997277,
+Template49_Instance64,paddleocr,"Robinson-Carson
+Date: 28-Jun-1997
+GSTIN 37LTOQASACEIZS
+Invoice number INV/76-01/394
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Bill to:Teresa Brooks BILL_TO:
+3377 Wood Rapid Sharon Moore
+West Karla, WA 33122 US 26876 Devin Meadow
+Tel:+(090)082-9620 Grayview, MS 52817 US
+Email:stevendavis@example.org Tel:+(062)495-1848
+Site:https://reeves.com/ Email:roberto40@example.org
+Site:https://www.jones-johnston.net/
+Item Price Qty Amount
+Road catch table. $31.63 6.00 $189.78
+From no describe. $62.88 6.00 $377.28
+SUB TOTAL: 567.06 EUR
+BALANCE DUE: 578.68 EUR
+Total in words: five hundred and sevent-
+y-eight point six eight",14568.88442599984,
+Template49_Instance74,tesseract,"Robinson-Carson
+ace Date: 05-Jan-2020
+carnssyuIoqaaacezs Sn 25 nice number Nvri-si725
+‘Address:28713 Hart Fort Suite 267 og
+‘Stewarttown, MI 55458 US eo
+e@o
+BILL_TO:
+Barbara Anderson
+East Kathleen, MP 79793 US
+Tel:+(345)741-8229
+Email:costajoshua@example.com
+Site:http:/www.brennan.netl
+6202 Bailey Walk
+Richardsmouth, IL $6419 US
+Tol:+(979)361-1312
+Emailjeffery20@example.com
+Site:https:/Imays.com!
+Present response far.
+Energy while tell.
+Fill,
+$50.36 5.00 $251.80
+$16.61 6.00 $99.66
+$52.25 4.00 $209.00
+‘SUB_TOTAL : 560.46 $
+BALANCE DUE : 570.33 $
+Total in words: five hundred and
+nty point three three",452.1078570001009,
+Template49_Instance74,easyocr,"Robinson-Carson
+Date 05-Jan-2020
+GSTIN 37LTOQASACEIZS
+Invoice number INV/18-33/725
+Address: 28713 Hart Fort Suite 267
+Stewarttown; MI 55458 US
+Bill to Zachary White BILL_TO:
+58389 Brian Vista Barbara Anderson
+East Kathleen; MP 79793 US 6202 Bailey Walk
+Tel:+(3451741-8229 Richardsmouth; 56419 US
+Email:costajoshua@example com Tel:+(9791361-1312
+Site:http Ilwww brennan netl Email:jeffery20 @examp com
+Sito https Ilmays coml
+Jtem Price Olv Amount
+Present response far S50.36 5.00 S251.80
+Energy while tell. S16.61 599.66
+Fill. S52.25 4.00 S209.00
+SUB_TOTAL 560.46
+BALANCE DUE 570.33 $
+Total in words:  five hundred and seve-
+nty point three three",539.5016259999466,
+Template49_Instance74,rapidocr,"Robinson-Carson
+Date: 05-Jan-2020
+GSTIN37LTOQASACEIZS
+InvoicenumberINV/18-33/725
+Address:28713HartFortSuite267
+Stewarttown,MI55458US
+Bill to:ZacharyWhite BILL_TO:
+58389BrianVista Barbara Anderson
+EastKathleen,MP79793US 6202BaileyWalk
+Tel:+(345)741-8229 Richardsmouth,IL56419US
+Email:costajoshua@example.com Tel:+(979)361-1312
+Site:http://www.brennan.net/ Email:jeffery20@example.com
+Site:https://mays.com/
+Item Price Qty Amount
+Presentresponsefar. $50.36 5.00 $251.80
+Energy while tell. $16.61 6.00 $99.66
+Fill. $52.25 4.00 $209.00
+SUBTOTAL:560.46S
+BALANCEDUE:570.33$
+Total in words:five hundred and seve-
+ntypointthreethree",484.63228099990374,
+Template49_Instance74,paddleocr,"Robinson-Carson
+Date: 05-Jan-2020
+GSTIN 37LTOQASACEIZS
+Invoice number INV/18-33/725
+Address:28713 Hart Fort Suite 267
+Stewarttown, MI 55458 US
+Bill to:Zachary White BILL_TO:
+58389 Brian Vista Barbara Anderson
+East Kathleen, MP 79793 US 6202 Bailey Walk
+Tel:+(345)741-8229 Richardsmouth, IL 56419 US
+Email:costajoshua@example.com Tel:+(979)361-1312
+Site:http://www.brennan.net/ Email:jeffery20@example.com
+Site:https://mays.com/
+Item Price Qty Amount
+Present response far. $50.36 5.00 $251.80
+Energy while tell. $16.61 6.00 $99.66
+Fill. $52.25 4.00 $209.00
+SUB TOTAL: 560.46 $
+BALANCE DUE : 570.33 $
+Total in words: five hundred and seve-
+nty point three three",15163.792925999587,
+Template50_Instance3,tesseract,"‘Stein-Fernandez
+‘Address:0344 Jonathan Club
+Port Patriciashire, PW 72063 US
+Item
+Food city able.
+Know sport.
+‘Terms and Conditions
+COMMERCIAL INVOICE
+BILL_TO:
+Erika Sanchez
+3847 Jackson Forges Dates 04-Se¥-2002
+Lake Denise, VT 36585 US Due Date : 08-Mar-2021
+Tel:+(086)646-9160
+Email:maryballard@example.net,
+Site:https://smithjohnson.com!
+Price Quantity Amount
+61.76 3.00 185.28
+92.36 3.00 277.08
+‘SUB_TOTAL : 462.36 EUR
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+DISCOUNT(2.07%): (-) 9.57
+TAXVAT (4.53%): 20.94 EUR
+TOTAL : 464.25 EUR
+Total in words: four hundred and sixt-
+y-four point two five
+Bank Name _ State Bank of California
+Branch Name Raf CAMP.
+Bank Account Number 17890515
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",497.64379899988853,
+Template50_Instance3,easyocr,"COMMERCIAL INVOICE
+Stein-Fernandez BILL_TO:
+Erika Sanchez Date: 04-Sep-2002
+3847 Jackson Forges
+Address= 0344 Jonathan Club Lake Denise, VT 36585 US Due Date 08-Mar-2021
+Port Patriciashire; PW 72063 US Tel:+ (0861646-9160
+Email:maryballard @example net
+Sito https:Ilsmith-johnson coml
+Item Price Quantity Amount
+Food city able_ 61.76 3.00 185.28
+Know sport. 92.36 3.00 277.08
+Terns ano Condinans SUB TOTAL 462.36 EUR
+will be charged pavment not made within the due date-
+DISCOUNT(2.07%): (-) 9.57
+TAX:VAT (4.539): 20.94 EUR
+Note:Total payment due in 14 days_ TOTAL 464.25 EUR
+Total in words: four hundred and sixt-
+Y-four point two five
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 17890515
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",674.9366170001849,
+Template50_Instance3,rapidocr,"COMMERCIALINVOICE
+Stein-Fernandez BILL_TO:
+Erika Sanchez Date: 04-Sep-2002
+3847JacksonForges
+Address:0344JonathanClub LakeDenise,VT36585US DueDate:08-Mar-2021
+PortPatriciashire,PW72063US Tel:+(086)646-9160
+Email:maryballard@example.net
+Site:https://smith-johnson.com/
+Item Price Quantity Amount
+Food city able. 61.76 3.00 185.28
+Knowsport. 92.36 3.00 277.08
+Terms and Conditions SUB_TOTAL:462.36EUR
+will be charged if payment is not made within the due date.
+DISCOUNT(2.07%):(-)9.57
+TAX:VAT(4.53%): 20.94EUR
+Note:Total payment due in14days. TOTAL:464.25EUR
+Total in words: four hundred and sixt-
+y-four pointtwo five
+BankName StateBank of California
+BranchName RafCAMP
+BankAccountNumber17890515
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",483.7010480000572,
+Template50_Instance3,paddleocr,"COMMERCIAL INVOICE
+Stein-Fernandez BILL_TO:
+Erika Sanchez Date: 04-Sep-2002
+3847 Jackson Forges
+Address:0344 Jonathan Club Lake Denise, VT 36585 US Due Date :08-Mar-2021
+Port Patriciashire, PW 72063 US Tel:+(086)646-9160
+Email:maryballard@example.net
+Site:https://smith-iohnson.com/
+Item Price Quantity Amount
+Food city able. 61.76 3.00 185.28
+Know sport. 92.36 3.00 277.08
+Terms and Conditions SUB TOTAL: 462.36 EUR
+will be charged if payment is not made within the due date.
+DISCOUNT(2.07%): (-) 9.57
+TAX:VAT (4.53%): 20.94 EUR
+Note:Total payment due in 14 days. TOTAL : 464.25 EUR
+Total in words: four hundred and sixt
+y-four point two five
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 17890515
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",19093.556642000294,
+Template50_Instance8,tesseract,"‘Stein-Fernandez
+‘Address:0344 Jonathan Club
+Port Patriciashire, PW 72063 US
+INVOICE
+BILL_To:
+Nicholas Thompson
+‘30583 Martin Forks Apt. 729
+Robertview, SO 94242 US.
+Tel:+(957}453-1567
+Email:angelbrady@example.org
+Site:http:/www.gutierrez-robinson.netl
+Date: 07-Dec-2008
+Due Date : 22-May-1995
+Item Price
+Technology sport. 4.64
+‘Space memory. 6.16
+Worker home. 774
+Terms & Conditions
+4. Please send payment within 8 days of receiving this invoice.
+There willbe a 2.5% intrest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note: All payments to be made in cash.
+Contact us for queries on these quotations.
+Bank Name Central Bank of Texas
+Branch Name Raf CAMP.
+Bank Account Number 10060913
+Bank Swift Code SBININBB250
+Quantity Amount
+2.00 9.28
+4.00 24.64
+1.00 7.74
+‘SUB_TOTAL : 41.66 $
+DISCOUNT(4.62%): (-) 1.92
+TAX:VAT (5.49%): 2.29 §
+TOTAL: 42.41 §
+Total in words: forty-two po-
+int four one
+Email:houstonjoyce@example.net",568.1355470001108,
+Template50_Instance8,easyocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Nicholas Thompson Date: 07-Dec-2008
+30583 Martin Forks Apt 729
+Address= 0344 Jonathan Club Robertview, SD 94242 US Due Date : 22-May-1995
+Port Patriciashire; PW 72063 US Tel:+ (9571453-1567
+Email;angelbrady@example org
+Sito http Ilwww guticrrez-robinson nctl
+Item Price Quantity Amount
+Technology sport: 2.00 9.28
+Space memory- 6.16 4.00 24.64
+Worker home. 7.74 1.00 7.74
+Terns Conditions SUB TOTAL 41.66
+Please 3eno payment within days receiving this Involce.
+There will be 5% interest charge per month on late Invoices DISCOUNT(4.62%): (-) 1.92
+Plcase Include the Involce number your payment notes
+TAX:VAT (5.499): 2.29
+Note: All payments to be made cash_ TOTAL 42.41 $
+Contact u5 for queries on these quotations:
+Total in words: forty-two po-
+Int four one
+Bank Name Central Bank of Texas
+Branch Name Raf CAMP
+Bank Account Number 10060913
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",794.9535920001836,
+Template50_Instance8,rapidocr,"INVOICE
+Stein-Fernandez BILL_TO:
+NicholasThompson Date: 07-Dec-2008
+30583MartinForksApt.729
+Address:0344JonathanClub Robertview,SD94242US Due Date:22-May-1995
+PortPatriciashire,PW72063US Tel:+(957)453-1567
+Email:angelbrady@example.org
+Site:http://www.gutierrez-robinson.net/
+Item Price Quantity Amount
+Technology sport. 4.64 2.00 9.28
+Spacememory. 6.16 4.00 24.64
+Workerhome. 7.74 1.00 7.74
+Terms&Conditions SUB_TOTAL:41.66$
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(4.62%):(-)1.92
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (5.49%): 2.29 $
+Note:All paymentstobemadeincash. TOTAL:42.41$
+Contactus forqueriesonthesequotations.
+Total in words: forty-two po-
+int fourone
+Bank Name Central BankofTexas
+BranchName RafCAMP
+BankAccountNumber10060913
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",575.4848619999393,
+Template50_Instance8,paddleocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Nicholas Thompson Date: 07-Dec-2008
+30583 Martin Forks Apt. 729
+Address:0344 Jonathan Club Robertview, SD 94242 US Due Date:22-May-1995
+Port Patriciashire, PW 72063 US Tel:+(957)453-1567
+Email:angelbrady@example.org
+Site:http://www.gutierrez-robinson.net/
+Item Price Quantity Amount
+Technology sport. 4.64 2.00 9.28
+Space memory. 6.16 4.00 24.64
+Worker home. 7.74 1.00 7.74
+Terms & Conditions SUB TOTAL : 41.66 $
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(4.62%): (-) 1.92
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (5.49%): 2.29 $
+Note: All payments to be made in cash. TOTAL : 42.41 $
+Contact us for queries on these quotations.
+Total in words: forty-two po-
+int four one
+Bank Name Central Bank of Texas
+Branch Name Raf CAMP
+Bank Account Number 10060913
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",21804.201370999635,
+Template50_Instance9,tesseract,"‘Stein-Fernandez
+‘Address:0344 Jonathan Club
+Port Patriciashire, PW 72063 US
+Item
+‘Sure huge city many.
+‘System paper race feeling.
+‘Terms and Conditions
+INVOICE
+BILL_TO:
+Brady Washington i 7
+975 May Squares Apt. 259 Involoe Date! 08-Feb-2002
+Robertsonburgh, PA 45020 US Due Date : 13-Jan-2017
+Tel:4(051)952-1575
+Emailsleekristi@example.org
+Site:http:/dixon-sharp.com!
+Price Quantity Amount
+58.40 1.00 58.40
+51.26 1.00 51.26
+‘SUB_TOTAL : 109.66 $
+will be charged if payment is not made within the due date.
+Note:Total payment due in 14 days.
+DISCOUNT(1.37%): (-) 1.5
+TAXVAT (6.61%): 7.25$
+TOTAL: 112.93 §
+Total in words: one hundred and twe-
+Ive point nine three
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP.
+Bank Account Number 18588477
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",491.595359999792,
+Template50_Instance9,easyocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Brady Washington Invoice Date: 06-Feb-2002
+975 May Squares Apt: 259
+Address:0344 Jonathan Club Robertsonburgh, PA 45020 US Due Date 13-Jan-2017
+Port Patriciashire; PW 72063 US Tel:+ (0511952-1575
+Email:leekristi@example,org
+Sito http Ildixon-sharp coml
+Item Price Quantity Amount
+Sure huge city many. 58.40 1.00 58.40
+System paper race feeling 51.26 1.00 51,26
+Terns ano Condinans SUB TOTAL 109.66
+will be charged pavment not made within the due date-
+DISCOUNT(1.37%): (-)
+TAX:VAT (6.61%): 7.25 $
+Note:Total payment due in 14 days_ TOTAL 112.93 $
+Total in words: one hundred and twe-
+Ive point nine three
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 18588477
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",657.4569650001649,
+Template50_Instance9,rapidocr,"INVOICE
+Stein-Fernandez BILL_TO:
+BradyWashington Invoice Date:06-Feb-2002
+975May Squares Apt.259
+Address:0344JonathanClub Robertsonburgh,PA45020US DueDate:13-Jan-2017
+PortPatriciashire,PW72063US Tel:+(051)952-1575
+Email:leekristi@example.org
+Site:http:/ldixon-sharp.com/
+Item Price Quantity Amount
+Sure huge city many. 58.40 1.00 58.40
+Systempaperracefeeling. 51.26 1.00 51.26
+Terms and Conditions SUB_TOTAL:109.66$
+will be charged if payment is not made within the due date.
+DISCOUNT(1.37%):(-) 1.5
+TAX:VAT (6.61%): 7.25 $
+Note:Total payment due in14days. TOTAL:112.93$
+Total in words:one hundred and twe-
+Ivepoint ninethree
+BankName Central Bank of Europe
+BranchName RafCAMP
+BankAccountNumber18588477
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",521.1141680001674,
+Template50_Instance9,paddleocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Brady Washington Invoice Date: 06-Feb-2002
+975 May Squares Apt. 259
+Address:0344 Jonathan Club Robertsonburgh, PA 45020 US Due Date : 13-Jan-2017
+Port Patriciashire, PW 72063 US Tel:+(051)952-1575
+Email:leekristi@example.org
+Site:http://dixon-sharp.com/
+Item Price Quantity Amount
+Sure huge city many. 58.40 1.00 58.40
+System paper race feeling. 51.26 1.00 51.26
+Terms and Conditions SUB TOTAL : 109.66 $
+will be charged if payment is not made within the due date.
+DISCOUNT(1.37%): (-) 1.5
+TAX:VAT (6.61%): 7.25 $
+Note:Total payment due in 14 days. TOTAL : 112.93 $
+Total in words: one hundred and twe-
+Ive point nine three
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 18588477
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",18619.5360239999,
+Template50_Instance38,tesseract,"‘Stein-Fernandez
+‘Address:0344 Jonathan Club
+Port Patriciashire, PW 72063 US
+Item
+Amount perhaps improve.
+Performance ahead huge.
+Whole drop.
+Terms & Conditions:
+TAX INVOICE
+BILL_To:
+Katherine Jones
+Seshacine Jones Invoice Date: 01-Nov-2000
+Hannaborough, HI 12002 US Due Date : 11-Jan-2017
+Tel:+(854)599-1467
+Emaikihenry@example.org
+Site:https:/iwww-finley-gonzales.infol
+Price Quantity Amount
+51.38 4.00 205.52
+19.07 1.00 19.07
+85.92 6.00 515.52
+‘SUB_TOTAL : 740.11 USD
+4. Please send payment within 8 days of receiving ths invoice.
+There willbe a 2.5% Interest charge per month on late invoices. 0)
+2. Please include the Invoice number in your payment notes DISCOUNTS) 62-54
+Note:
+This order is shipped through blue dart courier
+TAXVAT (6.55%): 48.47 USD
+TOTAL : 759.12 USD
+Total in words: seven hundred and fif-
+ty:nine point one two
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP.
+Bank Account Number 15902348
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",573.6191129999497,
+Template50_Instance38,easyocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Katherine Jones Invoice Dale: 01-Nov-2O0O
+233 Adam Road
+Address= 0344 Jonathan Club Hannaborough, HI 12002 US Due Date 11-Jan-2017
+Port Patriciashire; PW 72063 US Tel:+(8541599-1467
+Email:ihenry@example org
+Sito https:Itwww finley-gonzalcs infol
+Item Price Quantity Amount
+Amount perhaps improve_ 51.38 205.52
+Performance ahead huge 19.07 1.00 19.07
+Whole drop. 85.92 6.00 515.52
+Terns Conditions SUB TOTAL 740.11 USD
+Please 3eno payment within days receiving this Involce.
+There will be 5% interest charge per month on late Invoices DISCOUNT(1.15%): (-) 8.51
+Plcase Include the Involce number your payment notes
+TAX:VAT (6.559): 48.47 USD
+Note: TOTAL 759.12 USD
+This order Is shipped through blue dart courier
+Total in words: seven hundred and fif-
+ty-nine point one two
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 15902348
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",825.7448350000232,
+Template50_Instance38,rapidocr,"TAXINVOICE
+Stein-Fernandez BILL_TO:
+Katherine Jones InvoiceDate:01-Nov-2000
+233AdamRoad
+Address:0344JonathanClub Hannaborough,HI12002US DueDate:11-Jan-2017
+PortPatriciashire,PW72063US Tel:+(854)599-1467
+Email:ihenry@example.org
+Site:https://www.finley-gonzales.info/
+Item Price Quantity Amount
+Amountperhapsimprove. 51.38 4.00 205.52
+Performanceaheadhuge. 19.07 1.00 19.07
+Whole drop. 85.92 6.00 515.52
+Terms&Conditions SUB_TOTAL:740.11USD
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(1.15%):(-)8.51
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (6.55%): 48.47USD
+Note: TOTAL:759.12USD
+This order isshipped through blue dart courier
+Total in words:sevenhundredand fif-
+ty-ninepointone two
+Bank Name Central Bank of Europe
+BranchName RafCAMP
+BankAccountNumber15902348
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",579.1338640001413,
+Template50_Instance38,paddleocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Katherine Jones Invoice Date: 01-Nov-2000
+233 Adam Road
+Address:0344 Jonathan Club Hannaborough, HI 12002 US Due Date : 11-Jan-2017
+Port Patriciashire, PW 72063 US Tel:+(854)599-1467
+Email:ihenry@example.org
+Site:https://www.finley-gonzales.info/
+Item Price Quantity Amount
+Amount perhaps improve. 51.38 4.00 205.52
+Performance ahead huge. 19.07 1.00 19.07
+Whole drop. 85.92 6.00 515.52
+Terms & Conditions SUB TOTAL: 740.11 USD
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(1.15%): (-) 8.51
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (6.55%): 48.47 USD
+Note: TOTAL: 759.12 USD
+This order is shipped through blue dart courier
+Total in words: seven hundred and fif-
+ty-nine point one two
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 15902348
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",22128.067891000228,
+Template50_Instance41,tesseract,"‘Stein-Fernandez BILL_TO:
+Rachel Collier
+1679 Brian Rue
+‘Address:0344 Jonathan Club Lake Brandy, ME 31276 US Due Date : 08-Dec-2008
+Port Patriciashire, PW 72063 US _—_—Tel:+(863)395-4386
+INVOICE
+Invoice Date: 27-May-1998
+Email:qoconnell@example.net
+Site:https:/jackson-mill,
+Item
+Congress must nothing.
+Top opportunity inside.
+Maybe.
+Terms & Conditions:
+Price
+12.17
+86.83,
+53.22
+4. Please send payment within 8 days of receiving this invoice.
+There willbe a 2.5% intrest charge per month on late invoices.
+2. Please include the Invoice number in your payment notes.
+Note:
+This order is shipped through blue dart courier
+Bank Name Central Bank of USA
+Branch Name Raf CAMP.
+Bank Account Number 15178408
+Bank Swift Code SBININBB250
+com!
+Quantity Amount
+4.00 48.68
+5.00 434.15
+2.00 106.44
+SUB_TOTAL : 589.27 EUR
+DISCOUNT(2.27%): () 13.38,
+TAXVAT (3.04%): 47.92 EUR
+TOTAL : 584.80 EUR
+Total in words: five hundred and eig-
+hhty-four point eight
+Email:houstonjoyce@example.net",562.0024149998244,
+Template50_Instance41,easyocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Rachel Collier Invoice Dale: 27-May-1998
+1679 Brian Rue
+Address= 0344 Jonathan Club Lake Brandy, ME 31276 US Due Date 08-Dec-2008
+Port Patriciashire; PW 72063 US Tel:+(8631395-4386
+Email:qoconnell@example net
+Sito https:Iljackson-miller coml
+Item Price Quantity Amount
+Congress must nothing 12.17 48.68
+Top opportunity inside. 86.83 5.00 434.15
+Maybe. 53.22 2.00 106.44
+Terns Conditions SUB TOTAL 589.27 EUR
+Please 3eno payment within days receiving this Involce.
+There will be 5% interest charge per month on late Invoices DISCOUNT(2.27%): (-) 13.38
+Plcase Include the Involce number your payment notes
+TAX:VAT (3.049): 17.92 EUR
+Note: TOTAL 584.80 EUR
+This order Is shipped through blue dart courier
+Total in words: five hundred and eig-
+hty-four point eight
+Bank Name Central Bank of USA
+Branch Name Raf CAMP
+Bank Account Number 15178408
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",809.9228769997353,
+Template50_Instance41,rapidocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Rachel Collier Invoice Date: 27-May-1998
+1679BrianRue
+Address:0344JonathanClub LakeBrandy,ME31276US DueDate:08-Dec-2008
+PortPatriciashire,PW72063US Tel:+(863)395-4386
+Email:qoconnell@example.net
+Site:https://jackson-miller.com/
+Item Price Quantity Amount
+Congress must nothing. 12.17 4.00 48.68
+Top opportunity inside. 86.83 5.00 434.15
+Maybe. 53.22 2.00 106.44
+Terms&Conditions SUB_TOTAL:589.27EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge permonth on late invoices. DISCOUNT(2.27%):(-)13.38
+2. Please include the Invoice number in your payment notes.
+TAX:VAT(3.04%): 17.92EUR
+Note: TOTAL:584.80EUR
+This order is shipped through blue dart courier
+Total in words: five hundred and eig-
+hty-fourpointeight
+BankName Central Bank ofUSA
+BranchName Raf CAMP
+BankAccountNumber15178408
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",589.1130179998072,
+Template50_Instance41,paddleocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Rachel Collier Invoice Date: 27-May-1998
+1679 Brian Rue
+Address:0344 Jonathan Club Lake Brandy, ME 31276 US Due Date : 08-Dec-2008
+Port Patriciashire, PW 72063 US Tel:+(863)395-4386
+Email:qoconnell@example.net
+Site:https://jackson-miller.com/
+Item Price Quantity Amount
+Congress must nothing. 12.17 4.00 48.68
+Top opportunity inside. 86.83 5.00 434.15
+Maybe. 53.22 2.00 106.44
+Terms & Conditions SUB TOTAL : 589.27 EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(2.27%): (-) 13.38
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (3.04%): 17.92 EUR
+Note: TOTAL : 584.80 EUR
+This order is shipped through blue dart courier
+Total in words: five hundred and eig-
+hty-four point eight
+Bank Name Central Bank of USA
+Branch Name Raf CAMP
+Bank Account Number 15178408
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",22073.2078799997,
+Template50_Instance60,tesseract,"‘Stein-Fernandez
+‘Address:0344 Jonathan Club
+Port Patriciashire, PW 72063 US
+Item
+Feel sea experience.
+Able evidence.
+Perhaps open.
+Recent.
+Terms & Conditions:
+COMMERCIAL INVOICE
+BILL_To:
+Pamela Sampson ; “nor:
+142864 Allen Highway Invoice Date: 11-Apr-2002
+West Teresa, VA 07111 US Due Date : 12-Oct-2009
+Tel:+(325)635-1452
+Emaillgarrett@example.org
+Site:https:/iwhite.com!
+Price Quantity Amount
+89.32 6.00 535.92
+84.88 3.00 254.64
+72.44 1.00 72.44
+WAT 6.00 67.02
+‘SUB_TOTAL : 930.02 EUR
+4. Please send payment within 8 days of receiving ths invoice.
+There willbe a 2.5% Interest charge per month on late invoices. 0)
+2. Please include the Invoice number in your payment notes DISCOUNTS BO) (98-18
+‘Thank you for your business!
+TAXVAT (4.60%): 42.76 EUR
+TOTAL : 952.97 EUR
+Total in words: nine hundred and fift-
+y-two point nine seven
+Bank Name —_State Bank of England
+Branch Name Raf CAMP.
+Bank Account Number 13853807
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",583.0341799996859,
+Template50_Instance60,easyocr,"COMMERCIAL INVOICE
+Stein-Fernandez BILL_TO:
+Pamela Sampson Invoice Dale: 11-Apr-2002
+42861 Allen Highway
+Address:0344 Jonathan Club West Teresa; VA 07111 US Due Date 12-Oct-2009
+Port Patriciashire; PW 72063 US Tel:+ (3251635-1452
+Email:lgarrett@example org
+Sito:https:Ilwhite coml
+Item Price Quantity Amount
+Feel sea experience 89.32 535.92
+Able evidence. 84.88 254.64
+Perhaps open: 72.44 1.00 72.44
+Recent; 11.17 6.00 67.02
+Terns Conditions SUB TOTAL 930.02 EUR
+Please 3eno payment within days receiving this Involce.
+There will be 5% interest charge per month on late Invoices DISCOUNT(3.89%): (-) 36.18
+Plcase Include the Involce number your payment notes
+TAX:VAT (4.60%): 42.76 EUR
+Thank you for your businessl TOTAL 952.97 EUR
+Total in words: nine hundred and fift-
+y-two point nine seven
+Bank Name State Bank of [ England
+Branch Name Raf CAMP
+Bank Account Number  13853807
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",803.3901469998455,
+Template50_Instance60,rapidocr,"COMMERCIALINVOICE
+Stein-Fernandez BILL_TO:
+PamelaSampson InvoiceDate:11-Apr-2002
+42861Allen Highway
+Address:0344JonathanClub West Teresa, VA 07111 US DueDate:12-Oct-2009
+PortPatriciashire,PW72063US Tel:+(325)635-1452
+Email:igarrett@example.org
+Site:https://white.com/
+Item Price Quantity Amount
+Feel seaexperience. 89.32 6.00 535.92
+Ableevidence. 84.88 3.00 254.64
+Perhaps open.. 72.44 1.00 72.44
+Recent. 11.17 6.00 67.02
+Terms&Conditions SUB_TOTAL:930.02EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(3.89%):(-)36.18
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (4.60%): 42.76EUR
+Thankyouforyourbusiness! TOTAL:952.97EUR
+Total inwords:ninehundredand fift-
+y-twopointnineseven
+Bank Name StateBankof England
+BranchName RafCAMP
+BankAccountNumber13853807
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",860.8721229998082,
+Template50_Instance60,paddleocr,"COMMERCIAL INVOICE
+Stein-Fernandez BILL_TO:
+Pamela Sampson Invoice Date: 11-Apr-2002
+42861 Allen Highway
+Address:0344 Jonathan Club West Teresa, VA 07111 US Due Date : 12-Oct-2009
+Port Patriciashire, PW 72063 US Tel:+(325)635-1452
+Email:lgarrett@example.org
+Site:https://white.com/
+Item Price Quantity Amount
+Feel sea experience. 89.32 6.00 535.92
+Able evidence. 84.88 3.00 254.64
+Perhaps open. 72.44 1.00 72.44
+Recent. 11.17 6.00 67.02
+Terms & Conditions SUB TOTAL : 930.02 EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(3.89%): (-) 36.18
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (4.60%): 42.76 EUR
+Thank you for your business! TOTAL : 952.97 EUR
+Total in words: nine hundred and fift-
+y-two point nine seven
+Bank Name State Bank of England
+Branch Name Raf CAMP
+Bank Account Number 13853807
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",21531.960338999852,
+Template50_Instance67,tesseract,"TAX INVOICE
+‘Stein-Fernandez BILL_To:
+Richard Jacobs
+'52702 Vaughn Expressway Date 22-4200),
+‘Address:0344 Jonathan Club ‘South Greggberg, OR 96761 US Due Date : 25-Jun-1995,
+Port Patriciashire, PW 72063 US _—_—Tel:+(138)255.8988
+Email:osmith@example.com
+Site:http:/wwwlucas.info!
+Item Price Quantity Amount
+‘Support tax. 12.26 5.00 61.30
+Military give free. 48.58 6.00 291.48
+‘Terms and Conditions ‘SUB_TOTAL : 352.78 EUR
+will be charged if payment is not made within the due date.
+DISCOUNT(4.81%): (-) 16.97
+TAX:VAT (4.60%): 16.23 EUR
+‘Thank you for your business! TOTAL : 356.10 EUR
+Total in words: three hundred and -
+fifty-six point one
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP.
+Bank Account Number 17547140
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",494.72422700000607,
+Template50_Instance67,easyocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Richard Jacobs Date: 22-Mar-2007
+52702 Vaughn Expressway
+Address= 0344 Jonathan Club South Greggberg; OR 96761 US Due Date 25-Jun-1995
+Port Patriciashire; PW 72063 US Tel:+(1381255-8988
+Email:osmith@example: com
+Sito http Ilwww lucas info
+Item Price Quantity Amount
+Support tax: 12.26 5.00 61.30
+Military give free_ 48.58 291.48
+Terns ano Condinans SUB TOTAL 352.78 EUR
+will be charged pavment not made within the due date-
+DISCOUNT(4.81%): (-) 16.97
+TAX:VAT (4.60%): 16.23 EUR
+Thank you for your businessl TOTAL 356.10 EUR
+Total in words: three hundred and
+fifty-six point one
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 17547140
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",665.5868480002027,
+Template50_Instance67,rapidocr,"TAXINVOICE
+Stein-Fernandez BILL_TO:
+Richard Jacobs Date: 22-Mar-2007
+52702VaughnExpressway
+Address:0344JonathanClub SouthGreggberg,OR96761US DueDate:25-Jun-1995
+PortPatriciashire,PW72063US Tel:+(138)255-8988
+Email:osmith@example.com
+Site:http://www.lucas.info/
+Item Price Quantity Amount
+Supporttax. 12.26 5.00 61.30
+Military give free. 48.58 6.00 291.48
+Terms and Conditions SUB_TOTAL:352.78EUR
+will be charged if payment is not made within the due date.
+DISCOUNT(4.81%):(-)16.97
+TAX:VAT (4.60%): 16.23EUR
+Thank you for your business! TOTAL:356.10EUR
+Total in words:three hundred and -
+fifty-six point one
+Bank Name Central Bank of Europe
+BranchName RafCAMP
+BankAccountNumber17547140
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",495.02004800024224,
+Template50_Instance67,paddleocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Richard Jacobs Date: 22-Mar-2007
+52702 Vaughn Expressway
+Address:0344 Jonathan Club South Greggberg, OR 96761 US Due Date:25-Jun-1995
+Port Patriciashire, PW 72063 US Tel:+(138)255-8988
+Email:osmith@example.com
+Site:http://www.lucas.info/
+Item Price Quantity Amount
+Support tax. 12.26 5.00 61.30
+Military give free. 48.58 6.00 291.48
+Terms and Conditions SUB TOTAL : 352.78 EUR
+will be charged if payment is not made within the due date.
+DISCOUNT(4.81%): (-) 16.97
+TAX:VAT (4.60%): 16.23 EUR
+Thank you for your business! TOTAL : 356.10 EUR
+Total in words: three hundred and -
+fifty-six point one
+Bank Name Central Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 17547140
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",18495.151034000173,
+Template50_Instance69,tesseract,"TAX INVOICE
+‘Stein-Fernandez BILL_To:
+Heather Butler
+He CET sett Invoice Date: 11-May-2017
+‘Address:0344 Jonathan Club Brianton, AK 10398 US Due Date : 01-May-2011
+Port Patriciashire, PW 72063 US __—_Tel:+(272)009-5422
+Email:vsimpson@example.com
+Site:http:/www.anderson.com/
+Item Price Quantity Amount
+Physical treatment necessary. 93.60 6.00 561.60
+Describe. 22.58 1.00 22.58
+Yourself fine politics. 13.10 1.00 13.10
+Election agent manager. 70.75, 6.00 424.50
+Improve parent task. 23.26 3.00 69.78
+‘Terms and Conditions ‘SUB_TOTAL : 1091.56 $
+will be charged if payment is not made within the due date.
+DISCOUNT(1.07%): (-) 11.68
+TAX:VAT (6.65%): 72.58 §
+Note:Total payment due in 14 days. TOTAL : 1118.84 §
+Total in words: one thousand, one hundred a-
+id eighteen point eight four
+Bank Name —_ State Bank of Europe
+Branch Name Raf CAMP.
+Bank Account Number 15288200
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",569.6516030002385,
+Template50_Instance69,easyocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Heather Butler Invoice Dale: 11-May-2017
+13428 Robecca Crest
+Address:0344 Jonathan Club Brianton, AK 10398 US Due Date : 01-May-2011
+Port Patriciashire; PW 72063 US Tel:+ (2721009-5422
+Email:vsimpson @example com
+Sito http Ilwww anderson coml
+Item Price Quantity Amount
+Physical treatment necessary. 93.60 6.00 561.60
+Describe_ 22.58 1.00 22.58
+Yourself fine politics 13.10 .00 13.10
+Election agent manager 70.75 6.00 424.50
+Improve parent task: 23.26 3.00 69.78
+Terns ano Condinans SUB TOTAL 1091.56
+will be charged pavment not made within the due date-
+DISCOUNT(1.07%): (-) 11.68
+TAX:VAT (6.65%): 72.58
+Note:Total payment due in 14 days_ TOTAL 1118.84
+Total in words: one thousand, one hundred
+nd eighteen point eight four
+Bank Name State Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 15288200
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",773.8472720002392,
+Template50_Instance69,rapidocr,"TAXINVOICE
+Stein-Fernandez BILL_TO:
+HeatherButler Invoice Date:11-May-2017
+13428RebeccaCrest
+Address:0344JonathanClub Brianton,AK10398US Due Date: 01-May-2011
+PortPatriciashire,PW72063US Tel:+(272)009-5422
+Email:vsimpson@example.com
+Site:http://www.anderson.com/
+Item Price Quantity Amount
+Physical treatment necessary. 93.60 6.00 561.60
+Describe. 22.58 1.00 22.58
+Yourself fine politics. 13.10 1.00 13.10
+Electionagent manager. 70.75 6.00 424.50
+Improveparenttask. 23.26 3.00 69.78
+Terms and Conditions SUB_TOTAL:1091.56$
+will be charged if payment is not made within the due date.
+DISCOUNT(1.07%): (-)11.68
+TAX:VAT (6.65%): 72.58 $
+Note:Total paymentdue in14days. TOTAL:1118.84$
+Total in words:one thousand,one hundreda
+nd eighteenpointeight four
+Bank Name StateBankof Europe
+BranchName Raf CAMP
+BankAccountNumber15288200
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",569.4205429999784,
+Template50_Instance69,paddleocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Heather Butler Invoice Date: 11-May-2017
+13428 Rebecca Crest
+Address:0344 Jonathan Club Brianton, AK 10398 US Due Date:01-May-2011
+Port Patriciashire, PW 72063 US Tel:+(272)009-5422
+Email:vsimpson@example.com
+Site:http://www.anderson.com/
+Item Price Quantity Amount
+Physical treatment necessary. 93.60 6.00 561.60
+Describe. 22.58 1.00 22.58
+Yourself fine politics. 13.10 1.00 13.10
+Election agent manager. 70.75 6.00 424.50
+Improve parent task. 23.26 3.00 69.78
+Terms and Conditions SUB TOTAL: 1091.56 $
+will be charged if payment is not made within the due date.
+DISCOUNT(1.07%): (-) 11.68
+TAX:VAT (6.65%): 72.58 $
+Note:Total payment due in 14 days. TOTAL : 1118.84 $
+Total in words: one thousand, one hundred a-
+nd eighteen point eight four
+Bank Name State Bank of Europe
+Branch Name Raf CAMP
+Bank Account Number 15288200
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",21832.387935000042,
+Template50_Instance73,tesseract,"INVOICE
+‘Stein-Fernandez BILL_To:
+Samantha Davis
+Sainarata Dats Invoice Date: 31-Dec-2001
+‘Address:0344 Jonathan Club South Hannahmouth, UT 66871 US Due Date : 08-Jun-1999
+Port Patriciashire, PW 72063 US Tel:+(268)947-0375
+Email:megan78@example.net_
+Site:htipisims.com!
+Item Price Quantity Amount
+Alone certain range game. 83.13 1.00 83.13
+Heart happen. 96.07 3.00 288.21
+Investment teacher. 44.36 4.00 177.44
+Religious least enjoy. 75.99 4.00 303.96
+Choose decide. 20.50 6.00 123.00
+Terms & Conditions ;
+4, Please send payment within 8 days of receiving this invoice. SUBTOTAL 976,74 EUR
+There wilbe ae mterest charg per month on st nvoiees-——_EISCOUNT(S.67%): () 38.81
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (6.15%): 59.96 EUR
+Note:Total payment due in 14 days. TOTAL : 994.91 EUR
+Total in words: nine hundred and nine-
+ty-four point nine one
+Bank Name _ State Bank of California
+Branch Name Raf CAMP.
+Bank Account Number 16793536
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",608.7332679999236,
+Template50_Instance73,easyocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Samantha Davis Invoice Dale: 31-Dec-2001
+215 David Haven
+Address:0344 Jonathan Club South Hannahmouth, UT 66871 US Due Date 08-Jun-1999
+Port Patriciashire; PW 72063 US Tel:+ (2681947-0375
+Email:megan78@example net
+Sito https:Ilsims com/
+Item Price Quantity Amount
+Alone certain range game 83.13 1.00 83.13
+Heart happen_ 96.07 3.00 288.21
+Investment teacher. 44.36 .0O 177.44
+Religious least enjoy_ 75.99 4.00 303.96
+Choose decide 20.50 6.00 123.00
+Terns Conditions SUB TOTAL 975.74 EUR
+Please 3eno payment within days receiving this Involce.
+There will be 5% interest charge per month on late Invoices DISCOUNT(3.67%): (-) 35.81
+Plcase Include the Involce number Your payment notes
+TAX:VAT (6.159): 59.96 EUR
+Note:Total payment due in 14 days_ TOTAL 994.91 EUR
+Total in words: nine hundred and nine-
+ty-four point nine one
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 16793536
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",874.2714690001776,
+Template50_Instance73,rapidocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Samantha Davis InvoiceDate:31-Dec-2001
+215DavidHaven
+Address:0344JonathanClub SouthHannahmouth,UT66871US DueDate:08-Jun-1999
+PortPatriciashire,PW72063US Tel:+(268)947-0375
+Email:megan78@example.net
+Site:https://sims.com/
+Item Price Quantity Amount
+Alonecertainrangegame. 83.13 1.00 83.13
+Hearthappen. 96.07 3.00 288.21
+Investmentteacher. 44.36 4.00 177.44
+Religious leastenjoy. 75.99 4.00 303.96
+Choose decide. 20.50 6.00 123.00
+Terms&Conditions SUB_TOTAL:975.74EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge permonth on late invoices. DISCOUNT(3.67%):(-)35.81
+2. Please include the Invoice number in your payment notes.
+TAX:VAT(6.15%): 59.96 EUR
+Note:Total paymentdue in14days. TOTAL:994.91EUR
+Total in words:nine hundredand nine-
+ty-four point nine one
+Bank Name StateBank of California
+BranchName RafCAMP
+BankAccountNumber16793536
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",599.9247390000164,
+Template50_Instance73,paddleocr,"INVOICE
+Stein-Fernandez BILL_TO:
+Samantha Davis Invoice Date: 31-Dec-2001
+215 David Haven
+Address:0344 Jonathan Club South Hannahmouth, UT 66871 US Due Date : 08-Jun-1999
+Port Patriciashire, PW 72063 US Tel:+(268)947-0375
+Email:megan78@example.net
+Site:https://sims.com/
+Item Price Quantity Amount
+Alone certain range game. 83.13 1.00 83.13
+Heart happen. 96.07 3.00 288.21
+Investment teacher. 44.36 4.00 177.44
+Religious least enjoy. 75.99 4.00 303.96
+Choose decide. 20.50 6.00 123.00
+Terms & Conditions SUB TOTAL: 975.74 EUR
+1. Please send payment within 8 days of receiving this invoice.
+There will be a 2.5% interest charge per month on late invoices. DISCOUNT(3.67%): (-) 35.81
+2. Please include the Invoice number in your payment notes.
+TAX:VAT (6.15%): 59.96 EUR
+Note:Total payment due in 14 days. TOTAL : 994.91 EUR
+Total in words: nine hundred and nine-
+ty-four point nine one
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 16793536
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",23247.08279000015,
+Template50_Instance79,tesseract,"TAX INVOICE
+‘Stein-Fernandez BILL_To:
+Justin Mejia i nie
+See arvamumevee Invoice Date: 21-Jul-2015
+‘Address:0344 Jonathan Club Port Kyleside, GA 13188 US Due Date : 08-Sep-2017
+Port Patriciashire, PW 72063 US _—_—Tel:+(969)036-7196
+Email:hbailey@example.net
+Site:https:/iwww-hernandez-miller-biz!
+Item Price Quantity Amount
+Anything popular land. 89.65 4.00 358.60
+Near. 777 2.00 15.54
+‘Terms and Conditions SUB_TOTAL : 374.14 $
+will be charged if payment is not made within the due date.
+DISCOUNT(4.69%): (-) 17.55
+TAXVAT (4.33%): 16.21 $
+‘Thank you for choosing us! TOTAL : 379.99 §
+Total in words: three hundred and seven-
+ty:nine point nine nine
+Bank Name _ State Bank of California
+Branch Name Raf CAMP.
+Bank Account Number 15770183
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",552.0358660000966,
+Template50_Instance79,easyocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Justin Mejia Invoice Dale: 21-Jul-2015
+4919 Kelley Curve Sulte 092
+Address:0344 Jonathan Club Port Kyleside, GA 13188 US Due Date 08-Sep-2017
+Port Patriciashire; PW 72063 US Tel:+ (9691036-7196
+Email:hbailey@example net
+Sito https:Ilwww hernandez-millcr bizl
+Item Price Quantity Amount
+Anything popular land 89.65 4.00 358.60
+Near. 7.77 2.00 15.54
+Terns ano Condinans SUB TOTAL 374.14
+will be charged pavment not made within the due date-
+DISCOUNT(4.69%): (-) 17.55
+TAX:VAT (4.339): 16.21
+Thank you for choosing usl TOTAL 379.99 -
+Total in words: three hundred and seven
+ty-nine point nine nine
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 15770183
+Bank Swift Code SBININBB25O
+Email:houstonjoyce@example net",657.0575759997155,
+Template50_Instance79,rapidocr,"TAXINVOICE
+Stein-Fernandez BILL_TO:
+Justin Mejia InvoiceDate:21-Jul-2015
+4919KelleyCurveSuite 092
+Address:0344JonathanClub PortKyleside,GA13188US Due Date:08-Sep-2017
+PortPatriciashire,PW72063US Tel:+(969)036-7196
+Email:hbailey@example.net
+Site:https://www.hernandez-miller.bizl
+Item Price Quantity Amount
+Anything popular land. 89.65 4.00 358.60
+Near. 7.77 2.00 15.54
+Terms and Conditions SUB_TOTAL:374.14$
+will be charged if payment is not made within the due date.
+DISCOUNT(4.69%):(-)17.55
+TAX:VAT (4.33%): 16.21$
+Thank you for choosing us! TOTAL:379.99$
+Total in words:three hundred and seven-
+ty-nine point nine nine
+Bank Name StateBankof California
+BranchName Raf CAMP
+BankAccountNumber15770183
+BankSwiftCode SBININBB250
+Email:houstonjoyce@example.net",509.8299310002403,
+Template50_Instance79,paddleocr,"TAX INVOICE
+Stein-Fernandez BILL_TO:
+Justin Mejia Invoice Date: 21-Jul-2015
+4919 Kelley Curve Suite 092
+Address:0344 Jonathan Club Port Kyleside, GA 13188 US Due Date : 08-Sep-2017
+Port Patriciashire, PW 72063 US Tel:+(969)036-7196
+Email:hbailey@example.net
+Site:https://www.hernandez-miller.biz/
+Item Price Quantity Amount
+Anything popular land. 89.65 4.00 358.60
+Near. 7.77 2.00 15.54
+Terms and Conditions SUB TOTAL: 374.14 $
+will be charged if payment is not made within the due date.
+DISCOUNT(4.69%): (-) 17.55
+TAX:VAT (4.33%): 16.21 $
+Thank you for choosing us! TOTAL : 379.99 $
+Total in words: three hundred and seven-
+ty-nine point nine nine
+Bank Name State Bank of California
+Branch Name Raf CAMP
+Bank Account Number 15770183
+Bank Swift Code SBININBB250
+Email:houstonjoyce@example.net",18542.568969000058,

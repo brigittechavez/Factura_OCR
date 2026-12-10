@@ -1,0 +1,1 @@
+{"modelo": "yolov8s.pt", "epocas": 50, "imgsz": 864, "batch": 16}

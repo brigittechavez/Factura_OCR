@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factura OCR · YOLO + OCR</title>
+<meta name="description" content="Detección de campos de factura con YOLOv8s y lectura con OCR sobre el dataset FATURA: resultados, mejoras, factores y mitigación.">
+<style>
+@font-face{font-family:"Geist";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Geist Mono";src:url(fonts/geistmono-latin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Geist Mono";src:url(fonts/geistmono-symbols2.woff2) format("woff2");font-weight:100 900;font-display:block;unicode-range:U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F}
+
+:root{
+  --paper:#F2F1EC; --paper-2:#E7E6E0; --paper-3:#D9D8D0; --line:#CFCEC6; --white:#FBFBF8;
+  --ink:#17171C; --ink-2:#4B4B54; --ink-3:#84848C;
+  --night:#1D1E2C; --night-2:#282A3B; --night-3:#373950; --on-night:#EDECF4; --on-night-2:#A7A7BB;
+  --volt:#D6EC3D; --volt-wash:rgba(214,236,61,.42);
+  --lilac:#CBC6F7; --lilac-d:#A9A2EE; --lilac-2:#9089E8; --indigo:#4A4E9C; --olive:#8A9A1E; --stone:#B3B2AA;
+  --sans:"Geist",system-ui,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --stage:#0F1017;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stage);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- lienzo ---------- */
+.deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.slide{position:relative;width:min(100%,1600px);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--night);color:var(--on-night)}
+.frame{--u:calc(100cqw/160);position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(5.4*var(--u)) calc(6*var(--u)) calc(5.4*var(--u));font-size:calc(1.7*var(--u));line-height:1.4}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.notes{display:none}
+
+/* ---------- número de página ---------- */
+.meta{position:absolute;right:calc(6*var(--u));bottom:calc(2.2*var(--u));font:500 calc(1.05*var(--u))/1 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.dark .meta{color:var(--on-night-2)}
+.no-num .meta{display:none}
+
+/* ---------- contexto, dataset y metodología ---------- */
+.ctx{display:grid;grid-template-columns:calc(21*var(--u)) 1fr;gap:calc(1.6*var(--u));align-items:baseline;padding:calc(1.8*var(--u)) calc(2.2*var(--u))}
+.gen{flex:1;display:grid;grid-template-columns:calc(6*var(--u)) 1fr;gap:calc(1.6*var(--u));align-items:center;padding:calc(1.4*var(--u)) calc(2.2*var(--u))}
+.gen .s{margin-top:calc(.4*var(--u))}
+.pick{display:flex;align-items:baseline;gap:calc(1.4*var(--u));flex-wrap:wrap}
+.pick.mono{font-size:calc(1.5*var(--u));color:var(--indigo);background:var(--white);border-radius:calc(.6*var(--u));padding:calc(1*var(--u)) calc(1.2*var(--u));width:max-content;max-width:100%}
+.pick .big{font-size:calc(5.6*var(--u))}
+.spec{display:grid;grid-template-columns:calc(12*var(--u)) 1fr;column-gap:calc(2*var(--u));row-gap:calc(1.2*var(--u));margin:0}
+.spec dt{font:500 calc(1.05*var(--u))/1.6 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--on-night-2)}
+.spec dd{margin:0;font-size:calc(1.5*var(--u));line-height:1.35;color:var(--on-night)}
+pre.tree{margin:0;font:500 calc(1.12*var(--u))/2.05 var(--mono);color:var(--on-night);white-space:pre}
+pre.tree span{color:var(--volt)}
+pre.code{margin:0;font:500 calc(1.2*var(--u))/1.75 var(--mono);color:var(--ink-2);white-space:pre}
+pre.code .k{color:var(--indigo);font-weight:600}
+pre.code .c{color:var(--ink-3)}
+.stack{position:relative;padding:0 0 calc(3.2*var(--u)) calc(3.2*var(--u))}
+.stack .back{position:absolute;left:0;bottom:0;width:calc(100% - 3.2*var(--u))}
+.stack .front{position:relative}
+.inv.color img{filter:none}
+#fields .tr{height:calc(1.6*var(--u))}
+#fields .lb,#fields .vl{font-size:calc(1.02*var(--u))}
+.lane{flex:1;display:grid;grid-template-columns:calc(17*var(--u)) 1fr calc(20*var(--u));gap:calc(2.2*var(--u));align-items:center;background:var(--white);border-radius:calc(1.8*var(--u));padding:calc(1.6*var(--u)) calc(2.2*var(--u))}
+.ln-h{display:flex;flex-direction:column;gap:calc(1*var(--u))}
+.steps{display:flex;align-items:stretch;gap:calc(.5*var(--u))}
+.st{flex:1;min-width:0;background:var(--paper-2);border-radius:calc(1*var(--u));padding:calc(1.1*var(--u)) calc(1.3*var(--u));display:flex;flex-direction:column;justify-content:center;gap:calc(.5*var(--u))}
+.st b{font-size:calc(1.5*var(--u));font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.st span{font:500 calc(1.05*var(--u))/1.4 var(--mono);color:var(--ink-3)}
+.st.hi{background:var(--night);color:var(--on-night)}
+.st.hi span{color:var(--on-night-2)}
+.steps .ar{display:grid;place-items:center;color:var(--ink-3);flex:none}
+.steps .ar svg{width:calc(1.8*var(--u));height:calc(1.8*var(--u))}
+.ln-m{border-left:1px solid var(--line);padding-left:calc(2*var(--u));display:flex;flex-direction:column;gap:calc(.6*var(--u))}
+.ln-m p{margin:0;font:500 calc(1.25*var(--u))/1.45 var(--mono);color:var(--ink)}
+
+/* ---------- arquitectura y capturas ---------- */
+.arch{display:grid;grid-template-columns:calc(15*var(--u)) calc(3*var(--u)) 1.5fr calc(3*var(--u)) 1fr calc(3*var(--u)) 1.1fr calc(3*var(--u)) 1.2fr calc(3*var(--u)) 1.2fr;grid-template-rows:auto auto;align-content:center;column-gap:calc(.6*var(--u));row-gap:calc(2*var(--u));align-items:stretch}
+.ab{background:var(--white);border-radius:calc(1.2*var(--u));padding:calc(1.8*var(--u)) calc(1.6*var(--u));display:flex;flex-direction:column;justify-content:center;gap:calc(.8*var(--u));box-shadow:0 0 0 1px var(--line)}
+.ab-out .ab{flex:1}
+.arch .off{align-self:start}
+.ab b{font-size:calc(1.6*var(--u));font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.ab .sm{font:500 calc(1.05*var(--u))/1.45 var(--mono);color:var(--ink-3)}
+.ab.night{background:var(--night);color:var(--on-night);box-shadow:none}
+.ab.night .num-tag,.ab.night .sm{color:var(--on-night-2)}
+.ab.volt{background:var(--volt);box-shadow:none}
+.ab.volt .num-tag,.ab.volt .sm{color:#33361a}
+.ab.lilac{background:var(--lilac);box-shadow:none}
+.ab.lilac .num-tag,.ab.lilac .sm{color:var(--ink-2)}
+.yl{display:flex;justify-content:space-between;align-items:baseline;gap:calc(1*var(--u));background:var(--night-2);border-radius:calc(.6*var(--u));padding:calc(.8*var(--u)) calc(1*var(--u))}
+.yl i{font-style:normal;font-weight:600;font-size:calc(1.35*var(--u))}
+.yl span{font:500 calc(1.05*var(--u))/1.3 var(--mono);color:var(--on-night-2);text-align:right}
+.ab-out{display:flex;flex-direction:column;gap:calc(1*var(--u))}
+.aa{display:grid;place-items:center;color:var(--ink-3)}
+.aa svg{width:calc(2*var(--u));height:calc(2*var(--u))}
+.off{display:flex;align-items:flex-start;gap:calc(.8*var(--u));font-size:calc(1.3*var(--u));line-height:1.4;color:var(--ink-2);border-top:1px solid var(--line);padding-top:calc(1*var(--u))}
+.off b{color:var(--ink)}
+.off .up{color:var(--ink-3);flex:none}
+.off .up svg{display:block;transform:rotate(-90deg);width:calc(1.8*var(--u));height:calc(1.8*var(--u))}
+.shot{margin:0;background:#fff;border-radius:calc(1*var(--u));box-shadow:0 0 0 1px var(--line),0 calc(.8*var(--u)) calc(2.4*var(--u)) rgba(23,23,28,.06);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.shot figcaption{display:flex;align-items:center;gap:calc(.5*var(--u));padding:calc(.8*var(--u)) calc(1.2*var(--u));background:var(--paper-2);font:500 calc(1.05*var(--u))/1 var(--mono);color:var(--ink-2);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.shot figcaption i{width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%;background:var(--paper-3);flex:none}
+.shot figcaption i:nth-child(3){margin-right:calc(.6*var(--u))}
+.shot img{display:block;width:100%;height:auto;padding:calc(1*var(--u))}
+.shot.fill img{flex:1;min-height:0;height:100%;object-fit:contain;object-position:left top}
+.shot.pred img{max-height:calc(27.5*var(--u));object-fit:contain}
+
+/* ---------- carátula ---------- */
+.team{list-style:none;margin:0;padding:0;display:grid;gap:calc(.9*var(--u))}
+.team li{display:grid;grid-template-columns:calc(4*var(--u)) 1fr;font-size:calc(1.7*var(--u));line-height:1.25;letter-spacing:-.01em}
+.team li span{font:500 calc(1.1*var(--u))/1.9 var(--mono);color:var(--ink-3)}
+.team li b{font-weight:500}
+
+/* ---------- tipografía ---------- */
+.kicker{font:500 calc(1.2*var(--u))/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 calc(1.3*var(--u))}
+.dark .kicker,.night .kicker{color:var(--on-night-2)}
+.h-hero{font-size:calc(9.2*var(--u));line-height:.94;letter-spacing:-.048em;font-weight:500;margin:0}
+.h1{font-size:calc(6*var(--u));line-height:.98;letter-spacing:-.042em;font-weight:500;margin:0}
+.h2{font-size:calc(3.8*var(--u));line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0}
+.h3{font-size:calc(2.3*var(--u));line-height:1.14;letter-spacing:-.02em;font-weight:500;margin:0}
+.lead{font-size:calc(1.95*var(--u));line-height:1.36;letter-spacing:-.01em;color:var(--ink-2);margin:0}
+.p{font-size:calc(1.55*var(--u));line-height:1.45;color:var(--ink-2);margin:0}
+.s{font-size:calc(1.35*var(--u));line-height:1.42;color:var(--ink-2);margin:0}
+.dark .lead,.dark .p,.dark .s,.night .p,.night .s,.night .lead{color:var(--on-night-2)}
+.volt .p,.volt .s{color:#33361a}
+.mono{font-family:var(--mono)}
+.big{font-size:calc(6.6*var(--u));line-height:.9;letter-spacing:-.045em;font-weight:500}
+.mid{font-size:calc(4.4*var(--u));line-height:.92;letter-spacing:-.04em;font-weight:500}
+.sm-num{font-size:calc(3*var(--u));line-height:.95;letter-spacing:-.035em;font-weight:500}
+b,strong{font-weight:600}
+.hl{background:var(--volt);color:var(--ink);padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ul{border-bottom:2px solid currentColor}
+
+/* ---------- estructura ---------- */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(5*var(--u));margin-bottom:calc(3*var(--u))}
+.top .lead{max-width:calc(52*var(--u));text-align:right}
+.g{display:grid;gap:calc(2*var(--u));min-height:0}
+.fill{flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0}
+.between{justify-content:space-between}
+.gap1{gap:calc(1*var(--u))}.gap2{gap:calc(2*var(--u))}
+
+/* ---------- tarjetas y chips ---------- */
+.card{background:var(--paper-2);border-radius:calc(1.8*var(--u));padding:calc(2.4*var(--u));position:relative;min-height:0}
+.card.white{background:var(--white)}
+.card.volt{background:var(--volt);color:var(--ink)}
+.card.night{background:var(--night);color:var(--on-night)}
+.card.line{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.dark .card{background:var(--night-2)}
+.chip{display:inline-flex;align-items:center;gap:.5em;font:500 calc(1.05*var(--u))/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:calc(.65*var(--u)) calc(1.1*var(--u));border-radius:999px;border:1px solid currentColor;white-space:nowrap;width:max-content}
+.chip.v{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.chip.k{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.l{background:var(--lilac);border-color:var(--lilac);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(.7*var(--u))}
+
+/* ---------- motivo: caja de detección ---------- */
+.det{--c:var(--ink);--l:calc(2.2*var(--u));--t:calc(.26*var(--u));position:relative;display:inline-block;padding:calc(1.1*var(--u)) calc(1.6*var(--u)) calc(1.3*var(--u));
+  background:
+   linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),
+   linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),
+   linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),
+   linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);
+  background-repeat:no-repeat}
+.dark .det,.night .det{--c:var(--volt)}
+.det>.tag{position:absolute;left:0;bottom:100%;margin-bottom:calc(.6*var(--u))}
+.tag{display:inline-block;font:600 calc(1.05*var(--u))/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--volt);color:var(--ink);padding:calc(.5*var(--u)) calc(.75*var(--u));white-space:nowrap}
+.tag.k{background:var(--ink);color:var(--volt)}
+
+/* ---------- facturas con cajas ---------- */
+.inv{position:relative;overflow:hidden;background:#fff;container-type:inline-size;border-radius:calc(.5*var(--u))}
+.inv .pg{position:absolute}
+.inv .pg img{position:absolute;inset:0;width:100%;height:100%;filter:grayscale(1) contrast(1.06)}
+.inv .bx{position:absolute;outline:max(1px,.3cqw) solid var(--night);background:var(--volt-wash)}
+.inv .bx b{position:absolute;left:calc(-1*max(1px,.3cqw));bottom:100%;font:600 clamp(5px,2.1cqw,14px)/1 var(--mono);letter-spacing:.02em;background:var(--night);color:var(--volt);padding:.34em .45em .28em;white-space:nowrap}
+.inv .bx.below b{bottom:auto;top:100%}
+.inv .bx.right b{left:100%;bottom:auto;top:calc(-1*max(1px,.3cqw))}
+.inv .bx.gt{outline-color:rgba(29,30,44,.5)}
+.inv .bx.miss{outline:max(1.5px,.34cqw) dashed var(--indigo);outline-offset:0;background:rgba(203,198,247,.45)}
+.inv .bx.miss b{background:var(--indigo);color:#fff}
+.inv .bx.yolo{background:transparent;outline-width:max(1.5px,.5cqw)}
+.inv .bx.gtd{background:rgba(203,198,247,.30);outline:max(1.5px,.5cqw) dashed var(--indigo)}
+.inv.edge{box-shadow:0 0 0 1px var(--line)}
+.crop{border-radius:calc(.3*var(--u));box-shadow:0 0 0 1px var(--line)}
+
+/* ---------- gráficos ---------- */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .tick{font-family:var(--mono);font-size:12.5px;fill:var(--ink-3)}
+.chart .lbl{font-family:var(--mono);font-size:14px;fill:var(--ink);font-weight:600}
+.chart .lbl2{font-family:var(--mono);font-size:12.5px;fill:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:calc(1.8*var(--u));font:500 calc(1.15*var(--u))/1 var(--mono);color:var(--ink-2);letter-spacing:.02em}
+.legend span{display:inline-flex;align-items:center;gap:calc(.6*var(--u))}
+.legend i{display:inline-block;width:calc(1.2*var(--u));height:calc(1.2*var(--u));border-radius:50%}
+.legend i.sq{border-radius:2px}
+.legend i.ln{height:3px;width:calc(2*var(--u));border-radius:2px}
+.dark .legend{color:var(--on-night-2)}
+
+.bars{display:grid;grid-template-columns:auto 1fr calc(4.6*var(--u));column-gap:calc(1.4*var(--u));row-gap:calc(1.1*var(--u));align-items:center}
+.bars .lb{font:500 calc(1.15*var(--u))/1 var(--mono);letter-spacing:.03em;color:var(--ink-2)}
+.bars .tr{height:calc(1.8*var(--u));display:block}
+.bars .br{display:block;height:100%;background:var(--paper-3);border-radius:0 4px 4px 0}
+.bars .br.hi{background:var(--night)}
+.bars .vl{font:500 calc(1.2*var(--u))/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+.bars .vl.hi,.bars .lb.hi{color:var(--ink);font-weight:600}
+
+.db{display:grid;align-items:center;column-gap:calc(1.8*var(--u));row-gap:0}
+.db .hd{font:500 calc(1.05*var(--u))/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-bottom:calc(1*var(--u))}
+.db .nm{font-size:calc(1.6*var(--u));font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.db .nm small{display:block;font:500 calc(1.05*var(--u))/1.3 var(--mono);color:var(--ink-3);letter-spacing:.02em;margin-top:2px}
+.db .tr{position:relative;height:calc(5.6*var(--u));background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--step,25%));box-shadow:inset -1px 0 0 var(--line)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--stone);transform:translateY(-50%)}
+.db .dt{position:absolute;top:50%;width:calc(1.5*var(--u));height:calc(1.5*var(--u));border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surf,var(--white))}
+.db .vals{font:500 calc(1.25*var(--u))/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.db .vals b{color:var(--ink)}
+.db .row-line{grid-column:1/-1;height:1px;background:var(--line)}
+#engines .tr{height:calc(9.2*var(--u))}
+#factors .tr{height:calc(5.8*var(--u)) !important}
+.concl{flex:1;display:grid;grid-template-columns:calc(13*var(--u)) 1fr;gap:calc(1.4*var(--u));align-items:center;padding:calc(1.6*var(--u)) calc(2.4*var(--u))}
+.concl .lead{font-size:calc(1.6*var(--u))}
+.axis{display:flex;justify-content:space-between;font:500 calc(1.05*var(--u))/1 var(--mono);color:var(--ink-3);padding-top:calc(.8*var(--u))}
+.tbar{height:calc(1.8*var(--u));background:var(--paper-3);border-radius:0 4px 4px 0}
+.tbar.hi{background:var(--night)}
+
+.stk{display:flex;gap:2px;height:calc(2.4*var(--u))}
+.stk>span{display:block;height:100%}
+.stk>span:last-child{border-radius:0 4px 4px 0}
+
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:calc(.38*var(--u))}
+.waffle i{display:block;aspect-ratio:1;border-radius:calc(.22*var(--u));background:var(--night-3)}
+.waffle i.a{background:var(--volt)}.waffle i.b{background:var(--lilac-d)}.waffle i.c{background:var(--paper)}
+
+.tw{display:grid;grid-template-columns:repeat(10,1fr);gap:calc(.55*var(--u))}
+.tw span{height:calc(3.4*var(--u));border-radius:calc(.6*var(--u));display:flex;align-items:flex-end;padding:calc(.55*var(--u)) calc(.7*var(--u));font:500 calc(1.1*var(--u))/1 var(--mono);background:var(--night);color:var(--on-night-2)}
+.tw span.v{background:var(--lilac);color:var(--ink)}
+.tw span.t{background:var(--volt);color:var(--ink)}
+
+.arrow{display:grid;place-items:center;color:var(--ink-3)}
+.arrow svg{width:calc(2.6*var(--u));height:calc(2.6*var(--u))}
+.dark .arrow,.night .arrow{color:var(--on-night-2)}
+
+.step{font:500 calc(1.1*var(--u))/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-top:1px solid var(--line);padding-top:calc(1*var(--u))}
+.step b{color:var(--ink);margin-right:.6em}
+.ocr{font:500 calc(1.35*var(--u))/1.25 var(--mono);background:var(--white);border-radius:calc(.5*var(--u));padding:calc(.9*var(--u)) calc(1.1*var(--u));box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+pre.json{margin:0;font:500 calc(1.35*var(--u))/1.6 var(--mono);white-space:pre;color:var(--on-night)}
+pre.json .k{color:var(--volt)}
+pre.json .p0{color:var(--on-night-2)}
+.dump{font:500 calc(1.1*var(--u))/1.42 var(--mono);white-space:pre;background:var(--white);border-radius:calc(.8*var(--u));padding:calc(1.4*var(--u)) calc(1.6*var(--u));color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.dump mark{background:var(--volt);color:var(--ink);padding:0 .25em;margin:0 -.25em}
+.dump mark.l{background:var(--lilac)}
+.num-tag{font:500 calc(1.1*var(--u))/1 var(--mono);color:var(--ink-3);letter-spacing:.05em}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.dark .rule,.night .rule{background:var(--night-3)}
+.ph{border-bottom:1px dashed currentColor}
+
+/* ---------- modos de pantalla ---------- */
+.hud,.progress,#notesPanel{display:none}
+@media screen{
+  body.present{overflow:hidden;height:100vh}
+  body.present .deck{display:block;padding:0;height:100vh;position:relative}
+  body.present .slide{position:absolute;left:50%;top:50%;width:min(100vw,calc(100vh*16/9));transform:translate(-50%,-50%);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+  body.present .slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+
+  .hud{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(15,16,23,.78);backdrop-filter:blur(8px);color:#EDECF4;font:500 12px/1 var(--mono);z-index:20;transition:opacity .3s}
+  body.present .hud,body:not(.present) .hud.always{display:flex}
+  body.present.idle .hud{opacity:0}
+  .hud button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+  .hud button:hover,.hud button:focus-visible{background:rgba(255,255,255,.14)}
+  .hud svg{width:16px;height:16px}
+  .hud .count{padding:0 8px;letter-spacing:.06em;min-width:64px;text-align:center}
+  .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--volt);z-index:21;transition:width .4s ease}
+  body.present .progress{display:block}
+  #notesPanel{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);width:min(880px,92vw);max-height:42vh;overflow:auto;background:rgba(15,16,23,.95);color:#EDECF4;border:1px solid #373950;border-radius:14px;padding:16px 20px;font:15px/1.55 var(--sans);z-index:22}
+  #notesPanel .t{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--volt);margin-bottom:8px}
+  body.present.show-notes #notesPanel{display:block}
+
+  /* móvil / vertical: las diapositivas se reacomodan en una columna */
+  body.flow .deck{gap:12px;padding:12px 0}
+  body.flow .slide{width:100%;aspect-ratio:auto}
+  body.flow .frame{position:relative;inset:auto;--u:calc(100cqw/46);padding:calc(3*var(--u)) 16px calc(4*var(--u))}
+  body.flow .g{grid-template-columns:1fr !important;grid-template-rows:none !important}
+  body.flow .g>*{grid-column:auto !important;grid-row:auto !important}
+  body.flow .top{flex-direction:column;align-items:flex-start;gap:calc(1.6*var(--u))}
+  body.flow .top .lead{text-align:left;max-width:none}
+  body.flow .h-hero{font-size:calc(4.6*var(--u))}
+  body.flow .h1{font-size:calc(3.8*var(--u))}
+  body.flow .tm,body.flow .axis{display:none !important}
+  body.flow .lane,body.flow .ctx{grid-template-columns:1fr}
+  body.flow .steps{flex-direction:column}
+  body.flow .steps .ar svg,body.flow .arrow svg{transform:rotate(90deg)}
+  body.flow .ln-m{border-left:0;padding-left:0}
+  body.flow .flow-contents{display:contents}
+  body.flow .arch{grid-template-columns:1fr !important;grid-template-rows:none !important}
+  body.flow .arch>*{grid-column:auto !important}
+  body.flow .aa svg{transform:rotate(90deg)}
+  body.flow .shot img,body.flow .shot.fill img{height:auto !important;flex:none !important}
+  body.flow .next-card{order:2}
+  body.flow .arrow{padding-top:0 !important}
+  body.flow pre.tree,body.flow pre.code{font-size:calc(1.2*var(--u));white-space:pre-wrap}
+  body.flow #engines{grid-template-columns:calc(11*var(--u)) 1fr calc(10*var(--u)) !important}
+  body.flow #factors{grid-template-columns:calc(13*var(--u)) 1fr calc(11*var(--u)) !important}
+  body.flow .concl{padding:calc(1.6*var(--u))}
+  body.flow .big{font-size:calc(5*var(--u))}
+  body.flow .meta{right:16px;bottom:calc(1.4*var(--u))}
+  body.flow .no-flow{display:none !important}
+  body.flow .flow-wrap{flex-wrap:wrap}
+  body.flow .arrow svg{transform:rotate(90deg)}
+  body.flow .dump{font-size:calc(1.15*var(--u));white-space:pre-wrap}
+  body.flow .ocr{white-space:normal}
+  body.flow .inv.tall{width:78%;margin-inline:auto}
+  body.flow .flow-cols2{grid-template-columns:1fr 1fr !important}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  body.present .slide.active .rv{animation:rv .7s cubic-bezier(.2,.7,.15,1) both;animation-delay:calc(var(--i,0)*85ms + 100ms)}
+  body.present .slide.active .inv .bx{animation:bx .45s ease both;animation-delay:calc(var(--k,0)*70ms + 420ms)}
+  @keyframes rv{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes bx{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+}
+
+/* ---------- PDF ---------- */
+@page{size:1600px 900px;margin:0}
+@media print{
+  html,body{background:var(--paper)}
+  .deck{display:block;padding:0}
+  .slide{width:1600px;height:900px;aspect-ratio:auto;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  .hud,.progress,#notesPanel{display:none !important}
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 01 · CARÁTULA -->
+<section class="slide no-num" data-sec="Carátula">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="body g fill" style="grid-template-columns:1fr calc(38*var(--u));gap:calc(10*var(--u))">
+      <div class="col between">
+        <div class="rv">
+          <p class="kicker">Procesamiento de Lenguaje Natural · Proyecto</p>
+          <h1 class="h-hero det" style="margin-top:calc(5.4*var(--u))"><span class="tag">TITLE 0.99</span>Leer una factura<br>sin leerla toda</h1>
+          <p class="lead" style="max-width:calc(60*var(--u));margin-top:calc(3.6*var(--u))">Detección de campos con YOLOv8s y lectura con OCR sobre el dataset FATURA.</p>
+        </div>
+        <div class="g rv" style="--i:1;grid-template-columns:calc(24*var(--u)) 1fr;gap:calc(4*var(--u));align-items:start">
+          <div class="col" style="gap:calc(2.6*var(--u))">
+            <div><p class="kicker" style="margin-bottom:calc(.8*var(--u))">Curso</p><p class="p" style="color:var(--ink);font-size:calc(1.7*var(--u))">Procesamiento de<br>Lenguaje Natural</p></div>
+            <div><p class="kicker" style="margin-bottom:calc(.8*var(--u))">Fecha</p><p class="p" style="color:var(--ink);font-size:calc(1.7*var(--u))">Octubre 2026</p></div>
+          </div>
+          <div>
+            <p class="kicker" style="margin-bottom:calc(1.2*var(--u))">Integrantes</p>
+            <ol class="team">
+              <li><span>01</span><div><b>Chavez Herrera</b> Brigitte Stefany</div></li>
+              <li><span>02</span><div><b>Leiva Duran</b> Walter Jhon</div></li>
+              <li><span>03</span><div><b>Llontop Gonzales</b> Christian Ricardo</div></li>
+              <li><span>04</span><div><b>Rosales Zegarra</b> Nikole Lizbeth</div></li>
+              <li><span>05</span><div><b>Sandoval Espinoza</b> Davis Isac</div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="col rv" style="--i:1;justify-content:center">
+        <div class="inv tall" style="box-shadow:0 calc(2*var(--u)) calc(6*var(--u)) rgba(23,23,28,.10),0 0 0 1px var(--line)" data-src="assets/T3_I20.jpg" data-alt="Factura de la plantilla 3 con las cajas que detectó YOLO" data-boxes='[["TITLE 0.97",243.8,11.8,358.3,30.0,"","right"],["DATE 0.96",426.6,117.5,567.2,129.6],["NUMBER 0.95",426.8,140.7,589.8,152.7,"","below"],["DUE_DATE 0.96",187.0,387.7,320.8,399.2],["TOTAL 0.95",394.9,619.7,492.2,631.7,"","below"]]'></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:30 · Presentar al equipo y el tema. La idea en una frase: en vez de pasarle el OCR a toda la factura, primero YOLO ubica los campos que importan y el OCR lee solo esos recortes. A la derecha, una factura de test con las cajas que detectó nuestro modelo.</aside>
+</section>
+
+<!-- 02 · CONTEXTO -->
+<section class="slide" data-sec="Contexto">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="g fill" style="grid-template-columns:1fr calc(42*var(--u));gap:calc(8*var(--u))">
+      <div class="col">
+        <div class="rv">
+          <p class="kicker">Introducción · contexto</p>
+          <h2 class="h1">Una factura es texto<br>con estructura</h2>
+          <p class="lead" style="margin-top:calc(2.8*var(--u));max-width:calc(64*var(--u))">A un sistema contable no le basta con leer las letras: necesita saber <b style="color:var(--ink)">cuál es el total, cuál la fecha y cuál el número</b>.</p>
+        </div>
+        <div class="col fill" style="gap:calc(1.1*var(--u));margin-top:calc(3.4*var(--u))">
+          <div class="card gen rv" style="--i:1"><span class="sm-num">01</span><div><h3 class="h3">El problema</h3><p class="s">Las facturas llegan como imagen. Digitar sus datos a mano es lento y propenso a errores.</p></div></div>
+          <div class="card gen rv" style="--i:2"><span class="sm-num">02</span><div><h3 class="h3">El límite del OCR</h3><p class="s">Convierte la imagen en texto plano, pero no dice qué es cada línea: el total queda mezclado con todo lo demás.</p></div></div>
+          <div class="card volt gen rv" style="--i:3"><span class="sm-num">03</span><div><h3 class="h3">Nuestro enfoque</h3><p class="s">Extracción de información en documentos: <b style="color:var(--ink)">YOLO ubica</b> cada campo, <b style="color:var(--ink)">el OCR lee</b> solo ese recorte y <b style="color:var(--ink)">el formato esperado</b> normaliza el dato.</p></div></div>
+        </div>
+      </div>
+      <div class="col rv" style="--i:2;justify-content:center;gap:calc(1.4*var(--u))">
+        <div class="inv tall edge" data-src="assets/T10_I0.jpg" data-alt="Factura con los cuatro datos clave resaltados" data-boxes='[["FECHA",4,42.6,103.4,54.6,"gt"],["NÚMERO",3,60.6,143.1,72.6,"gt","right"],["VENCIMIENTO",3,95.6,135,107.6,"gt","right"],["TOTAL",323,556.6,439,568.6,"gt"]]'></div>
+        <p class="num-tag">DE TODA LA PÁGINA, AL SISTEMA CONTABLE LE IMPORTAN 4 DATOS</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:45 · Contexto. Las empresas reciben facturas como imagen y alguien digita a mano el número, la fecha, el vencimiento y el total. El OCR solo convierte la imagen en texto, pero no sabe qué es cada cosa. Nuestro enfoque combina visión y lenguaje: YOLO ubica cada campo, el OCR lee el recorte y una regla de formato normaliza el dato.</aside>
+</section>
+
+<!-- 03 · RUTA -->
+<section class="slide" data-sec="Ruta">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <h2 class="h1">Cuatro preguntas</h2>
+      <p class="lead">Cada respuesta tiene un número medido en <b style="color:var(--ink)">70 facturas de test</b> (400 campos), de 7 plantillas que YOLO nunca vio.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:repeat(4,1fr);gap:calc(1.6*var(--u))">
+      <div class="card volt col between rv" style="--i:1">
+        <div class="col gap1"><span class="chip">Caso 1</span><h3 class="h3" style="margin-top:calc(1.6*var(--u))">Detectar</h3><p class="p">¿YOLO encuentra los 8 campos en diseños de factura que no vio al entrenar?</p></div>
+        <div class="big ul" style="padding-bottom:calc(.6*var(--u))">01</div>
+      </div>
+      <div class="card col between rv" style="--i:2">
+        <div class="col gap1"><span class="chip">Casos 2 y 3</span><h3 class="h3" style="margin-top:calc(1.6*var(--u))">Leer</h3><p class="p">¿OCR sobre la factura completa o sobre el recorte? Comparamos 5 motores.</p></div>
+        <div class="big ul" style="padding-bottom:calc(.6*var(--u))">02</div>
+      </div>
+      <div class="card night col between rv" style="--i:3">
+        <div class="col gap1"><span class="chip" style="color:var(--volt)">Mejoras</span><h3 class="h3" style="margin-top:calc(1.6*var(--u))">Mejorar</h3><p class="p">4 mejoras acumulativas, cada una medida contra la línea base.</p></div>
+        <div class="big ul" style="padding-bottom:calc(.6*var(--u));color:var(--volt)">03</div>
+      </div>
+      <div class="card col between rv" style="--i:4">
+        <div class="col gap1"><span class="chip">Análisis</span><h3 class="h3" style="margin-top:calc(1.6*var(--u))">Entender</h3><p class="p">Qué factores afectan, dónde falla el sistema y cómo mitigarlo.</p></div>
+        <div class="big ul" style="padding-bottom:calc(.6*var(--u))">04</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:35 · La exposición sigue las cuatro partes de la actividad: detectar con YOLO, recortar y leer con OCR, proponer mejoras y medirlas, y analizar factores, errores y mitigación. Todo se midió en test: 70 facturas y 400 campos de plantillas que el modelo no vio.</aside>
+</section>
+
+<!-- 04 · DATASET: ORIGEN -->
+<section class="slide" data-sec="Dataset · origen">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Dataset · origen</p><h2 class="h1">FATURA: de dónde sale</h2></div>
+      <p class="lead">Un dataset público de facturas <b style="color:var(--ink)">semisintéticas</b>: diseños reales con datos inventados, sin información privada.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(58*var(--u)) 1fr;gap:calc(1.6*var(--u))">
+      <div class="card night col between rv" style="--i:1;padding:calc(2.8*var(--u))">
+        <dl class="spec">
+          <dt>Autores</dt><dd>Mahmoud Limam, Marwa Dhiaf y Yousri Kessentini</dd>
+          <dt>Centro</dt><dd>Digital Research Center of Sfax (Túnez)</dd>
+          <dt>Paper</dt><dd>«FATURA: A Multi-Layout Invoice Image Dataset for Document Analysis and Understanding» · arXiv 2311.11856 · 2023</dd>
+          <dt>Publicación</dt><dd>Zenodo, versión 2 · 13 de diciembre de 2023</dd>
+          <dt>Licencia</dt><dd>CC BY 4.0</dd>
+          <dt>Contenido</dt><dd>10&nbsp;000 facturas · 50 plantillas · 24 clases de campos</dd>
+        </dl>
+        <div>
+          <p class="kicker" style="margin-bottom:calc(.7*var(--u))">Descarga</p>
+          <p class="mono s" style="color:var(--volt)">zenodo.org/records/10371464</p>
+          <p class="mono s">DOI 10.5281/zenodo.10371464 · FATURA2.zip · 690 MB</p>
+        </div>
+      </div>
+      <div class="col" style="gap:calc(1.1*var(--u))">
+        <p class="kicker rv" style="margin:0">Cómo se generaron</p>
+        <div class="card gen rv" style="--i:2"><span class="sm-num">01</span><div><h3 class="h3">Diseños reales</h3><p class="s">Tomaron facturas reales y anotaron sus zonas (fecha, total, comprador…) como plantillas.</p></div></div>
+        <div class="card gen rv" style="--i:3"><span class="sm-num">02</span><div><h3 class="h3">Logos generados</h3><p class="s">Crearon un logo por plantilla con un modelo de difusión de texto a imagen.</p></div></div>
+        <div class="card gen rv" style="--i:4"><span class="sm-num">03</span><div><h3 class="h3">Texto al azar</h3><p class="s">Nombres, direcciones y productos salen de un repositorio de textos; el total cuadra con la suma de los ítems.</p></div></div>
+        <div class="card volt gen rv" style="--i:5"><span class="sm-num">=</span><div><h3 class="h3">10&nbsp;000 facturas</h3><p class="s">50 plantillas × 200 instancias, con la caja, el texto y la clase de cada campo.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · FATURA es un dataset público en Zenodo, publicado en 2023 por investigadores del Digital Research Center of Sfax, en Túnez. Es semisintético: tomaron diseños de facturas reales, generaron un logo por diseño con un modelo de difusión y rellenaron el texto al azar, cuidando que el total cuadre. Así no hay datos privados y cada campo viene anotado.</aside>
+</section>
+
+<!-- 05 · DATASET: ASÍ ES -->
+<section class="slide" data-sec="Dataset · estructura">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Dataset · cómo es por dentro</p><h2 class="h1">Así es el dataset</h2></div>
+      <p class="lead">Cada factura es <b style="color:var(--ink)">una imagen + un JSON</b> con la caja, el texto y la clase de cada campo.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(32*var(--u)) calc(2.6*var(--u)) calc(27*var(--u)) calc(2.6*var(--u)) calc(33*var(--u)) calc(2.6*var(--u)) 1fr;column-gap:calc(1*var(--u));align-items:start">
+      <div class="col gap2 rv" style="--i:1">
+        <div class="step"><b>01</b>El zip</div>
+        <div class="card night" style="padding:calc(1.8*var(--u)) calc(2*var(--u))">
+<pre class="tree">FATURA2.zip            <span>690 MB</span>
+└─ invoices_dataset_final/
+   ├─ images/          <span>10 000 jpg</span>
+   ├─ colored_images/  <span>10 000 jpg</span>
+   ├─ Annotations/
+   │  ├─ Original_Format/
+   │  ├─ COCO_compatible_format/
+   │  └─ layoutlm_HF_format/
+   └─ strat1_*.csv · Strat2_Split.txt</pre>
+        </div>
+        <p class="s">Usamos <b style="color:var(--ink)">images/</b> (fondo blanco) y <b style="color:var(--ink)">Original_Format/</b>, que trae el texto de cada campo.</p>
+      </div>
+      <div class="arrow rv" style="--i:2;padding-top:calc(14*var(--u))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+      <div class="col gap2 rv" style="--i:2">
+        <div class="step"><b>02</b>Una factura</div>
+        <div class="stack">
+          <div class="inv color back" data-src="assets/T1_I10_color.jpg" data-alt="La misma factura con fondo de color"></div>
+          <div class="inv edge front" data-src="assets/T1_I10.jpg" data-alt="Factura de la plantilla 1 con dos campos anotados" data-boxes='[["DATE",328,52.6,470.1,64.6,"gt"],["TOTAL",388,738.6,504,750.6,"gt"]]'></div>
+        </div>
+        <p class="s">Template1_Instance10 · 595 × 841 px. Cada imagen viene con <b style="color:var(--ink)">fondo blanco y con fondo de color</b>.</p>
+      </div>
+      <div class="arrow rv" style="--i:3;padding-top:calc(14*var(--u))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+      <div class="col gap2 rv" style="--i:3">
+        <div class="step"><b>03</b>Su anotación</div>
+        <div class="card white" style="padding:calc(1.8*var(--u)) calc(2*var(--u))">
+<pre class="code"><span class="c">Template1_Instance10.json</span>
+{
+  <span class="k">"DATE"</span>: {
+    "bbox": [[328.0, 776.4],
+             [470.1, 788.4]],
+    "text": "Invoice Date: 12-Mar-2009"
+  },
+  <span class="k">"TOTAL"</span>: {
+    "bbox": [[388.0, 90.4],
+             [504.0, 102.4]],
+    "text": "TOTAL : 744.38 EUR"
+  },
+  <span class="c">… 19 claves más</span>
+}</pre>
+        </div>
+        <p class="s">La caja viene en coordenadas de PDF: <span class="mono" style="color:var(--ink)">y_imagen = 841 − y</span>. La pasamos a formato YOLO.</p>
+      </div>
+      <div class="arrow rv" style="--i:4;padding-top:calc(14*var(--u))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+      <div class="col gap2 rv" style="--i:4">
+        <div class="step"><b>04</b>Sus campos</div>
+        <p class="s" style="margin-top:calc(-.4*var(--u))">En cuántas de las 50 plantillas aparece cada campo</p>
+        <div class="bars" id="fields" style="row-gap:calc(1.05*var(--u));grid-template-columns:auto 1fr calc(2.8*var(--u))"></div>
+        <div class="legend" style="margin-top:calc(.4*var(--u))"><span><i class="sq" style="background:var(--night)"></i>los 8 que usamos</span><span><i class="sq" style="background:var(--paper-3)"></i>otros (24 clases en total)</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 1:10 · Así es el dataset por dentro. El zip trae las imágenes en dos versiones (fondo blanco y de color) y tres formatos de anotación. Cada factura tiene un JSON: por cada campo, su caja y su texto. Ojo: la caja viene en coordenadas de PDF, así que invertimos el eje y antes de pasarla a YOLO. El dataset tiene 24 clases, que aparecen en distinto número de plantillas; elegimos 8 campos de texto que están en train, valid y test.</aside>
+</section>
+
+<!-- 06 · DATASET: ELECCIÓN -->
+<section class="slide" data-sec="Dataset · elección">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="g fill" style="grid-template-columns:calc(52*var(--u)) 1fr;gap:calc(5*var(--u))">
+      <div class="col between flow-contents">
+        <div class="rv">
+          <p class="kicker">Dataset · elección</p>
+          <h2 class="h1">¿Por qué FATURA?</h2>
+          <p class="lead" style="margin-top:calc(2.8*var(--u))">Cumple lo que pide la actividad y corrige lo que faltaba en el laboratorio: <b style="color:var(--ink)">texto anotado y diseños nuevos para probar</b>.</p>
+        </div>
+        <div class="card night rv next-card" style="--i:5;padding:calc(2.6*var(--u))">
+          <p class="kicker">Siguiente</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:calc(2*var(--u))"><h3 class="h2" style="font-size:calc(3.2*var(--u))">Parte experimental</h3><span class="arrow" style="color:var(--volt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span></div>
+          <p class="s" style="margin-top:calc(1*var(--u))">Metodología y arquitectura del sistema.</p>
+        </div>
+      </div>
+      <div class="g" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1.4*var(--u))">
+        <div class="card col between rv" style="--i:1"><span class="num-tag">01</span><div class="pick mono">"text": "TOTAL : 744.38 EUR"</div><div><h3 class="h3">El texto viene anotado</h3><p class="s" style="margin-top:calc(.8*var(--u))">Cada caja trae su texto: podemos medir el OCR con acierto exacto y CER. En el laboratorio no se podía.</p></div></div>
+        <div class="card col between rv" style="--i:2"><span class="num-tag">02</span><div class="pick"><span class="big">0</span><span class="s mono">cajas dibujadas a mano</span></div><div><h3 class="h3">Cajas ya listas</h3><p class="s" style="margin-top:calc(.8*var(--u))">Las coordenadas de cada campo vienen anotadas: no hay que etiquetar a mano con labelImg.</p></div></div>
+        <div class="card col between rv" style="--i:3"><span class="num-tag">03</span><div class="pick"><span class="big">50</span><span class="s mono">plantillas · 200 facturas c/u</span></div><div><h3 class="h3">50 diseños distintos</h3><p class="s" style="margin-top:calc(.8*var(--u))">Permite probar con plantillas nunca vistas, que es lo que pasa con la factura de un proveedor nuevo.</p></div></div>
+        <div class="card volt col between rv" style="--i:4"><span class="num-tag" style="color:#33361a">04</span><div class="pick"><span class="big">97.6 → 43.6</span><span class="s mono">mAP50 · plantillas vistas → nuevas</span></div><div><h3 class="h3">Es el escenario difícil</h3><p class="s" style="margin-top:calc(.8*var(--u))">En el paper, el detector YOLOS baja de <b style="color:var(--ink)">97.6 % a 43.6 %</b> de mAP50 cuando las plantillas son nuevas (24 clases).</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Lo elegimos por cuatro razones: trae el texto de cada campo, así que el OCR se puede medir; las cajas ya vienen anotadas; hay 50 diseños para probar con plantillas nuevas; y ese es el escenario difícil: en el paper, el detector cae de 97.6 a 43.6 de mAP50 con plantillas que no vio. Con eso pasamos a la parte experimental.</aside>
+</section>
+
+<!-- 07 · METODOLOGÍA -->
+<section class="slide" data-sec="Metodología">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Metodología · diseño experimental</p><h2 class="h1">Tres notebooks, un experimento</h2></div>
+      <p class="lead">Cada etapa usa la salida de la anterior, y todo se mide <b style="color:var(--ink)">en plantillas de test</b>.</p>
+    </div>
+    <div class="col fill" style="gap:calc(1.2*var(--u))">
+      <div class="lane rv" style="--i:1">
+        <div class="ln-h"><span class="chip v">NB 01 · Caso 1</span><h3 class="h3">Detectar</h3></div>
+        <div class="steps">
+          <div class="st"><b>FATURA</b><span>10 000 facturas · 50 plantillas</span></div>
+          <div class="st"><b>Reducción</b><span>1 400 · 28 por plantilla</span></div>
+          <div class="st"><b>Partición</b><span>por plantilla · 36/7/7</span></div>
+          <div class="st"><b>Formato YOLO</b><span>8 clases · cajas normalizadas</span></div>
+          <div class="st hi"><b>YOLOv8s</b><span>COCO · imgsz 864 · 50 épocas</span></div>
+        </div>
+        <div class="ln-m"><span class="num-tag">MIDE</span><p>mAP50 · mAP50-95<br>precisión · recall · F1</p></div>
+      </div>
+      <div class="lane rv" style="--i:2">
+        <div class="ln-h"><span class="chip l">NB 02 · Casos 2 y 3</span><h3 class="h3">Leer</h3></div>
+        <div class="steps">
+          <div class="st"><b>Muestra de test</b><span>70 facturas · 400 campos</span></div>
+          <div class="st"><b>3 entradas</b><span>página completa · caja real · caja de YOLO</span></div>
+          <div class="st hi"><b>5 motores OCR</b><span>Tesseract · Contornos · EasyOCR · RapidOCR · PaddleOCR</span></div>
+        </div>
+        <div class="ln-m"><span class="num-tag">MIDE</span><p>encontrado · exacto<br>CER · ms por factura</p></div>
+      </div>
+      <div class="lane rv" style="--i:3">
+        <div class="ln-h"><span class="chip k">NB 03 · Análisis</span><h3 class="h3">Mejorar y analizar</h3></div>
+        <div class="steps">
+          <div class="st"><b>4 mejoras</b><span>margen · ×3 + CLAHE · formato · votación</span></div>
+          <div class="st"><b>Rechazo</b><span>confianza + formato</span></div>
+          <div class="st"><b>Factores</b><span>letra · líneas · contraste · nitidez</span></div>
+          <div class="st"><b>Fallos</b><span>revisión A / B / C</span></div>
+          <div class="st hi"><b>JSON</b><span>número · fecha · vencimiento · total</span></div>
+        </div>
+        <div class="ln-m"><span class="num-tag">MIDE</span><p>% exacto por variante<br>errores que pasan</p></div>
+      </div>
+    </div>
+    <div class="chips rv" style="--i:4;margin-top:calc(1.4*var(--u))"><span class="chip k">Sin fuga de datos</span><span class="chip">formatos aprendidos solo de train</span><span class="chip">margen y escala fijados antes de ver test</span></div>
+  </div>
+  <aside class="notes">≈ 1:00 · La metodología tiene tres etapas, una por notebook. NB 01: reducimos FATURA a 1 400 facturas, partimos por plantilla, convertimos las anotaciones a formato YOLO y entrenamos YOLOv8s; medimos mAP, precisión, recall y F1. NB 02: sobre 70 facturas de test comparamos tres entradas para el OCR (página completa, caja real y caja de YOLO) con 5 motores. NB 03: proponemos 4 mejoras, medimos el rechazo de lecturas dudosas, los factores y los fallos, y entregamos un JSON por factura. Para no hacer trampa, todo lo que se ajusta se fija con train.</aside>
+</section>
+
+<!-- 08 · ARQUITECTURA -->
+<section class="slide" data-sec="Arquitectura">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Arquitectura del sistema</p><h2 class="h1">La arquitectura, en una línea</h2></div>
+      <p class="lead">Dos modelos preentrenados y unas reglas aprendidas de train, <b style="color:var(--ink)">conectados en serie</b>.</p>
+    </div>
+    <div class="arch fill rv" style="--i:1">
+      <div class="ab"><span class="num-tag">ENTRADA</span><b>Imagen de la factura</b><span class="sm">595 × 841 px, reescalada a 864</span></div>
+      <span class="aa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
+      <div class="ab night"><span class="num-tag">DETECTOR · YOLOv8s</span>
+        <div class="yl"><i>Backbone</i><span>CSPDarknet · C2f</span></div>
+        <div class="yl"><i>Neck</i><span>PAN-FPN</span></div>
+        <div class="yl"><i>Head</i><span>sin anclas · 8 clases</span></div>
+        <span class="sm">11.1 M parámetros · NMS con confianza ≥ 0.25</span></div>
+      <span class="aa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
+      <div class="ab"><span class="num-tag">RECORTE</span><b>Caja + 4 px</b><span class="sm">un recorte por campo</span></div>
+      <span class="aa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
+      <div class="ab"><span class="num-tag">LECTOR · PADDLEOCR</span><b>Detecta y reconoce el texto</b><span class="sm">modelos PP-OCRv6 medium</span></div>
+      <span class="aa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
+      <div class="ab"><span class="num-tag">POSTPROCESO</span><b>Formato esperado</b><span class="sm">O→0 y l→1 donde va un dígito · fechas ISO · montos</span></div>
+      <span class="aa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
+      <div class="ab-out">
+        <div class="ab volt"><span class="num-tag">VÁLIDO</span><b>JSON</b><span class="sm">número · fecha · vencimiento · total</span></div>
+        <div class="ab lilac"><span class="num-tag">DUDOSO</span><b>Revisión humana</b><span class="sm">confianza &lt; 0.5 o formato inválido</span></div>
+      </div>
+      <div class="off" style="grid-column:3"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span><span><b>Entrenado una vez:</b> 1 008 facturas de train, desde COCO, 50 épocas → best.pt</span></div>
+      <div class="off" style="grid-column:9"><span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span><span><b>Aprendido de train:</b> etiquetas y formatos de cada campo → formatos_campos.json</span></div>
+    </div>
+    <div class="chips rv" style="--i:2;margin-top:calc(1.4*var(--u))"><span class="chip k">Herramientas</span><span class="chip">Ultralytics</span><span class="chip">PaddleOCR</span><span class="chip">OpenCV</span><span class="chip">pandas</span><span class="chip">Google Colab · GPU</span></div>
+  </div>
+  <aside class="notes">≈ 0:50 · La arquitectura en una línea. Entra la imagen de la factura. YOLOv8s la procesa en tres partes: el backbone extrae rasgos visuales, el neck los combina a distintas escalas y el head predice las cajas de las 8 clases. Recortamos cada caja con 4 px de margen, PaddleOCR detecta y reconoce el texto, y el postproceso lo corrige según el formato esperado. Si la lectura es confiable y tiene formato válido, sale al JSON; si no, va a revisión humana. Abajo: lo que se entrenó o aprendió una sola vez, siempre con datos de train.</aside>
+</section>
+
+<!-- 09 · EL SISTEMA EN ACCIÓN -->
+<section class="slide" data-sec="El sistema">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">El sistema en acción</p><h2 class="h1">Primero ubicar, después leer</h2></div>
+      <p class="lead">El OCR no ve la página: ve solo el campo. Por eso su salida <b style="color:var(--ink)">ya es el dato</b>.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(35*var(--u)) calc(4*var(--u)) 1fr calc(4*var(--u)) calc(33*var(--u));grid-template-rows:auto 1fr;column-gap:calc(1.2*var(--u));row-gap:calc(1.8*var(--u))">
+      <div class="step rv"><b>01</b>Detectar · YOLOv8s</div>
+      <div class="no-flow"></div>
+      <div class="g rv no-flow" style="grid-template-columns:1fr calc(3.4*var(--u)) 1fr;column-gap:calc(1.2*var(--u))"><div class="step"><b>02</b>Recortar · caja + 4 px</div><div></div><div class="step"><b>03</b>Leer · PaddleOCR</div></div>
+      <div class="no-flow"></div>
+      <div class="step rv no-flow"><b>04</b>Normalizar · formato</div>
+
+      <div class="rv" style="--i:1"><div class="inv edge" data-src="assets/T10_I0.jpg" data-alt="Factura de la plantilla 10 con cajas de YOLO" data-boxes='[["DATE 0.93",3.4,42.8,104.1,54.7],["NUMBER 0.96",3.5,60.7,143.7,72.7,"","right"],["DUE_DATE 0.96",2.8,95.9,135.7,107.7,"","right"],["BUYER 0.97",323.6,165.2,513.2,249.0],["TOTAL 0.95",322.9,556.4,439.1,568.4]]'></div></div>
+      <div class="arrow rv" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+      <div class="g rv" style="--i:3;grid-template-columns:1fr calc(3.4*var(--u)) 1fr;column-gap:calc(1.2*var(--u));row-gap:calc(1.6*var(--u));align-content:space-around;align-items:center">
+        <div><span class="num-tag">DATE</span><div class="inv crop" style="margin-top:6px;width:72%" data-src="assets/T10_I0.jpg" data-view="4,42.6,103.4,54.6" data-pad="3"></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+        <div class="ocr">Date: 03-Jan-1994</div>
+        <div><span class="num-tag">NUMBER</span><div class="inv crop" style="margin-top:6px;width:100%" data-src="assets/T10_I0.jpg" data-view="3,60.6,143.1,72.6" data-pad="3"></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+        <div class="ocr">INVOICE # INV/30-14/832</div>
+        <div><span class="num-tag">DUE_DATE</span><div class="inv crop" style="margin-top:6px;width:94%" data-src="assets/T10_I0.jpg" data-view="3,95.6,135,107.6" data-pad="3"></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+        <div class="ocr">Due Date : 06-Feb-2007</div>
+        <div><span class="num-tag">TOTAL</span><div class="inv crop" style="margin-top:6px;width:83%" data-src="assets/T10_I0.jpg" data-view="323,556.6,439,568.6" data-pad="3"></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+        <div class="ocr">TOTAL : 441.14 EUR</div>
+      </div>
+      <div class="arrow rv" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+      <div class="col gap2 rv" style="--i:5">
+        <div class="card night" style="padding:calc(2.2*var(--u)) calc(2.4*var(--u))">
+<pre class="json"><span class="p0">{</span>
+  <span class="k">"NUMBER"</span>:   "INV/30-14/832",
+  <span class="k">"DATE"</span>:     "1994-01-03",
+  <span class="k">"DUE_DATE"</span>: "2007-02-06",
+  <span class="k">"TOTAL"</span>:    "441.14"
+<span class="p0">}</span></pre>
+        </div>
+        <p class="s">El postproceso usa el <b style="color:var(--ink)">formato esperado</b> de cada campo, aprendido solo del texto de train: fechas a ISO, montos sin moneda.</p>
+        <div class="col gap1" style="margin-top:auto">
+          <div class="chips"><span class="chip">YOLO ≈ 3 ms / imagen</span></div>
+          <div class="chips"><span class="chip">PaddleOCR ≈ 3 s / factura</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:30 · Este es el pipeline completo, con una factura real de test. (1) YOLO detecta las cajas. (2) Recortamos cada caja con 4 px de margen. (3) El OCR lee solo el recorte. (4) El postproceso normaliza según el formato esperado y entrega un JSON. Dato de costo: detectar es casi gratis (unos 3 ms); el tiempo se va en el OCR.</aside>
+</section>
+
+<!-- 04 · DATASET -->
+<section class="slide" data-sec="Caso 1 · Datos">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Caso 1 · Preparación de datos</p><h2 class="h1">Del laboratorio a la tarea</h2></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(54*var(--u)) 1fr;gap:calc(4*var(--u))">
+      <div class="col gap2">
+        <div class="card rv" style="--i:1">
+          <p class="kicker">Laboratorio · medidores</p>
+          <div style="display:flex;align-items:flex-end;gap:calc(2*var(--u))">
+            <div class="big" style="text-decoration:line-through;text-decoration-thickness:calc(.35*var(--u));color:var(--ink-3)">0.995</div>
+            <p class="p" style="padding-bottom:calc(.4*var(--u))">mAP50 que <b style="color:var(--ink)">medía memoria</b>: se validó con imágenes que también estaban en train.</p>
+          </div>
+          <p class="s mono" style="margin-top:calc(1.6*var(--u))">5 fotos · sin texto anotado · el OCR no se podía medir</p>
+        </div>
+        <div class="card night fill col between rv" style="--i:2">
+          <div>
+            <p class="kicker">Tarea · dataset FATURA</p>
+            <div style="display:flex;align-items:flex-end;gap:calc(2*var(--u))">
+              <div class="big" style="color:var(--volt);white-space:nowrap">1&#8239;400</div>
+              <p class="p" style="padding-bottom:calc(.4*var(--u))">facturas: <b style="color:var(--on-night)">28 al azar por plantilla</b> (semilla 0). Se conservan los 50 diseños.</p>
+            </div>
+          </div>
+          <div class="col gap1">
+            <p class="p">· El split oficial «strat1» mezcla plantillas entre train y test: <b style="color:var(--on-night)">no lo usamos</b>.</p>
+            <p class="p">· Partimos por plantilla (36 / 7 / 7): train, valid y test <b style="color:var(--on-night)">no comparten diseños</b>.</p>
+            <p class="p">· Imágenes de 595 × 841 px; el texto mide ~12 px de alto.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col gap2">
+        <div class="rv" style="--i:2;display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))">
+          <h3 class="h3">50 plantillas, ninguna compartida</h3>
+          <div class="legend"><span><i class="sq" style="background:var(--night)"></i>train 36 · 1 008</span><span><i class="sq" style="background:var(--lilac)"></i>valid 7 · 196</span><span><i class="sq" style="background:var(--volt)"></i>test 7 · 196</span></div>
+        </div>
+        <div class="tw rv" id="tw" style="--i:3" role="img" aria-label="Las 50 plantillas coloreadas por partición: 36 en train, 7 en valid y 7 en test"></div>
+        <p class="kicker rv" style="--i:4;margin:calc(1*var(--u)) 0 0">Mismos 8 campos, otro lugar en cada diseño</p>
+        <div class="g rv flow-cols2" style="--i:5;grid-template-columns:repeat(4,1fr);gap:calc(1.4*var(--u))">
+          <div><div class="inv edge" data-src="assets/T1_I10.jpg" data-view="0,0,595,780" data-alt="Plantilla 1" data-boxes='[["",328,20.8,531,38.8,"gt"],["",328,52.6,470.1,64.6,"gt"],["",329,68.6,461,80.6,"gt"],["",332,142.6,524,226.6,"gt"],["",388,665.6,539.4,677.6,"gt"],["",388,738.6,504,750.6,"gt"]]'></div><p class="num-tag" style="margin:6px 0 0">PLANTILLA 1 · TRAIN</p></div>
+          <div><div class="inv edge" data-src="assets/T9_I3.jpg" data-view="0,0,595,780" data-alt="Plantilla 9" data-boxes='[["",296,41.6,414.7,53.6,"gt"],["",424,81.6,566.7,93.6,"gt"],["",90,44,231,56,"gt"],["",2,139.6,191.8,223.6,"gt"],["",465,624.6,581,636.6,"gt"]]'></div><p class="num-tag" style="margin:6px 0 0">PLANTILLA 9 · TRAIN</p></div>
+          <div><div class="inv edge" data-src="assets/T41_I10.jpg" data-view="0,0,595,780" data-alt="Plantilla 41" data-boxes='[["",301,31.6,441.1,43.6,"gt"],["",301,45.6,443.1,57.6,"gt"],["",15,102,128,114,"gt"],["",17,208.6,174.7,292.6,"gt"],["",360,565.6,511.4,577.6,"gt"],["",360,657.6,476,669.6,"gt"]]'></div><p class="num-tag" style="margin:6px 0 0">PLANTILLA 41 · TRAIN</p></div>
+          <div><div class="inv edge" data-src="assets/T49_I6.jpg" data-view="0,0,595,780" data-alt="Plantilla 49" data-boxes='[["",429,38.6,565.7,50.6,"gt"],["",428,21.6,530.7,33.6,"gt"],["",85,7,186,19,"gt"],["",22,108.6,211.1,192.6,"gt"],["",370,505.6,521.4,517.6,"gt"],["",369,554,559.6,568,"gt"]]'></div><p class="num-tag" style="margin:6px 0 0">PLANTILLA 49 · TEST</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Corrección principal respecto al laboratorio: allí el 0.995 medía memoria porque se validó con imágenes de train. Aquí usamos FATURA, que trae el texto de cada campo anotado, y partimos por plantilla: 36 diseños para entrenar, 7 para validar y 7 para test. En las miniaturas se ve que los mismos campos cambian de lugar en cada diseño; eso es lo que YOLO tiene que generalizar.</aside>
+</section>
+
+<!-- 05 · RESULTADOS YOLO -->
+<section class="slide" data-sec="Caso 1 · Detección">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Caso 1 · Detección con YOLOv8s</p><h2 class="h1">YOLO generaliza a plantillas nuevas</h2></div>
+      <p class="lead">Valid y test dan casi lo mismo: <b style="color:var(--ink)">no está memorizando</b> diseños.</p>
+    </div>
+    <div class="g rv" style="--i:1;grid-template-columns:repeat(4,1fr);gap:calc(1.6*var(--u));margin-bottom:calc(2*var(--u))">
+      <div class="card volt" style="padding:calc(2*var(--u)) calc(2.2*var(--u))"><p class="kicker" style="color:#33361a">mAP50 · test</p><div class="mid">0.991</div><p class="s" style="margin-top:calc(.8*var(--u))">7 plantillas nunca vistas</p></div>
+      <div class="card" style="padding:calc(2*var(--u)) calc(2.2*var(--u))"><p class="kicker">mAP50 · valid</p><div class="mid">0.993</div><p class="s" style="margin-top:calc(.8*var(--u))">valid ≈ test</p></div>
+      <div class="card" style="padding:calc(2*var(--u)) calc(2.2*var(--u))"><p class="kicker">mAP50-95 · test</p><div class="mid">0.965</div><p class="s" style="margin-top:calc(.8*var(--u))">cajas bien ajustadas al texto</p></div>
+      <div class="card" style="padding:calc(2*var(--u)) calc(2.2*var(--u))"><p class="kicker">Recall · test (IoU ≥ 0,5)</p><div class="mid">95%</div><p class="s" style="margin-top:calc(.8*var(--u))">1 064 de 1 120 campos</p></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:1.05fr 1fr;gap:calc(1.6*var(--u))">
+      <div class="card white col rv" style="--i:2">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:calc(1*var(--u))"><h3 class="h3" style="font-size:calc(1.9*var(--u))">mAP50-95 en valid, por época</h3><span class="num-tag">YOLOV8S · A100 · 7.5 MIN</span></div>
+        <div id="curve" class="fill" style="margin-top:calc(1.2*var(--u))"></div>
+        <div class="chips" style="margin-top:calc(1.2*var(--u))"><span class="chip">preentrenado en COCO</span><span class="chip">imgsz 864 · con 640 el texto baja a 9 px</span><span class="chip">sin espejo · fliplr 0</span></div>
+      </div>
+      <div class="card white col rv" style="--i:3">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:calc(1*var(--u))"><h3 class="h3" style="font-size:calc(1.9*var(--u))">Recall por campo en test</h3><span class="num-tag">196 FACTURAS</span></div>
+        <div class="bars fill" id="recall" style="margin-top:calc(1.8*var(--u));align-content:center"></div>
+        <p class="s" style="margin-top:calc(1.2*var(--u))"><b style="color:var(--ink)">SELLER_NAME</b> es el campo más débil: no se detecta en 56 de 140 casos. Volvemos a él en el análisis.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:50 · mAP50 de 0.991 en test contra 0.993 en valid: con plantillas distintas el resultado se sostiene, así que el modelo generaliza. Decisiones: YOLOv8s preentrenado; imgsz 864 para no achicar el texto (con 640 bajaría de 12 a 9 px); sin espejo horizontal, porque el texto espejado no existe. A la derecha, el recall por campo: todos en 1.00 menos SELLER_NAME, con 0.60. Ese es el hallazgo que vamos a explicar más adelante.</aside>
+</section>
+
+<!-- 12 · CAPTURAS: DETECCIÓN -->
+<section class="slide" data-sec="Capturas · detección">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Capturas · salida real de los notebooks</p><h2 class="h1">Capturas: la detección</h2></div>
+      <p class="lead">Lo que dibujó YOLO sobre facturas de test y <b style="color:var(--ink)">las métricas tal como las imprimió</b> cada notebook.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:1fr calc(58*var(--u));gap:calc(1.6*var(--u))">
+      <div class="col" style="gap:calc(1.4*var(--u));min-height:0">
+        <figure class="shot pred rv" style="--i:1"><figcaption><i></i><i></i><i></i>01_dataset_y_yolo · predicciones_test.png</figcaption><img src="assets/predicciones_test.jpg" alt="Predicciones de YOLO en cuatro facturas de test"></figure>
+        <figure class="shot fill rv" style="--i:2"><figcaption><i></i><i></i><i></i>02_ocr_casos_2_y_3.ipynb · Out[6] · campos detectados (IoU ≥ 0,5)</figcaption><img src="assets/cap_nb2_deteccion.png" alt="Tabla de detección por campo en test"></figure>
+      </div>
+      <figure class="shot fill rv" style="--i:3"><figcaption><i></i><i></i><i></i>01_dataset_y_yolo.ipynb · Out[17] · métricas por clase</figcaption><img src="assets/cap_nb1_metricas.png" alt="Métricas de YOLO por clase en valid y test"></figure>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:35 · Estas son capturas de la salida real. Arriba, cuatro facturas de test con las cajas y confianzas que dibujó YOLO. A la derecha, la tabla del notebook 1: precisión, recall, mAP50 y F1 por clase en valid y test; la fila TODAS da 0.991 de mAP50 en test. Abajo, el conteo del notebook 2: de 1 120 campos se detectaron 1 064, y los 56 que faltan son todos SELLER_NAME.</aside>
+</section>
+
+<!-- 06 · CASO 2 VS CASO 3 -->
+<section class="slide" data-sec="Casos 2 y 3">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Casos 2 y 3 · ¿Qué lee el OCR?</p><h2 class="h1">Encontrar no es extraer</h2></div>
+      <p class="lead">Mismo motor (PaddleOCR) y la misma factura, con dos entradas distintas.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:1fr 1fr;gap:calc(1.6*var(--u))">
+      <div class="card col rv" style="--i:1;gap:calc(1.4*var(--u))">
+        <div style="display:flex;align-items:center;gap:calc(1.2*var(--u))"><span class="chip k">Caso 2</span><span class="p" style="color:var(--ink)">OCR sobre la factura completa</span></div>
+        <div class="dump fill">TAX INVOICE
+Kirk, Murphy and Daniels
+Invoice Date: 27-Jan-2022
+A
+Invoice number INV/05-29/852
+PO Number :70
+BILL TO:
+Jonathan Kerr
+453 Lee Port Suite 966
+East Candace, VT 33600 US
+Tel:+(450)071-9626
+Email:jbrady@example.org
+Site:https://ramos.com/
+Due Date: 01-May-2021
+Qty ID Description Unit price Amount
+6.00 507674 Throw shoulder. 94.89 569.34
+1.00 635387 Happy pick ahead. 66.83 66.83
+4.00 243971 Third major. 14.26 57.04
+2.00 456223 Letter perhaps role 15.67 31.34
+1.00 929579 Practice small parent 50.30 50.30
+TAX:VAT (3.16%): 24.51 $
+Thank you for your business!
+<mark>TOTAL : 776.19 $</mark>   ← ¿y cómo sabe el sistema que es este?
+Total in words: seven hundred and seve-
+nty-six point one nine</div>
+        <div class="g" style="grid-template-columns:1fr 1fr;gap:calc(2*var(--u))">
+          <div><div class="mid">99.8%</div><p class="s">de los campos aparecen en algún lugar de la salida</p></div>
+          <div><div class="mid">~496</div><p class="s">caracteres por campo, cuando el campo tiene ~23</p></div>
+        </div>
+      </div>
+      <div class="card night col rv" style="--i:2;gap:calc(1.4*var(--u))">
+        <div style="display:flex;align-items:center;gap:calc(1.2*var(--u))"><span class="chip v">Caso 3</span><span class="p" style="color:var(--on-night)">OCR sobre el recorte de YOLO</span></div>
+        <div class="fill col" style="justify-content:center;gap:calc(1.6*var(--u))">
+          <span class="num-tag" style="color:var(--on-night-2)">RECORTE · 97 × 12 PX</span>
+          <div class="inv crop" style="width:100%;box-shadow:none" data-src="assets/T3_I20.jpg" data-view="394.9,619.7,492.2,631.7" data-pad="3" data-alt="Recorte del total"></div>
+          <div class="arrow" style="justify-content:start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(90deg)"><path d="M3 12h17M14 6l6 6-6 6"/></svg></div>
+          <div class="det" style="--c:var(--volt);align-self:flex-start;margin-top:calc(1.6*var(--u))"><span class="tag">OCR · 16 CARACTERES</span><span class="mono" style="font-size:calc(3.4*var(--u));letter-spacing:-.02em;color:var(--volt)">TOTAL : 776.19 $</span></div>
+        </div>
+        <div class="g" style="grid-template-columns:1fr 1fr;gap:calc(2*var(--u))">
+          <div><div class="mid">99.5%</div><p class="s">exactos con la caja real (solo OCR)</p></div>
+          <div><div class="mid" style="color:var(--volt)">93.5%</div><p class="s">exactos con la caja de YOLO (sistema completo)</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:55 · Caso 2: si el OCR lee toda la factura, el texto del campo aparece el 99.8 % de las veces, pero mezclado con unos 500 caracteres. El total está ahí, pero el sistema no sabe cuál línea es el total ni cuál fecha es la de vencimiento. Caso 3: con el recorte, la salida es el campo. Con la caja real se lee exacto el 99.5 %; con la caja de YOLO, el 93.5 %. Esos 6 puntos de diferencia son lo que se pierde en la detección.</aside>
+</section>
+
+<!-- 07 · MOTORES -->
+<section class="slide" data-sec="Caso 3 · Motores">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Caso 3 · Línea base de 5 motores</p><h2 class="h1">Cinco motores, el mismo recorte</h2></div>
+      <div class="legend"><span><i style="background:var(--lilac-2)"></i>caja real (solo OCR)</span><span><i style="background:var(--indigo)"></i>caja de YOLO (sistema)</span></div>
+    </div>
+    <div class="card white rv fill" style="--i:1;padding:calc(2.2*var(--u)) calc(2.6*var(--u))">
+      <div class="db" id="engines" style="grid-template-columns:calc(17*var(--u)) 1fr calc(15*var(--u)) calc(26*var(--u))"></div>
+    </div>
+    <div class="g rv" style="--i:2;grid-template-columns:1fr 1fr;gap:calc(1.6*var(--u));margin-top:calc(1.6*var(--u))">
+      <div class="card volt" style="padding:calc(1.8*var(--u)) calc(2.2*var(--u))"><p class="p" style="color:var(--ink)"><b>PaddleOCR</b> es el más exacto, pero <b>~13× más lento</b> que RapidOCR (3.6 s contra 0.28 s por factura).</p></div>
+      <div class="card" style="padding:calc(1.8*var(--u)) calc(2.2*var(--u))"><p class="p"><b style="color:var(--ink)">Contornos</b> falla porque a 12 px las letras en negrita se pegan. Leyó <span class="mono" style="color:var(--ink)">|nvS||Ce numbeif |NVvi05-29652</span>.</p></div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Mismos recortes para los 5 motores de la guía. El punto lila es con la caja real y el índigo con la caja de YOLO; la distancia entre los dos es lo que cuesta la detección. PaddleOCR es el mejor (99.5 %), pero es el más lento; RapidOCR queda cerca y es 13 veces más rápido. Contornos no sirve aquí: separa caracteres por contorno y, en negrita a 12 px, las letras se tocan. Contornos se midió en 120 campos, porque es muy lento.</aside>
+</section>
+
+<!-- 08 · MEJORAS PROPUESTAS -->
+<section class="slide" data-sec="Mejoras">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Mejoras · propuesta</p><h2 class="h1">Cuatro mejoras, una sobre otra</h2></div>
+      <p class="lead">Cada una ataca un problema que vimos en la línea base.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:1fr calc(62*var(--u));gap:calc(1.6*var(--u))">
+      <div class="g" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1.6*var(--u))">
+        <div class="card col between rv" style="--i:1"><div class="col gap1"><span class="num-tag">(01) · VUELVE A LEER</span><h3 class="h3">Margen de 4 px</h3></div><p class="s">Las cajas, tanto las reales como las de YOLO, <b style="color:var(--ink)">cortan la primera o la última letra</b>.</p></div>
+        <div class="card night col between rv" style="--i:2"><div class="col gap1"><span class="num-tag" style="color:var(--on-night-2)">(02) · VUELVE A LEER</span><h3 class="h3">Ampliar ×3 + CLAHE</h3></div><p class="s">Texto de <b style="color:var(--on-night)">~12 px de alto</b>: poca resolución para el OCR.</p></div>
+        <div class="card volt col between rv" style="--i:3"><div class="col gap1"><span class="num-tag" style="color:#33361a">(03) · SIN NUEVA LECTURA</span><h3 class="h3">Formato esperado</h3></div><p class="s">Cambia O por 0 y l por 1 <b style="color:var(--ink)">solo donde el formato espera un dígito</b>. Corrige meses y etiquetas, y quita restos de líneas vecinas.</p></div>
+        <div class="card col between rv" style="--i:4"><div class="col gap1"><span class="num-tag">(04) · SIN NUEVA LECTURA</span><h3 class="h3">Votación entre motores</h3></div><p class="s">Gana el texto que leen más motores. Ataca los errores que comete un motor y los otros no.</p></div>
+      </div>
+      <div class="col gap2">
+        <div class="card white col rv" style="--i:2;padding:calc(1.6*var(--u))">
+          <img src="assets/ejemplo_variantes.png" alt="La misma fecha recortada tal cual, con margen y ampliada con CLAHE" style="width:100%;display:block;border-radius:calc(.6*var(--u))">
+          <p class="num-tag" style="margin:calc(1*var(--u)) 0 0">LA MISMA FECHA: 141×13 PX → 149×21 PX → 467×83 PX</p>
+        </div>
+        <div class="card line fill col rv" style="--i:3;gap:calc(.8*var(--u))">
+          <p class="kicker" style="margin:0">Para no inflar el resultado</p>
+          <p class="s">· El margen (4 px) y la escala (×3) se fijaron <b style="color:var(--ink)">antes de ver test</b>.</p>
+          <p class="s">· Las etiquetas y los formatos se aprendieron <b style="color:var(--ink)">solo del texto de train</b>.</p>
+          <p class="s">· No usamos lista blanca de caracteres: borraría etiquetas como «Invoice Date:».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Las mejoras son acumulativas. Margen: las cajas cortan letras en el borde. Preprocesado: el texto es muy pequeño, así que ampliamos ×3 y subimos el contraste con CLAHE. Formato: si en una fecha se espera un dígito y el OCR leyó una O, la cambiamos por 0. Votación: si varios motores coinciden, gana ese texto. Para no hacer trampa, todo se fijó con train, sin mirar el test.</aside>
+</section>
+
+<!-- 09 · RESULTADOS DE MEJORAS -->
+<section class="slide" data-sec="Mejoras · Resultados">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Mejoras · sistema completo (YOLO + OCR)</p><h2 class="h1">Ninguna mejora es universal</h2></div>
+      <p class="lead">El mismo cambio sube a un motor y hunde a otro: hay que <b style="color:var(--ink)">medir cada mejora por motor</b>.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:1fr calc(44*var(--u));gap:calc(1.6*var(--u))">
+      <div class="card white col rv" style="--i:1;padding:calc(2*var(--u)) calc(2.2*var(--u))">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:calc(1*var(--u))"><h3 class="h3" style="font-size:calc(1.9*var(--u))">Campos leídos exactos (%)</h3>
+          <div class="legend"><span><i class="ln" style="background:var(--indigo)"></i>PaddleOCR</span><span><i class="ln" style="background:var(--olive)"></i>Tesseract</span><span><i class="ln" style="background:var(--lilac-2)"></i>RapidOCR</span><span><i class="ln" style="background:var(--stone)"></i>EasyOCR</span></div></div>
+        <div id="slope" class="fill" style="margin-top:calc(1*var(--u))"></div>
+        <p class="num-tag" style="margin:calc(.6*var(--u)) 0 0">CONTORNOS: 0.8 % → 34.2 % (FUERA DE ESCALA) · VOTACIÓN ENTRE MOTORES: 94.25 %</p>
+      </div>
+      <div class="col gap2">
+        <div class="card volt rv" style="--i:2;padding:calc(2*var(--u)) calc(2.2*var(--u))"><div style="display:flex;align-items:baseline;gap:calc(1.4*var(--u))"><span class="mid">+7.0</span><span class="mono s" style="color:#33361a">PTS · TESSERACT</span></div><p class="s" style="margin-top:calc(.8*var(--u))">De 87.3 a 94.3 %: casi iguala a PaddleOCR (94.5 %) y es <b style="color:var(--ink)">~2.7× más rápido</b>.</p></div>
+        <div class="card night rv" style="--i:3;padding:calc(2*var(--u)) calc(2.2*var(--u))"><div style="display:flex;align-items:baseline;gap:calc(1.4*var(--u))"><span class="mid" style="color:var(--lilac)">−28.5</span><span class="mono s">PTS · RAPIDOCR</span></div><p class="s" style="margin-top:calc(.8*var(--u))">Al ampliar ×3 baja de 91 a 62.5 % y se vuelve 10× más lento. El formato le devuelve una parte (83 %).</p></div>
+        <div class="card rv" style="--i:4;padding:calc(2*var(--u)) calc(2.2*var(--u))"><div style="display:flex;align-items:baseline;gap:calc(1.4*var(--u))"><span class="mid">+1.0</span><span class="mono s">PTS · PADDLEOCR</span></div><p class="s" style="margin-top:calc(.8*var(--u))">Ya estaba en el techo. Sistema final: <b style="color:var(--ink)">PaddleOCR + margen = 94.5 %</b>. Lo que falta es detección.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:55 · El gráfico es el sistema completo, con la caja de YOLO. Tesseract es el que más gana (+7 puntos) y casi alcanza a PaddleOCR siendo casi 3 veces más rápido. RapidOCR, en cambio, se hunde con el preprocesado (-28.5 puntos): la misma mejora ayuda a uno y daña a otro. PaddleOCR solo sube 1 punto con el margen, porque ya estaba en el techo; lo que le falta no es leer mejor, es que YOLO encuentre el campo. La votación (94.25 %) no supera al mejor motor solo.</aside>
+</section>
+
+<!-- 10 · FACTORES -->
+<section class="slide" data-sec="Análisis · Factores">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Análisis · factores del reconocimiento</p><h2 class="h1">¿Qué afecta al reconocimiento?</h2></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(50*var(--u)) 1fr;gap:calc(1.6*var(--u))">
+      <div class="card night col between rv" style="--i:1">
+        <div><p class="kicker">El factor que más pesa</p><h3 class="h2" style="font-size:calc(3.4*var(--u))">La caja pesa más que la imagen</h3></div>
+        <div class="col" style="gap:calc(2.4*var(--u))">
+          <div><div class="big" style="color:var(--volt)">99.7%</div><p class="p" style="margin-top:calc(.6*var(--u))">exactos cuando la caja de YOLO calza bien (IoU &gt; 0,85 · 379 campos)</p></div>
+          <hr class="rule">
+          <div><div class="big">0%</div><p class="p" style="margin-top:calc(.6*var(--u))">cuando YOLO no detecta el campo (20 campos). No hay nada que leer.</p></div>
+        </div>
+      </div>
+      <div class="card white col rv" style="--i:2;padding:calc(2.2*var(--u)) calc(2.6*var(--u))">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:calc(1*var(--u));margin-bottom:calc(1.4*var(--u))"><h3 class="h3" style="font-size:calc(1.9*var(--u))">Con la caja real: línea base vs. sistema final</h3>
+          <div class="legend"><span><i style="background:var(--stone)"></i>base</span><span><i style="background:var(--night)"></i>final (margen)</span></div></div>
+        <div class="db fill" id="factors" style="grid-template-columns:calc(24*var(--u)) 1fr calc(11*var(--u));align-content:center"></div>
+        <div class="g" style="grid-template-columns:1fr 1fr;gap:calc(1.6*var(--u));margin-top:calc(1.6*var(--u))">
+          <p class="s"><b style="color:var(--ink)">59 %</b> de las cajas reales tocan tinta en el borde: por eso el margen de 4 px.</p>
+          <p class="s">FATURA es sintético y limpio: <b style="color:var(--ink)">contraste y nitidez casi no cambian</b> el resultado. Todos los demás grupos dan 100 %.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Medimos cada factor aislando el OCR, es decir, con la caja real. Lo que más daña son los campos de varias líneas (BUYER), que bajan a 93 %; el margen los sube a 97 %. El 59 % de las cajas corta tinta en el borde, y por eso el margen ayuda. Contraste y nitidez casi no importan porque las facturas son sintéticas. Pero el factor dominante es la detección: si la caja calza, se lee el 99.7 %; si no hay caja, 0 %.</aside>
+</section>
+
+<!-- 11 · FALLOS -->
+<section class="slide dark" data-sec="Análisis · Fallos">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Análisis · fallos del sistema final</p><h2 class="h1">22 de 400 campos fallan.<br><span style="color:var(--volt)">20 son el mismo.</span></h2></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(44*var(--u)) 1fr;gap:calc(5*var(--u));align-items:center">
+      <div class="rv" style="--i:1">
+        <div class="waffle" id="waffle" role="img" aria-label="400 campos: 20 fallos tipo A, 1 tipo B, 1 tipo C y 378 correctos"></div>
+        <p class="num-tag" style="margin-top:calc(1.2*var(--u));color:var(--on-night-2)">CADA CUADRO = 1 CAMPO · UNA FILA = 20 CAMPOS = 5 %</p>
+      </div>
+      <div class="col" style="gap:calc(2.2*var(--u))">
+        <div class="g rv" style="--i:2;grid-template-columns:calc(9*var(--u)) 1fr;gap:calc(2*var(--u));align-items:start">
+          <div style="display:flex;align-items:center;gap:calc(1*var(--u))"><i style="display:block;width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:3px;background:var(--volt)"></i><span class="mid">20</span></div>
+          <div><h3 class="h3"><span class="mono" style="color:var(--volt)">A</span> · YOLO no detectó el campo</h3><p class="p" style="margin-top:calc(.5*var(--u))">Los 20 son <b style="color:var(--on-night)">SELLER_NAME</b>: 10 de la plantilla 3 y 10 de la plantilla 10. Con la caja real, el OCR sí los lee.</p></div>
+        </div>
+        <hr class="rule">
+        <div class="g rv" style="--i:3;grid-template-columns:calc(9*var(--u)) 1fr calc(27*var(--u));gap:calc(2*var(--u));align-items:start">
+          <div style="display:flex;align-items:center;gap:calc(1*var(--u))"><i style="display:block;width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:3px;background:var(--lilac-d)"></i><span class="mid">1</span></div>
+          <div><h3 class="h3"><span class="mono" style="color:var(--lilac-d)">B</span> · El recorte de YOLO se pasó</h3><p class="p" style="margin-top:calc(.5*var(--u))">BUYER con IoU 0.82: la caja incluyó la línea de arriba (<span class="mono">Email:smithjeffrey@…</span>).</p></div>
+          <div><div class="inv" data-src="assets/T23_I75.jpg" data-view="0,55,245,172" data-alt="Caja de YOLO más alta que la caja real" data-boxes='[["",10,82.6,232.7,166.6,"gtd"],["",9.8,65.2,233.2,166.9,"yolo"]]'></div><p class="num-tag" style="margin:6px 0 0;color:var(--on-night-2)">PUNTEADA = REAL · SÓLIDA = YOLO</p></div>
+        </div>
+        <hr class="rule">
+        <div class="g rv" style="--i:4;grid-template-columns:calc(9*var(--u)) 1fr calc(27*var(--u));gap:calc(2*var(--u));align-items:start">
+          <div style="display:flex;align-items:center;gap:calc(1*var(--u))"><i style="display:block;width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:3px;background:var(--paper)"></i><span class="mid">1</span></div>
+          <div><h3 class="h3"><span class="mono">C</span> · El OCR confunde «l» con «I»</h3><p class="p" style="margin-top:calc(.5*var(--u))">En sans serif son casi idénticas: <span class="mono" style="color:var(--on-night)">lmcknight</span> se leyó <span class="mono" style="color:var(--volt)">Imcknight</span>.</p></div>
+          <div><div class="inv" data-src="assets/T23_I86.jpg" data-view="9,140.5,186,153.5" data-pad="1" data-alt="Línea del email donde se confunde l con I"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Revisamos uno por uno los 22 fallos del sistema final. A: en 20 casos YOLO no detectó el campo, y los 20 son SELLER_NAME de dos plantillas. B: una caja de YOLO más alta que la real metió una línea de más. C: un solo error es realmente de OCR, una l minúscula leída como I mayúscula. Conclusión: el problema casi nunca es leer, es encontrar.</aside>
+</section>
+
+<!-- 12 · SELLER_NAME -->
+<section class="slide" data-sec="Análisis · SELLER_NAME">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Análisis · el campo más débil</p><h2 class="h1">Sin etiqueta, YOLO depende del lugar</h2></div>
+    </div>
+    <div class="g rv" style="--i:1;grid-template-columns:repeat(3,1fr);gap:calc(1.6*var(--u))">
+      <div><div class="inv edge" data-src="assets/T23_I33.jpg" data-view="0,0,595,275" data-alt="Plantilla 23: SELLER_NAME detectado con confianza baja" data-boxes='[["SELLER_NAME 0.78",10.0,35.1,143.9,47.0],["TITLE 0.97",257.9,8.7,331.8,26.5,"","right"],["NUMBER 0.97",293.8,32.4,440.0,44.7,"","right"],["BUYER 0.95",10.1,82.7,204.7,166.9],["DATE 0.95",436.0,131.6,579.6,143.8]]'></div>
+        <p class="s" style="margin-top:calc(1*var(--u))"><span class="chip v" style="margin-right:.6em">Plantilla 23</span>Lo detecta, pero con <b style="color:var(--ink)">confianza baja</b> (0.57–0.78).</p></div>
+      <div><div class="inv edge" data-src="assets/T3_I20.jpg" data-view="0,0,595,275" data-alt="Plantilla 3: SELLER_NAME no detectado" data-boxes='[["SELLER_NAME ?",6,64,148,76,"miss"],["TITLE 0.97",243.8,11.8,358.3,30.0,"","right"],["DATE 0.96",426.6,117.5,567.2,129.6],["NUMBER 0.95",426.8,140.7,589.8,152.7,"","below"]]'></div>
+        <p class="s" style="margin-top:calc(1*var(--u))"><span class="chip l" style="margin-right:.6em">Plantilla 3</span><b style="color:var(--ink)">No lo detecta</b>: el nombre está sobre el logo.</p></div>
+      <div><div class="inv edge" data-src="assets/T10_I0.jpg" data-view="0,0,595,275" data-alt="Plantilla 10: SELLER_NAME no detectado" data-boxes='[["SELLER_NAME ?",469,76,563,88,"miss","below"],["DATE 0.93",3.4,42.8,104.1,54.7],["NUMBER 0.96",3.5,60.7,143.7,72.7,"","right"],["DUE_DATE 0.96",2.8,95.9,135.7,107.7,"","right"],["BUYER 0.97",323.6,165.2,513.2,249.0]]'></div>
+        <p class="s" style="margin-top:calc(1*var(--u))"><span class="chip l" style="margin-right:.6em">Plantilla 10</span><b style="color:var(--ink)">No lo detecta</b>: el nombre está a la derecha del logo.</p></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:repeat(3,1fr);gap:calc(1.6*var(--u));margin-top:calc(2.4*var(--u))">
+      <div class="card col between rv" style="--i:2"><div><p class="num-tag">01</p><h3 class="h3" style="margin:calc(.8*var(--u)) 0">Con etiqueta, 100 %</h3><p class="s">«Invoice Date:», «TOTAL :» o «Bill to:» le dicen a YOLO qué es cada caja.</p></div>
+        <div style="display:flex;align-items:baseline;gap:calc(1.2*var(--u))"><span class="mid">1.00</span><span class="s mono">recall de los campos con etiqueta</span></div></div>
+      <div class="card night col between rv" style="--i:3"><div><p class="num-tag" style="color:var(--on-night-2)">02</p><h3 class="h3" style="margin:calc(.8*var(--u)) 0">SELLER_NAME es solo un nombre</h3><p class="s">Nada en el texto lo anuncia. YOLO solo puede guiarse por la <b style="color:var(--on-night)">posición y el estilo</b>.</p></div>
+        <div style="display:flex;align-items:baseline;gap:calc(1.2*var(--u))"><span class="mid" style="color:var(--volt)">0.60</span><span class="s mono">recall de SELLER_NAME en test</span></div></div>
+      <div class="card volt col between rv" style="--i:4"><div><p class="num-tag" style="color:#33361a">03</p><h3 class="h3" style="margin:calc(.8*var(--u)) 0">Un diseño raro en train</h3><p class="s">El modelo aprendió <b style="color:var(--ink)">el lugar, no el concepto</b>. La plantilla 10 lo pone donde casi nunca estuvo.</p></div>
+        <div style="display:flex;align-items:baseline;gap:calc(1.2*var(--u))"><span class="mid">2/23</span><span class="s mono">plantillas de train con el nombre en la mitad derecha</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · ¿Por qué SELLER_NAME? Los demás campos traen una etiqueta que los anuncia: «Invoice Date:», «TOTAL :», «Bill to:». SELLER_NAME es solo el nombre de una empresa, así que YOLO depende de dónde suele estar. En la plantilla 10 está a la derecha del logo, y de las 23 plantillas de train que tienen este campo, solo 2 lo ponen en la mitad derecha. Incluso cuando lo detecta, como en la 23, la confianza es baja.</aside>
+</section>
+
+<!-- 13 · MITIGACIÓN -->
+<section class="slide" data-sec="Mitigación">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Estrategia de mitigación</p><h2 class="h1">Mejor dudar que aceptar<br>un total mal leído</h2></div>
+      <p class="lead">Rechazar lecturas con <b style="color:var(--ink)">confianza baja o formato inválido</b> y mandarlas a revisión humana.</p>
+    </div>
+    <div class="card white rv" style="--i:1;padding:calc(2.2*var(--u)) calc(2.6*var(--u))">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:calc(1*var(--u));margin-bottom:calc(1.8*var(--u))"><h3 class="h3" style="font-size:calc(1.9*var(--u))">Sistema final (PaddleOCR) sobre 400 campos</h3>
+        <div class="legend"><span><i class="sq" style="background:var(--indigo)"></i>aceptadas y correctas</span><span><i class="sq" style="background:var(--volt)"></i>errores que pasan</span><span><i class="sq" style="background:var(--lilac-d)"></i>a revisión humana</span></div></div>
+      <div class="g" style="grid-template-columns:calc(24*var(--u)) 1fr calc(30*var(--u));row-gap:calc(2*var(--u));column-gap:calc(2*var(--u));align-items:center">
+        <p class="p" style="color:var(--ink)">Aceptar todo</p>
+        <div class="stk" title="Aceptar todo: 94.5 % correctas, 5.5 % errores"><span style="width:94.5%;background:var(--indigo)"></span><span style="width:5.5%;background:var(--volt)"></span></div>
+        <p class="s mono"><b style="color:var(--ink)">5.5 %</b> de errores pasan</p>
+        <p class="p" style="color:var(--ink)">Confianza ≥ 0,5 + formato</p>
+        <div class="stk" title="Con rechazo: 94.5 % correctas, 0.5 % errores, 5 % a revisión"><span style="width:94.5%;background:var(--indigo)"></span><span style="width:.5%;min-width:3px;background:var(--volt)"></span><span style="width:5%;background:var(--lilac-d)"></span></div>
+        <p class="s mono"><b style="color:var(--ink)">0.5 %</b> pasan · 5 % a revisión</p>
+      </div>
+      <p class="s" style="margin-top:calc(1.6*var(--u))">Los 20 rechazados son justo los SELLER_NAME no detectados: <b style="color:var(--ink)">el sistema sabe cuándo no sabe</b>. De las lecturas aceptadas, el 99.5 % es exacto.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:repeat(4,1fr);gap:calc(1.6*var(--u));margin-top:calc(1.6*var(--u))">
+      <div class="card col between rv" style="--i:2"><div><p class="num-tag">PROBLEMA · CAJA QUE CORTA LETRAS</p><h3 class="h3" style="margin-top:calc(.8*var(--u))">Margen de 4 px</h3></div>
+        <div><div class="sm-num">+3.3 pts</div><p class="s mono" style="margin:calc(.5*var(--u)) 0 calc(1.2*var(--u))">Tesseract, sistema completo</p><span class="chip k">Medido</span></div></div>
+      <div class="card col between rv" style="--i:3"><div><p class="num-tag">PROBLEMA · O/0, l/1, ETIQUETAS</p><h3 class="h3" style="margin-top:calc(.8*var(--u))">Postproceso por formato</h3></div>
+        <div><div class="sm-num">+6.8 pts</div><p class="s mono" style="margin:calc(.5*var(--u)) 0 calc(1.2*var(--u))">EasyOCR · Contornos +20 pts</p><span class="chip k">Medido</span></div></div>
+      <div class="card col between rv" style="--i:4"><div><p class="num-tag">PROBLEMA · LECTURA DUDOSA</p><h3 class="h3" style="margin-top:calc(.8*var(--u))">Rechazo + revisión humana</h3></div>
+        <div><div class="sm-num">5.5 → 0.5 %</div><p class="s mono" style="margin:calc(.5*var(--u)) 0 calc(1.2*var(--u))">errores que pasan sin aviso</p><span class="chip k">Medido</span></div></div>
+      <div class="card night col between rv" style="--i:5"><div><p class="num-tag" style="color:var(--on-night-2)">PROBLEMA · CAMPO NO DETECTADO</p><h3 class="h3" style="margin-top:calc(.8*var(--u))">Más diseños sin etiqueta en train</h3></div>
+        <div><div class="sm-num" style="color:var(--volt)">0.60</div><p class="s mono" style="margin:calc(.5*var(--u)) 0 calc(1.2*var(--u))">recall actual de SELLER_NAME</p><span class="chip v">Propuesta</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:50 · En una factura real es mejor marcar un dato como dudoso que aceptar un total mal leído. Con un umbral de confianza de 0.5 más la validación de formato, los errores que pasan sin detectar bajan de 5.5 % a 0.5 %, a cambio de mandar un 5 % a revisión. Y ese 5 % son justo los campos que YOLO no encontró. Abajo, cada factor con su mitigación: tres están medidos y la última es la propuesta para el problema que queda, entrenar con más diseños donde el nombre del vendedor no tenga etiqueta.</aside>
+</section>
+
+<!-- 21 · CAPTURAS: RESULTADO FINAL -->
+<section class="slide" data-sec="Capturas · resultado">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Capturas · salida real de los notebooks</p><h2 class="h1">Capturas: el resultado final</h2></div>
+      <p class="lead">Lo que entrega el sistema por factura y el resumen que <b style="color:var(--ink)">imprime el último notebook</b>.</p>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(36*var(--u)) 1fr;grid-template-rows:1fr auto;gap:calc(1.6*var(--u))">
+      <figure class="shot fill rv" style="--i:1;grid-row:1 / 3"><figcaption><i></i><i></i><i></i>03_mejoras_y_analisis · datos_clave_ejemplo.jpg</figcaption><img src="assets/datos_clave_ejemplo.jpg" alt="Factura con los cuatro datos clave extraídos por el sistema"></figure>
+      <figure class="shot fill rv" style="--i:2"><figcaption><i></i><i></i><i></i>03_mejoras_y_analisis.ipynb · Out[16] · datos clave por factura</figcaption><img src="assets/cap_nb3_datos_clave.png" alt="Tabla con 70 de 70 facturas con sus datos clave correctos"></figure>
+      <figure class="shot rv" style="--i:3"><figcaption><i></i><i></i><i></i>03_mejoras_y_analisis.ipynb · resumen de números para la exposición</figcaption><img src="assets/cap_nb3_resumen.png" alt="Resumen impreso con los resultados de cada caso"></figure>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:40 · Y así se ve el resultado final en el notebook. A la izquierda, una factura de test con los cuatro datos que extrajo el sistema. Al centro, la salida que confirma 70 de 70 facturas con todos sus datos correctos y, debajo, el valor leído en cada factura, ya normalizado. Abajo, el resumen que imprime el notebook con los números de cada caso: son los mismos que fuimos mostrando.</aside>
+</section>
+
+<!-- 19 · CONCLUSIONES -->
+<section class="slide" data-sec="Conclusiones">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="top rv">
+      <div><p class="kicker">Respuesta a la actividad</p><h2 class="h1">Conclusiones</h2></div>
+    </div>
+    <div class="g fill" style="grid-template-columns:calc(46*var(--u)) 1fr;gap:calc(1.6*var(--u))">
+      <div class="card night col between rv" style="--i:1;padding:calc(3*var(--u))">
+        <p class="kicker">Resultado final · 70 facturas de test</p>
+        <div><div class="det" style="margin-top:calc(2*var(--u))"><span class="tag">KEY_DATA 1.00</span><span style="font-size:calc(11*var(--u));line-height:.9;letter-spacing:-.05em;font-weight:500">70/70</span></div>
+        <p class="lead" style="margin-top:calc(2*var(--u))">facturas con <b style="color:var(--on-night)">número, fecha, vencimiento y total</b> correctos.</p></div>
+        <p class="s mono">Sistema final: YOLOv8s + margen 4 px + PaddleOCR + formato · 94.5 % de campos exactos</p>
+      </div>
+      <div class="col" style="gap:calc(1*var(--u))">
+        <div class="card concl rv" style="--i:2"><span class="num-tag">DETECCIÓN</span><p class="lead"><b style="color:var(--ink)">YOLO generaliza.</b> mAP50 de 0.991 en plantillas nuevas, casi igual que en valid (0.993).</p></div>
+        <div class="card concl rv" style="--i:3"><span class="num-tag">RECORTE + OCR</span><p class="lead"><b style="color:var(--ink)">Recortar convierte texto en dato.</b> De ~496 caracteres por campo a solo el campo: 93.5 % exacto con la caja de YOLO.</p></div>
+        <div class="card concl rv" style="--i:4"><span class="num-tag">MEJORA</span><p class="lead"><b style="color:var(--ink)">Margen + formato suben el acierto,</b> pero no a todos por igual: Tesseract +7 pts y RapidOCR −28.5 pts con ×3.</p></div>
+        <div class="card volt concl rv" style="--i:5"><span class="num-tag" style="color:#33361a">FACTORES</span><p class="lead" style="color:var(--ink)"><b>El cuello de botella es encontrar, no leer.</b> 20 de los 22 fallos son de detección; luego pesan los campos de varias líneas.</p></div>
+        <div class="card concl rv" style="--i:6"><span class="num-tag">MITIGACIÓN</span><p class="lead"><b style="color:var(--ink)">Dudar a tiempo.</b> Rechazar por confianza + formato baja los errores silenciosos de 5.5 % a 0.5 %.</p></div>
+        <div class="card line rv" style="--i:7;display:grid;grid-template-columns:auto 1fr;gap:calc(1.6*var(--u));align-items:center;padding:calc(1.2*var(--u)) calc(2.2*var(--u))">
+          <span class="chip">Limitaciones</span>
+          <p class="s">Facturas sintéticas y limpias, sin fotos ni sombras · solo 7 plantillas de test · la configuración final se eligió en test (algo optimista) · Contornos, en 120 campos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">≈ 1:00 · Resultado final: las 70 facturas de test salen con sus cuatro datos clave correctos. Las conclusiones siguen lo que pidió la actividad. Detección: YOLO generaliza a plantillas nuevas. Recorte + OCR: recortar es lo que convierte texto en dato. Mejora: margen y formato ayudan, pero el efecto depende del motor. Factores: el cuello de botella es la detección. Mitigación: rechazar lecturas dudosas baja los errores silenciosos a 0.5 %. Limitaciones: facturas sintéticas, solo 7 diseños de test, y la configuración final se eligió mirando el test.</aside>
+</section>
+
+<!-- 15 · CIERRE -->
+<section class="slide dark no-num" data-sec="Cierre">
+  <div class="frame">
+    <header class="meta"></header>
+    <div class="body" style="justify-content:center;align-items:center">
+      <h2 class="h-hero det rv" style="--l:calc(4*var(--u));--t:calc(.4*var(--u));font-size:calc(16*var(--u));padding:calc(2.4*var(--u)) calc(4*var(--u)) calc(3*var(--u))">Gracias.</h2>
+    </div>
+  </div>
+  <aside class="notes">≈ 0:10 · Agradecer y abrir espacio para preguntas. Si preguntan por el siguiente paso: probar con facturas reales, escaneadas o fotografiadas, y entrenar con más diseños donde el nombre del vendedor no tenga etiqueta.</aside>
+</section>
+
+</main>
+
+<div class="hud" id="hud" aria-label="Controles de la presentación">
+  <button id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="count" id="count">01 / 15</span>
+  <button id="next" title="Siguiente (→)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button id="notesBtn" title="Notas del expositor (N)" aria-label="Notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 10h14M5 15h9"/></svg></button>
+  <button id="viewBtn" title="Vista continua (V)" aria-label="Cambiar vista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg></button>
+  <button id="fsBtn" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="progress" id="progress"></div>
+<div id="notesPanel" aria-live="polite"><div class="t">Notas del expositor</div><div id="notesText"></div></div>
+
+<script>
+/*ASSETS*/
+(function(){
+  const A = window.ASSETS || {};
+  const PW = 595, PH = 841;
+
+  /* ---------- facturas, recortes y cajas ---------- */
+  document.querySelectorAll('.inv').forEach(el => {
+    const src = el.dataset.src, pad = +(el.dataset.pad || 0);
+    let [x1, y1, x2, y2] = (el.dataset.view || `0,0,${PW},${PH}`).split(',').map(Number);
+    x1 = Math.max(0, x1 - pad); y1 = Math.max(0, y1 - pad); x2 = Math.min(PW, x2 + pad); y2 = Math.min(PH, y2 + pad);
+    const vw = x2 - x1, vh = y2 - y1;
+    el.style.aspectRatio = `${vw} / ${vh}`;
+    const pg = document.createElement('div');
+    pg.className = 'pg';
+    Object.assign(pg.style, {width: PW / vw * 100 + '%', height: PH / vh * 100 + '%', left: -x1 / vw * 100 + '%', top: -y1 / vh * 100 + '%'});
+    const img = document.createElement('img');
+    img.src = A[src] || src; img.alt = el.dataset.alt || ''; img.decoding = 'sync';
+    pg.appendChild(img);
+    JSON.parse(el.dataset.boxes || '[]').forEach((b, k) => {
+      const [label, bx1, by1, bx2, by2, kind = '', pos = ''] = b;
+      const d = document.createElement('div');
+      d.className = ['bx', kind, pos].filter(Boolean).join(' ');
+      d.style.setProperty('--k', k);
+      Object.assign(d.style, {left: bx1 / PW * 100 + '%', top: by1 / PH * 100 + '%', width: (bx2 - bx1) / PW * 100 + '%', height: (by2 - by1) / PH * 100 + '%'});
+      if (label) { const t = document.createElement('b'); t.textContent = label; d.appendChild(t); }
+      pg.appendChild(d);
+    });
+    el.appendChild(pg);
+  });
+
+  /* ---------- flechas entre pasos de la metodología ---------- */
+  document.querySelectorAll('.steps').forEach(s => [...s.children].slice(1).forEach(c =>
+    c.insertAdjacentHTML('beforebegin', '<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>')));
+
+  /* ---------- campos del dataset: en cuántas plantillas aparece cada uno ---------- */
+  (function fields(){
+    const used = new Set(['DATE', 'NUMBER', 'TOTAL', 'TITLE', 'SELLER_NAME', 'SUB_TOTAL', 'BUYER', 'DUE_DATE']);
+    const rows = [['LOGO', 50], ['DATE', 49], ['NUMBER', 44], ['SELLER_ADDRESS', 41], ['TOTAL', 40], ['TITLE', 37], ['SELLER_NAME', 34], ['SUB_TOTAL', 34], ['BUYER', 31], ['DUE_DATE', 29], ['NOTE', 26], ['SELLER_EMAIL', 22], ['TOTAL_WORDS', 20], ['TAX', 19]];
+    const host = document.getElementById('fields');
+    rows.forEach(([lb, v]) => { const hi = used.has(lb) ? ' hi' : '';
+      host.insertAdjacentHTML('beforeend', `<span class="lb${hi}">${lb}</span><span class="tr"><span class="br${hi}" style="width:${v / 50 * 100}%" title="${lb}: ${v} de 50 plantillas"></span></span><span class="vl${hi}">${v}</span>`); });
+  })();
+
+  /* ---------- plantillas por partición ---------- */
+  const VALID = [2, 4, 7, 12, 24, 39, 48], TEST = [3, 10, 11, 23, 30, 49, 50];
+  const tw = document.getElementById('tw');
+  for (let t = 1; t <= 50; t++) {
+    const s = document.createElement('span');
+    const split = TEST.includes(t) ? 'test' : VALID.includes(t) ? 'valid' : 'train';
+    s.className = split === 'test' ? 't' : split === 'valid' ? 'v' : '';
+    s.textContent = String(t).padStart(2, '0');
+    s.title = `Plantilla ${t} · ${split}`;
+    tw.appendChild(s);
+  }
+
+  /* ---------- SVG ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const txt = (parent, x, y, s, cls, anchor = 'start') => { const t = el('text', {x, y, class: cls, 'text-anchor': anchor}, parent); t.textContent = s; return t; };
+
+  // mAP50-95 por época (valid)
+  (function curve(){
+    const v = [0.692,0.84,0.885,0.864,0.908,0.872,0.876,0.899,0.931,0.929,0.922,0.932,0.932,0.906,0.944,0.894,0.959,0.949,0.966,0.929,0.929,0.944,0.931,0.953,0.959,0.946,0.94,0.967,0.947,0.938,0.92,0.964,0.956,0.965,0.951,0.939,0.964,0.957,0.959,0.967,0.951,0.961,0.964,0.971,0.963,0.961,0.967,0.957,0.954,0.96];
+    const W = 690, H = 300, m = {t: 18, r: 16, b: 34, l: 44}, y0 = .65, y1 = 1;
+    const x = i => m.l + i / (v.length - 1) * (W - m.l - m.r), y = d => m.t + (1 - (d - y0) / (y1 - y0)) * (H - m.t - m.b);
+    const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'mAP50-95 en valid por época: sube de 0.69 a 0.97 y se estabiliza desde la época 17'});
+    [.7, .8, .9, 1].forEach(t => { el('line', {x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid'}, svg); txt(svg, m.l - 10, y(t) + 4, t.toFixed(1), 'tick', 'end'); });
+    [1, 10, 20, 30, 40, 50].forEach(e => txt(svg, x(e - 1), H - 10, e, 'tick', 'middle'));
+    const pts = v.map((d, i) => `${x(i).toFixed(1)},${y(d).toFixed(1)}`);
+    el('path', {d: `M${x(0)},${y(y0)} L${pts.join(' L')} L${x(v.length - 1)},${y(y0)} Z`, fill: 'var(--night)', 'fill-opacity': .07}, svg);
+    el('path', {d: 'M' + pts.join(' L'), fill: 'none', stroke: 'var(--night)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+    v.forEach((d, i) => { const c = el('circle', {cx: x(i), cy: y(d), r: 7, fill: 'transparent'}, svg); el('title', {}, c).textContent = `época ${i + 1}: ${d.toFixed(3)}`; });
+    const bi = 43;
+    el('circle', {cx: x(bi), cy: y(v[bi]), r: 5, fill: 'var(--volt)', stroke: 'var(--night)', 'stroke-width': 2}, svg);
+    txt(svg, x(bi), y(v[bi]) - 12, 'mejor: 0.971 · época 44', 'lbl', 'end');
+    document.getElementById('curve').appendChild(svg);
+  })();
+
+  // recall por campo
+  (function recall(){
+    const rows = [['TITLE',1],['NUMBER',1],['DATE',1],['DUE_DATE',1],['SELLER_NAME',.6,1],['BUYER',1],['SUB_TOTAL',1],['TOTAL',1]];
+    const host = document.getElementById('recall');
+    rows.forEach(([lb, v, hi]) => host.insertAdjacentHTML('beforeend',
+      `<span class="lb${hi ? ' hi' : ''}">${lb}</span><span class="tr"><span class="br${hi ? ' hi' : ''}" style="width:${v * 100}%" title="${lb}: recall ${v.toFixed(2)}"></span></span><span class="vl${hi ? ' hi' : ''}">${v.toFixed(2)}</span>`));
+  })();
+
+  // motores: dumbbell + tiempo
+  (function engines(){
+    const rows = [['PaddleOCR', 99.5, 93.5, 3620], ['RapidOCR', 97.25, 90.25, 280], ['Tesseract', 93.0, 87.25, 1148], ['EasyOCR', 78.0, 76.25, 172], ['Contornos', .83, .83, 5551, '120 campos']];
+    const host = document.getElementById('engines'), maxMs = 6000;
+    host.insertAdjacentHTML('beforeend', `<span class="hd">Motor</span><span class="hd">Campos exactos (%) · 0 — 100</span><span class="hd">Real · YOLO</span><span class="hd tm">Tiempo por factura (s)</span>`);
+    rows.forEach(([n, a, b, ms, note], i) => {
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      host.insertAdjacentHTML('beforeend',
+        `<div class="row-line"></div>
+         <span class="nm">${n}${note ? `<small>${note}</small>` : ''}</span>
+         <span class="tr" title="${n}: ${a} % con caja real · ${b} % con caja de YOLO">
+           <span class="ln" style="left:${lo}%;width:${hi - lo}%"></span>
+           <span class="dt" style="left:${a}%;background:var(--lilac-2)"></span>
+           <span class="dt" style="left:${b}%;background:var(--indigo)"></span>
+         </span>
+         <span class="vals"><b>${a.toFixed(1)}</b> · ${b.toFixed(1)}</span>
+         <span class="tm" style="display:flex;align-items:center;gap:calc(1*var(--u))" title="${n}: ${ms} ms por factura"><span class="tbar${i === 1 ? ' hi' : ''}" style="width:${ms / maxMs * 70}%"></span><span class="vals">${(ms / 1000).toFixed(ms < 1000 ? 2 : 1)} s</span></span>`);
+    });
+  })();
+
+  // mejoras: pendiente por motor (sistema completo)
+  (function slope(){
+    const X = ['línea base', '+ margen', '+ ampliar ×3', '+ formato'];
+    const S = [
+      {n: 'EasyOCR', c: 'var(--stone)', v: [76.25, 77, 77, 83.75]},
+      {n: 'RapidOCR', c: 'var(--lilac-2)', v: [90.25, 91, 62.5, 83]},
+      {n: 'Tesseract', c: 'var(--olive)', v: [87.25, 90.5, 93.75, 94.25]},
+      {n: 'PaddleOCR', c: 'var(--indigo)', v: [93.5, 94.5, 94.5, 94.5]},
+    ];
+    const W = 860, H = 430, m = {t: 18, r: 170, b: 40, l: 46}, y0 = 55, y1 = 100;
+    const x = i => m.l + 30 + i / (X.length - 1) * (W - m.l - m.r - 60), y = d => m.t + (1 - (d - y0) / (y1 - y0)) * (H - m.t - m.b);
+    const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Campos exactos por variante: PaddleOCR 93.5 a 94.5; Tesseract 87.3 a 94.3; RapidOCR 90.3, cae a 62.5 con la ampliación y termina en 83; EasyOCR 76.3 a 83.8'});
+    [60, 70, 80, 90, 100].forEach(t => { el('line', {x1: m.l, x2: W - m.r + 10, y1: y(t), y2: y(t), class: 'grid'}, svg); txt(svg, m.l - 10, y(t) + 4, t, 'tick', 'end'); });
+    X.forEach((l, i) => txt(svg, x(i), H - 12, l, 'tick', 'middle'));
+    S.forEach(s => {
+      el('path', {d: 'M' + s.v.map((d, i) => `${x(i)},${y(d)}`).join(' L'), fill: 'none', stroke: s.c, 'stroke-width': s.n === 'EasyOCR' ? 2 : 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, svg);
+      s.v.forEach((d, i) => { const c = el('circle', {cx: x(i), cy: y(d), r: 5, fill: s.c, stroke: 'var(--white)', 'stroke-width': 2}, svg); el('title', {}, c).textContent = `${s.n} · ${X[i]}: ${d} %`; });
+    });
+    // etiquetas finales con guías (Paddle y Tesseract terminan casi juntos)
+    const ends = [['PaddleOCR 94.5', 94.5, -16], ['Tesseract 94.25', 94.25, 14], ['EasyOCR 83.75', 83.75, -12], ['RapidOCR 83.0', 83, 14]];
+    ends.forEach(([s, d, dy]) => {
+      const ex = x(3), ey = y(d), lx = ex + 36, ly = ey + dy;
+      el('path', {d: `M${ex + 7},${ey} L${lx - 6},${ly - 4}`, stroke: 'var(--ink-3)', 'stroke-width': 1, fill: 'none'}, svg);
+      txt(svg, lx, ly, s, 'lbl');
+    });
+    // caída de RapidOCR
+    txt(svg, x(2) + 12, y(62.5) + 5, '62.5 · −28.5 pts', 'lbl2');
+    document.getElementById('slope').appendChild(svg);
+  })();
+
+  // factores (caja real): base -> final, escala 90-100
+  (function factors(){
+    const rows = [['Varias líneas', 'n = 30 · BUYER', 93.3, 96.7], ['Alto de letra 12–16 px', 'n = 300', 99.3, 99.7], ['Caja corta el texto', 'n = 237', 99.2, 99.6], ['Contraste medio', 'n = 133', 98.5, 99.2], ['Nitidez baja', 'n = 133', 98.5, 99.2], ['Texto largo', 'n = 134', 98.5, 99.3]];
+    const host = document.getElementById('factors'), p = d => (d - 90) / 10 * 100;
+    host.style.setProperty('--step', '20%');
+    rows.forEach(([n, sub, a, b]) => {
+      host.insertAdjacentHTML('beforeend',
+        `<div class="row-line"></div>
+         <span class="nm" style="font-size:calc(1.45*var(--u))">${n}<small>${sub}</small></span>
+         <span class="tr" style="height:calc(4.6*var(--u))" title="${n}: ${a} % → ${b} %">
+           <span class="ln" style="left:${p(a)}%;width:${p(b) - p(a)}%"></span>
+           <span class="dt" style="left:${p(a)}%;background:var(--stone)"></span>
+           <span class="dt" style="left:${p(b)}%;background:var(--night)"></span>
+         </span>
+         <span class="vals">${a.toFixed(1)} → <b>${b.toFixed(1)}</b></span>`);
+    });
+    host.insertAdjacentHTML('beforeend', `<div class="row-line"></div><span></span><div class="axis"><span>90</span><span>92</span><span>94</span><span>96</span><span>98</span><span>100 %</span></div><span></span>`);
+  })();
+
+  // waffle de fallos
+  (function waffle(){
+    const host = document.getElementById('waffle');
+    for (let i = 0; i < 400; i++) {
+      const c = document.createElement('i');
+      if (i < 20) { c.className = 'a'; c.title = 'A · YOLO no detectó el campo'; }
+      else if (i === 20) { c.className = 'b'; c.title = 'B · el recorte de YOLO incluyó una línea vecina'; }
+      else if (i === 21) { c.className = 'c'; c.title = 'C · el OCR confundió l con I'; }
+      host.appendChild(c);
+    }
+  })();
+
+  /* ---------- número de página ---------- */
+  const slides = [...document.querySelectorAll('.slide')], N = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const m = s.querySelector('.meta');
+    if (m) m.textContent = `${pad(i + 1)} / ${pad(N)}`;
+  });
+
+  /* ---------- navegación ---------- */
+  const body = document.body, count = document.getElementById('count'), progress = document.getElementById('progress'), notesText = document.getElementById('notesText');
+  let cur = 0, continuous = false;
+  const narrow = matchMedia('(max-width: 820px), (max-aspect-ratio: 4/5)');
+  function setMode(){
+    const flow = narrow.matches;
+    body.classList.toggle('flow', flow);
+    body.classList.toggle('present', !flow && !continuous);
+    document.getElementById('hud').classList.toggle('always', continuous && !flow);
+  }
+  function go(i, scroll){
+    cur = Math.max(0, Math.min(N - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    count.textContent = `${pad(cur + 1)} / ${pad(N)}`;
+    progress.style.width = (cur + 1) / N * 100 + '%';
+    const n = slides[cur].querySelector('.notes');
+    notesText.textContent = n ? n.textContent : '';
+    history.replaceState(null, '', '#' + (cur + 1));
+    if (scroll && !body.classList.contains('present')) slides[cur].scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+  const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  const toggleView = () => { continuous = !continuous; setMode(); go(cur, true); };
+  document.getElementById('prev').onclick = () => go(cur - 1, true);
+  document.getElementById('next').onclick = () => go(cur + 1, true);
+  document.getElementById('notesBtn').onclick = () => body.classList.toggle('show-notes');
+  document.getElementById('viewBtn').onclick = toggleView;
+  document.getElementById('fsBtn').onclick = fs;
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, present = body.classList.contains('present');
+    if (k === 'f' || k === 'F') return fs();
+    if (k === 'n' || k === 'N') return body.classList.toggle('show-notes');
+    if (k === 'v' || k === 'V') return toggleView();
+    if (!present) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(N - 1);
+  });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+  addEventListener('touchend', e => { if (tx === null || !body.classList.contains('present')) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  let idle = setTimeout(() => body.classList.add('idle'), 2500);
+  addEventListener('mousemove', () => { body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => body.classList.add('idle'), 2500); });
+  narrow.addEventListener('change', setMode);
+  setMode();
+  const h = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(h) ? h - 1 : 0, false);
+  if (Number.isFinite(h) && !body.classList.contains('present')) slides[cur].scrollIntoView({block: 'start'});
+})();
+</script>
+</body>
+</html>

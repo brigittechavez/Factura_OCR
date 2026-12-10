@@ -1,0 +1,52 @@
+{
+ "TITLE": [
+  "COMMERCIAL INVOICE",
+  "INVOICE",
+  "TAX INVOICE"
+ ],
+ "NUMBER": {
+  "etiquetas": [
+   "INVOICE #",
+   "INVOICE ID",
+   "Invoice number"
+  ],
+  "formatos": [
+   "9999-999",
+   "9Y9M9d-999",
+   "INV/99-99/999",
+   "INV99999999"
+  ]
+ },
+ "DATE": {
+  "etiquetas": [
+   "Date:",
+   "Invoice Date:"
+  ]
+ },
+ "DUE_DATE": {
+  "etiquetas": [
+   "Due Date :"
+  ]
+ },
+ "SUB_TOTAL": {
+  "etiquetas": [
+   "SUB_TOTAL :"
+  ],
+  "monedas": [
+   "$",
+   "EUR",
+   "USD"
+  ]
+ },
+ "TOTAL": {
+  "etiquetas": [
+   "BALANCE DUE :",
+   "TOTAL :"
+  ],
+  "monedas": [
+   "$",
+   "EUR",
+   "USD"
+  ]
+ }
+}

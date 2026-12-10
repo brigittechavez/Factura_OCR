@@ -1,0 +1,54 @@
+id,imagen,campo,real,leido,leido_caja_real,iou,pista,ficha,causa,comentario
+1627,Template10_Instance0,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_00.png,,
+1639,Template10_Instance20,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_01.png,,
+1645,Template10_Instance33,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_02.png,,
+1651,Template10_Instance40,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_03.png,,
+1657,Template10_Instance49,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_04.png,,
+1663,Template10_Instance57,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_05.png,,
+1669,Template10_Instance61,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_06.png,,
+1675,Template10_Instance79,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_07.png,,
+1633,Template10_Instance8,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_08.png,,
+1681,Template10_Instance85,SELLER_NAME,Mclean-Cochran,,Mclean-Cochran,0.0,A: YOLO no detecto el campo,fallo_09.png,,
+3882,Template23_Instance75,BUYER,"Bill to:Stephanie Lynch
+6417 Shaw Squares Apt. 201
+Mcguirehaven, MS 74684 US
+Tel:+(637)351-3129
+Email:kevinrichmond@example.net
+Site:https://www.rodriguez-knapp.com/","Email:smithjeffrey@example.net
+Bill to:Stephanie Lynch
+6417 Shaw Squares Apt. 201
+Mcguirehaven, MS 74684 US
+Tel:+(637)351-3129
+Email:kevinrichmond@example.net
+Site:https://www.rodriguez-knapp.com","Bill to:Stephanie Lynch
+6417 Shaw Squares Apt. 201
+Mcguirehaven, MS 74684 US
+Tel:+(637)351-3129
+Email:kevinrichmond@example.net
+Site:https://www.rodriguez-knapp.com",0.823,B: con la caja real si se lee -> problema del recorte de YOLO,fallo_10.png,,
+3894,Template23_Instance86,BUYER,"Bill to:Laura Marshall
+73405 Brady Green Suite 980
+Brownshire, DE 42413 US
+Tel:+(098)903-5803
+Email:lmcknight@example.org
+Site:http://haynes.com/","Bill to:Laura Marshall
+73405 Brady Green Suite 980
+Brownshire, DE 42413 US
+Tel:+(098)903-5803
+Email:Imcknight@example.org
+Site:http://haynes.com/","Bill to:Laura Marshall
+73405 Brady Green Suite 980
+Brownshire, DE 42413 US
+Tel:+(098)903-5803
+Email:Imcknight@example.org
+Site:http://haynes.com/",0.986,C: tampoco se lee con la caja real -> problema de imagen u OCR,fallo_11.png,,
+368,Template3_Instance20,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_12.png,,
+374,Template3_Instance23,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_13.png,,
+380,Template3_Instance27,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_14.png,,
+386,Template3_Instance31,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_15.png,,
+392,Template3_Instance36,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_16.png,,
+398,Template3_Instance48,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_17.png,,
+404,Template3_Instance52,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_18.png,,
+410,Template3_Instance56,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_19.png,,
+416,Template3_Instance61,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_20.png,,
+422,Template3_Instance73,SELLER_NAME,"Kirk, Murphy and Daniels",,"Kirk, Murphy and Daniels",0.0,A: YOLO no detecto el campo,fallo_21.png,,

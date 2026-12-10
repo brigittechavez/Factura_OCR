@@ -1,0 +1,17 @@
+# Detección de campos
+ultralytics
+torch
+
+# Datos e imágenes
+numpy
+pandas
+opencv-python
+matplotlib
+jupyter
+
+# Motores OCR comparados (Tesseract también requiere el programa instalado en el sistema)
+pytesseract
+easyocr
+rapidocr-onnxruntime
+paddlepaddle
+paddleocr

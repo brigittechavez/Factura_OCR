@@ -1,0 +1,32 @@
+factor,grupo,campos,acierto_base_pct,acierto_final_pct
+Alto de letra,<=12 px,50,100.0,100.0
+Alto de letra,12-16 px,300,99.3,99.7
+Alto de letra,>16 px,50,100.0,100.0
+Caja corta el texto,no,163,100.0,100.0
+Caja corta el texto,si,237,99.2,99.6
+Lineas,una,370,100.0,100.0
+Lineas,varias,30,93.3,96.7
+Contraste,bajo,133,100.0,100.0
+Contraste,medio,133,98.5,99.2
+Contraste,alto,134,100.0,100.0
+Nitidez,baja,133,98.5,99.2
+Nitidez,media,133,100.0,100.0
+Nitidez,alta,134,100.0,100.0
+Largo del texto,corto,133,100.0,100.0
+Largo del texto,medio,133,100.0,100.0
+Largo del texto,largo,134,98.5,99.3
+Campo,BUYER,30,93.3,96.7
+Campo,DATE,70,100.0,100.0
+Campo,DUE_DATE,40,100.0,100.0
+Campo,NUMBER,60,100.0,100.0
+Campo,SELLER_NAME,50,100.0,100.0
+Campo,SUB_TOTAL,40,100.0,100.0
+Campo,TITLE,50,100.0,100.0
+Campo,TOTAL,60,100.0,100.0
+Plantilla,3,60,100.0,100.0
+Plantilla,10,60,98.3,100.0
+Plantilla,11,60,100.0,100.0
+Plantilla,23,60,98.3,98.3
+Plantilla,30,40,100.0,100.0
+Plantilla,49,60,100.0,100.0
+Plantilla,50,60,100.0,100.0

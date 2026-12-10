@@ -1,0 +1,33 @@
+campo,plantillas,cajas,alto_px_mediana,lineas_max,ejemplo,usado
+LOGO,50,10000,90.0,1,,False
+DATE,49,9800,12.0,1,Invoice Date: 14-Apr-2022,True
+NUMBER,44,8800,12.0,1,INVOICE # INV/78-64/532,True
+SELLER_ADDRESS,41,8200,26.4,2,Address:5776 Whitney Meadow | West Adriennebu,False
+TOTAL,40,8000,12.0,1,TOTAL : 870.74 USD,True
+TITLE,37,7400,18.0,1,INVOICE,True
+SELLER_NAME,34,6800,12.0,1,"Berg, Ward and Wright",True
+SUB_TOTAL,34,6797,12.0,1,SUB_TOTAL : 885.25  USD,True
+BUYER,31,6200,84.0,6,Bill to:Kristopher Moran | 06179 Patel Causew,True
+DUE_DATE,29,5798,12.0,1,Due Date : 19-Mar-2002,True
+NOTE,26,5200,12.0,2,Thank you for choosing us!,False
+SELLER_EMAIL,22,4400,12.0,1,Email:amanda25@example.org,False
+TOTAL_WORDS,20,4000,26.4,2,Total in words:  eight hundred and sev- | ent,False
+TAX,19,3800,12.0,1,TAX:VAT (3.22%):  28.51 USD,False
+PAYMENT_DETAILS,13,2600,55.2,4,Bank Name           Central Bank of Californi,False
+CONDITIONS,12,2400,46.0,4,Terms and Conditions | will be charged if pay,False
+DISCOUNT,12,2400,12.0,1,DISCOUNT(2.1%): (-)  6.16,False
+SEND_TO,9,1800,90.2,7,SHIP_TO: | Michelle Caldwell | 2986 Christine,False
+BILL_TO,8,1600,90.2,7,BILL_TO: | Amber Tucker | 4431 Samantha Flat ,False
+GSTIN,7,1400,12.0,2,GSTIN 37LTOQASACEIZS,False
+PO_NUMBER,7,1400,11.0,1,PO Number :61,False
+SELLER_SITE,7,1400,12.0,1,www.WhiteandSons.org,False
+GSTIN_SELLER,5,1000,12.0,1,"GSTIN O4AROPO98743125,",False
+AMOUNT_DUE,4,799,15.0,1,DUE_AMOUNT : 563.36 USD,False
+GST(18%),3,600,12.0,1,GST(18%) : 101.71,False
+GSTIN_BUYER,3,600,12.0,1,GSTINO4ARCPD98743125,False
+GST(9%),2,400,12.0,1,GST(9%) : 20.47,False
+GST(1%),1,200,12.0,1,GST(1%) : 5.65,False
+GST(12%),1,200,12.0,1,GST(12%) : 67.81,False
+GST(20%),1,200,12.0,1,GST(20%) : 113.01,False
+GST(5%),1,200,12.0,1,GST(5%) : 28.25,False
+GST(7%),1,200,12.0,1,GST(7%) : 3.89,False

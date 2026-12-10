@@ -1,0 +1,15 @@
+escenario,motor,campos,encontrado_pct,exacto_pct,cer_promedio,caracteres_leidos,errores_motor,caracteres_reales,ms_por_factura
+imagen_completa,easyocr,400,82.25,,,496.04,0,23.22,558.742
+imagen_completa,paddleocr,400,99.75,,,496.31,0,23.22,15666.503
+imagen_completa,rapidocr,400,99.25,,,495.41,0,23.22,448.469
+imagen_completa,tesseract,400,83.5,,,479.75,0,23.22,448.974
+solo_ocr,contornos,120,0.833,0.833,0.323,24.633,0,26.192,5550.658
+solo_ocr,easyocr,400,78.0,78.0,0.011,23.505,0,23.22,171.576
+solo_ocr,paddleocr,400,99.5,99.5,0.0,23.22,0,23.22,3620.205
+solo_ocr,rapidocr,400,98.75,97.25,0.001,23.235,0,23.22,279.773
+solo_ocr,tesseract,400,93.0,93.0,0.01,23.462,0,23.22,1148.495
+yolo_ocr,contornos,120,0.833,0.833,0.336,23.85,0,26.192,5428.2
+yolo_ocr,easyocr,400,76.25,76.25,0.061,22.76,0,23.22,159.125
+yolo_ocr,paddleocr,400,93.5,93.5,0.051,22.418,0,23.22,3513.282
+yolo_ocr,rapidocr,400,93.5,90.25,0.053,22.492,0,23.22,273.7
+yolo_ocr,tesseract,400,88.0,87.25,0.061,22.71,0,23.22,1096.746

@@ -1,0 +1,381 @@
+﻿LIBRETO DE EXPOSICIÓN
+"Leer una factura sin leerla toda"
+Detección de campos con YOLOv8s + OCR sobre el dataset FATURA
+Curso: Procesamiento de Lenguaje Natural
+
+Duración: 16 a 17 minutos · 23 diapositivas
+
+==========================================================================================
+REPARTO
+==========================================================================================
+
+  Christian ....... diapos 01 a 04 ...... ≈ 2:30
+  Jhon ............ diapos 05 a 08 ...... ≈ 3:30
+  Brigitte ........ diapos 09 a 13 ...... ≈ 3:15
+  Nikole .......... diapos 14 a 18 ...... ≈ 3:20
+  Davis ........... diapos 19 a 23 ...... ≈ 3:00
+
+==========================================================================================
+CÓMO SE LEEN LAS SIGLAS
+==========================================================================================
+
+  mAP ........ "map" (precisión promedio)      mAP50 ...... "map cincuenta"
+  mAP50-95 ... "map cincuenta noventa y cinco"  IoU ........ "i-o-u"
+  OCR ........ "o-ce-erre"                      JSON ....... "yéison"
+  CER ........ "tasa de error por carácter"     F1 ......... "efe uno"
+  0.991 ...... "cero punto nueve nueve uno"
+
+Quien maneja la computadora avanza cada vez que empieza una nueva "DIAPO".
+
+
+##########################################################################################
+CHRISTIAN · DIAPOS 01 A 04
+##########################################################################################
+
+------------------------------------------------------------------------------------------
+DIAPO 01 · Carátula
+------------------------------------------------------------------------------------------
+Buenos días, profesor; buenos días a todos. Somos Christian, Jhon, Brigitte, Nikole y Davis,
+y hoy les vamos a contar cómo le enseñamos a una computadora a leer facturas... sin leerlas
+completas. Suena raro, pero esa es justamente la idea del proyecto.
+
+La factura que ven aquí nunca la había visto nuestro modelo, y esas cajas las dibujó él solo.
+
+------------------------------------------------------------------------------------------
+DIAPO 02 · Una factura es texto con estructura
+------------------------------------------------------------------------------------------
+Empecemos por el problema. Las empresas reciben montones de facturas como imagen, y alguien
+tiene que copiar a mano el número, la fecha, el vencimiento y el total. Es lento y es fácil
+equivocarse.
+
+Se podría usar OCR, que convierte una imagen en texto, pero por sí solo devuelve todo el texto
+de la página mezclado: lee el total, sí, pero no sabe que eso es el total. Y de toda una
+factura, al sistema contable solo le importan cuatro datos, los que ven resaltados.
+
+Por eso lo tratamos como un problema de extracción de información: YOLO ubica cada campo, el
+OCR lee solo ese pedacito y una regla de formato deja el dato limpio.
+
+------------------------------------------------------------------------------------------
+DIAPO 03 · Cuatro preguntas
+------------------------------------------------------------------------------------------
+Para ordenar el trabajo nos hicimos cuatro preguntas, las mismas que pedía la actividad.
+¿YOLO encuentra los campos en diseños que nunca vio? ¿Conviene pasarle el OCR a la factura
+completa o solo al recorte? ¿Qué mejoras ayudan de verdad? Y ¿dónde falla el sistema y cómo
+lo mitigamos?
+
+Todo lo medimos sobre 70 facturas y 400 campos de diseños que el modelo jamás vio. Pero
+primero hay que conocer los datos.
+
+------------------------------------------------------------------------------------------
+DIAPO 04 · FATURA: de dónde sale
+------------------------------------------------------------------------------------------
+Trabajamos con FATURA, un dataset público que está en Zenodo. Lo publicaron en 2023
+investigadores de un centro de investigación de Túnez, junto con un paper.
+
+Lo interesante es cómo lo armaron. Tomaron facturas reales y marcaron sus zonas para usarlas
+como plantillas; generaron un logo para cada una con un modelo de difusión, de esos que crean
+imágenes a partir de texto; y las rellenaron con datos inventados, cuidando que el total
+cuadre.
+
+El resultado son 10 000 facturas de 50 diseños, que parecen reales pero no exponen datos de
+nadie.
+
+Jhon nos muestra cómo es el dataset por dentro.
+
+
+##########################################################################################
+JHON · DIAPOS 05 A 08
+##########################################################################################
+
+------------------------------------------------------------------------------------------
+DIAPO 05 · Así es el dataset
+------------------------------------------------------------------------------------------
+Gracias, Christian. Vamos paso a paso, del zip hasta los campos.
+
+El zip pesa 690 megas y trae cada imagen dos veces, con fondo blanco y con fondo de color,
+además de las anotaciones en tres formatos. Usamos las de fondo blanco y el formato original,
+porque es el que guarda el texto de cada campo.
+
+Cada factura mide 595 por 841 píxeles, como la página de un PDF, y tiene su "ficha": un
+yéison que dice, para cada campo, dónde está y qué dice. Un detalle que nos costó encontrar:
+las coordenadas vienen como en un PDF, con el eje vertical al revés, y hubo que voltearlas
+antes de dárselas a YOLO.
+
+Por último, no todas las facturas tienen los mismos campos. El gráfico muestra en cuántos de
+los 50 diseños aparece cada uno; de las 24 clases elegimos las 8 que están en negro, campos de
+texto que aparecen en entrenamiento, validación y prueba.
+
+------------------------------------------------------------------------------------------
+DIAPO 06 · ¿Por qué FATURA?
+------------------------------------------------------------------------------------------
+¿Y por qué este dataset? Por cuatro razones. Primero, el texto viene anotado, así que podemos
+medir si el OCR leyó bien; en el laboratorio de los medidores eso no se podía. Segundo, las
+cajas ya vienen hechas: no tuvimos que dibujar ninguna a mano. Tercero, sus 50 diseños nos
+dejan probar con facturas nuevas, como pasa en la vida real. Y cuarto, es un reto de verdad:
+en el paper, su detector cae de casi 98 a 44 de map cuando ve plantillas nuevas.
+
+Con eso, pasamos a la parte experimental.
+
+------------------------------------------------------------------------------------------
+DIAPO 07 · Tres notebooks, un experimento
+------------------------------------------------------------------------------------------
+El trabajo vive en tres notebooks, uno por fila, y cada uno usa lo que produjo el anterior.
+
+El primero detecta: reducimos el dataset a 1 400 facturas, las separamos por diseño,
+convertimos las anotaciones al formato de YOLO y entrenamos el modelo. El segundo lee: con 70
+facturas de prueba, comparamos tres entradas para el OCR, que son la página completa, el
+recorte perfecto y el recorte de YOLO, en cinco motores distintos. Y el tercero mejora y
+analiza: prueba cuatro mejoras, decide cuándo desconfiar de una lectura, estudia los factores
+y los errores, y entrega un yéison por factura.
+
+Todo con una regla fija: nada se ajustó mirando la prueba.
+
+------------------------------------------------------------------------------------------
+DIAPO 08 · La arquitectura, en una línea
+------------------------------------------------------------------------------------------
+Y esta es la arquitectura, que se lee de izquierda a derecha. Entra la imagen de la factura y
+pasa por YOLOv8s, que tiene tres partes: el backbone, que extrae lo visual, como bordes,
+letras o tablas; el neck, que combina esa información a distintas escalas; y el head, que
+dice "aquí hay un TOTAL" y dibuja la caja.
+
+Luego recortamos cada caja, PaddleOCR lee el recorte y el postproceso lo corrige según el
+formato esperado. Si la lectura es confiable, va al yéison; si es dudosa, va a revisión
+humana. Y todo lo que el sistema aprende, lo aprende una sola vez y solo con datos de
+entrenamiento.
+
+Brigitte nos muestra cómo funciona con una factura real y qué tal le fue a YOLO.
+
+
+##########################################################################################
+BRIGITTE · DIAPOS 09 A 13
+##########################################################################################
+
+------------------------------------------------------------------------------------------
+DIAPO 09 · Primero ubicar, después leer
+------------------------------------------------------------------------------------------
+Gracias, Jhon. Así se ve con una factura real: YOLO dibuja las cajas, recortamos cada una, el
+OCR lee solo ese recorte, y lo que sale ya es el dato, no un párrafo. Al final queda un
+yéison limpio.
+
+Y un dato curioso: detectar es casi gratis, unos 3 milisegundos por imagen. Lo que cuesta es
+leer, unos 3 segundos por factura.
+
+------------------------------------------------------------------------------------------
+DIAPO 10 · Del laboratorio a la tarea
+------------------------------------------------------------------------------------------
+Antes de entrenar corregimos algo del laboratorio. Ese 0.995 tachado parecía casi perfecto,
+pero validamos con las mismas fotos del entrenamiento. Es como un examen con las preguntas del
+repaso: medía memoria, no aprendizaje.
+
+Esta vez separamos por plantilla. En la cuadrícula, cada cuadro es un diseño: en negro los 36
+para entrenar, en lila los 7 para validar y en verde los 7 para la prueba. Ningún diseño se
+repite, y los mismos campos cambian de lugar en cada uno: eso es lo que YOLO tiene que
+aprender.
+
+------------------------------------------------------------------------------------------
+DIAPO 11 · YOLO generaliza a plantillas nuevas
+------------------------------------------------------------------------------------------
+¿Funcionó? Sí. En diseños que nunca vio, YOLO logra un map cincuenta, que es la precisión
+promedio de las cajas, de 0.991; y en validación, 0.993. Casi lo mismo: no memorizó,
+aprendió. Para que se entienda, el map mide qué tan bien acierta dónde está cada campo, y 1
+sería perfecto.
+
+Pero fíjense en la barra negra: es el nombre del vendedor, el único campo que se queda corto.
+Solo lo encuentra 6 de cada 10 veces. Guarden ese nombre, porque va a volver.
+
+------------------------------------------------------------------------------------------
+DIAPO 12 · Capturas: la detección
+------------------------------------------------------------------------------------------
+Y para que no sea solo nuestra palabra, estas son capturas de la salida real de los
+notebooks: las cajas que dibujó YOLO sobre facturas de prueba, la tabla de métricas, con el
+0.991 en la última fila, y el conteo final: de 1 120 campos encontró 1 064, y los 56 que
+faltan son todos del nombre del vendedor.
+
+------------------------------------------------------------------------------------------
+DIAPO 13 · Encontrar no es extraer
+------------------------------------------------------------------------------------------
+Y aquí está, para nosotros, la idea más importante del proyecto: el mismo OCR y la misma
+factura, usados de dos formas.
+
+Si le pasamos la factura completa, el OCR encuentra el texto del campo en el 99.8 % de los
+casos. Suena genial, hasta que ven la salida: casi 500 caracteres por campo. El total está
+ahí, resaltado, pero ¿cómo sabe el sistema que esa línea es el total y no el impuesto?
+
+Con el recorte de YOLO, en cambio, el OCR devuelve exactamente el dato. Con el recorte
+perfecto acierta el 99.5 %, y con el de YOLO, el 93.5 %. Esos seis puntos son lo que se pierde
+en la detección. Encontrar el texto no es lo mismo que extraer el dato.
+
+Nikole nos cuenta qué motor de OCR lee mejor y cómo lo mejoramos.
+
+
+##########################################################################################
+NIKOLE · DIAPOS 14 A 18
+##########################################################################################
+
+------------------------------------------------------------------------------------------
+DIAPO 14 · Cinco motores, el mismo recorte
+------------------------------------------------------------------------------------------
+Gracias, Brigitte. Probamos cinco motores de OCR con los mismos recortes. Cada fila es un
+motor: el punto lila es con el recorte perfecto y el índigo, con el de YOLO.
+
+PaddleOCR es el más preciso, pero tarda unas 13 veces más que RapidOCR, que queda muy cerca.
+No hay un ganador absoluto: depende de si necesitas precisión o velocidad. Y el método de
+contornos casi no funciona: a 12 píxeles las letras en negrita se pegan, y termina leyendo
+cosas sin sentido.
+
+------------------------------------------------------------------------------------------
+DIAPO 15 · Cuatro mejoras, una sobre otra
+------------------------------------------------------------------------------------------
+Con eso propusimos cuatro mejoras que se van sumando. Un margen de 4 píxeles, porque las cajas
+cortaban letras en el borde. Ampliar la imagen tres veces y subir el contraste, porque el
+texto mide apenas 12 píxeles; aquí ven la misma fecha en los tres tamaños. Corregir según el
+formato esperado: si en una fecha va un cero y el OCR leyó una O, la cambiamos. Y una votación
+entre motores, donde gana el texto que más motores leen igual.
+
+------------------------------------------------------------------------------------------
+DIAPO 16 · Ninguna mejora es universal
+------------------------------------------------------------------------------------------
+¿Y qué pasó? La sorpresa fue que una misma mejora ayuda a unos motores y perjudica a otros.
+
+La línea verde, Tesseract, sube 7 puntos y casi alcanza a PaddleOCR, siendo casi tres veces
+más rápida. La línea lila, RapidOCR, se desploma al ampliar la imagen: pierde 28 puntos. Y la
+índigo, PaddleOCR, apenas sube un punto, porque ya estaba en el techo: no le falta leer mejor,
+le falta que YOLO le encuentre el campo.
+
+El sistema final quedó con PaddleOCR más el margen: 94.5 % de campos leídos exactos.
+
+------------------------------------------------------------------------------------------
+DIAPO 17 · ¿Qué afecta al reconocimiento?
+------------------------------------------------------------------------------------------
+Para ver qué afecta la lectura, separamos los campos en grupos; el punto gris es antes de la
+mejora y el negro, después. Lo que más cuesta son los campos de varias líneas, como los datos
+del comprador, que suben de 93 a casi 97 %. Y 6 de cada 10 cajas cortaban tinta en el borde,
+por eso el margen ayudó. El contraste y la nitidez casi no influyen, porque estas facturas son
+limpias.
+
+Pero lo que de verdad manda es la caja: si YOLO la ubica bien, se lee el 99.7 %; si no la
+encuentra, no hay nada que leer.
+
+------------------------------------------------------------------------------------------
+DIAPO 18 · 22 de 400 campos fallan
+------------------------------------------------------------------------------------------
+Revisamos uno por uno los errores del sistema final: 22 de 400 campos. Si ven aquí, la primera
+fila completa, en verde, son 20 errores del mismo tipo: YOLO no encontró el nombre del
+vendedor.
+
+De los otros dos, en uno la caja de YOLO se estiró y se coló una línea de más; en el otro, el
+OCR confundió una "ele" minúscula con una "i" mayúscula, que en esta letra son casi idénticas.
+Conclusión: el problema casi nunca es leer, es encontrar.
+
+Davis nos explica por qué justo ese campo y cómo lo mitigamos.
+
+
+##########################################################################################
+DAVIS · DIAPOS 19 A 23
+##########################################################################################
+
+------------------------------------------------------------------------------------------
+DIAPO 19 · Sin etiqueta, YOLO depende del lugar
+------------------------------------------------------------------------------------------
+Gracias, Nikole. ¿Por qué justo el nombre del vendedor? En la primera factura YOLO lo detecta,
+aunque con poca confianza; en las otras dos, el recuadro morado marca dónde estaba, y ahí no
+lo vio.
+
+La razón es sencilla. Los demás campos tienen una etiqueta que los anuncia, como "Invoice
+Date" o "TOTAL", y por eso se detectan al 100 %. El nombre del vendedor es solo un nombre:
+nada dice "soy el vendedor", así que YOLO se guía por dónde suele estar. Y en esta plantilla
+está junto al logo, un lugar que solo 2 de los 23 diseños de entrenamiento usaban. El modelo
+aprendió el lugar, no el concepto.
+
+------------------------------------------------------------------------------------------
+DIAPO 20 · Mejor dudar que aceptar un total mal leído
+------------------------------------------------------------------------------------------
+¿Cómo mitigamos los errores? Con una idea simple: es mejor decir "no estoy seguro" que aceptar
+un total mal leído.
+
+Si aceptamos todo, un 5.5 % de errores pasa sin que nadie se entere; es la parte verde de la
+primera barra. Si rechazamos las lecturas con poca confianza o con formato inválido, los
+errores silenciosos bajan a 0.5 %, y la parte lila, un 5 %, se va a revisión humana. Ese 5 %
+son justo los nombres que YOLO no encontró: el sistema sabe cuándo no sabe.
+
+Las demás soluciones ya las vimos y están medidas; la que falta es nuestra propuesta: entrenar
+con más diseños donde el nombre no tenga etiqueta.
+
+------------------------------------------------------------------------------------------
+DIAPO 21 · Capturas: el resultado final
+------------------------------------------------------------------------------------------
+Y así se ve el resultado final, directo del notebook: una factura de prueba con los cuatro
+datos que extrajo el sistema, la línea que lo resume todo, "70 de 70 facturas con todos sus
+datos correctos", el valor leído en cada factura y el resumen con los mismos números que les
+fuimos mostrando.
+
+------------------------------------------------------------------------------------------
+DIAPO 22 · Conclusiones
+------------------------------------------------------------------------------------------
+Volvamos a la pregunta del inicio: ¿se puede leer una factura sin leerla toda? Sí. En las 70
+facturas de prueba, el sistema sacó bien el número, la fecha, el vencimiento y el total de
+todas.
+
+Nos llevamos cinco ideas:
+- Detección: YOLO generaliza a diseños que nunca vio.
+- Recorte y OCR: recortar primero es lo que convierte el texto en dato.
+- Mejoras: ayudan, pero hay que medirlas motor por motor.
+- Factores: el cuello de botella es encontrar, no leer.
+- Mitigación: dudar a tiempo baja los errores silenciosos casi a cero.
+
+También tenemos límites claros: son facturas sintéticas y limpias, la prueba tiene solo 7
+diseños y la configuración final la elegimos viendo la prueba. El siguiente paso sería probar
+con facturas reales, escaneadas o fotografiadas.
+
+------------------------------------------------------------------------------------------
+DIAPO 23 · Gracias
+------------------------------------------------------------------------------------------
+Eso es todo de nuestra parte. Muchas gracias por su atención; quedamos atentos a sus preguntas.
+
+
+==========================================================================================
+ANEXO · POSIBLES PREGUNTAS
+==========================================================================================
+Responde quien expuso esa parte.
+
+P: ¿Qué significan map cincuenta y map cincuenta noventa y cinco?
+R: Miden qué tan bien coinciden las cajas del modelo con las reales. Map cincuenta cuenta como
+   acierto una caja que se superpone al menos un 50 % con la real; map cincuenta noventa y
+   cinco promedia exigencias más altas, hasta 95 %. 1 sería perfecto. (Brigitte)
+
+P: ¿Qué hacen el backbone, el neck y el head de YOLO?
+R: El backbone extrae rasgos visuales de la imagen; el neck los mezcla a varias escalas, para
+   ver letras pequeñas y bloques grandes; el head predice la clase y la caja de cada campo,
+   sin cajas de referencia predefinidas ("sin anclas"). (Jhon)
+
+P: ¿Por qué YOLOv8s?
+R: Viene preentrenado y es chico y rápido: 11 millones de parámetros. Con 1 008 facturas de
+   entrenamiento basta un modelo pequeño. En el laboratorio, YOLOv9m no aprendió con solo 5
+   imágenes. (Jhon)
+
+P: ¿Cuánto tardó entrenar?
+R: Unos 7 minutos y medio en una GPU A100 de Colab, 50 épocas. (Brigitte)
+
+P: ¿Su 0.991 le gana al paper?
+R: No se pueden comparar directo: ellos detectan 24 clases con otro modelo y otra partición;
+   nosotros, 8 clases con YOLOv8s. El dato del paper lo usamos para mostrar que probar con
+   plantillas nuevas es lo difícil. (Jhon)
+
+P: ¿Cómo evitaron hacer trampa con la prueba?
+R: Partimos por plantilla, los formatos se aprendieron solo de entrenamiento, y el margen y la
+   escala se fijaron antes de ver la prueba. (Jhon)
+
+P: Si el OCR de la factura completa encuentra el 99.8 %, ¿por qué no basta?
+R: Porque encuentra el texto pero no lo ubica: habría que buscar el total entre unos 500
+   caracteres. El recorte entrega directamente el dato. (Brigitte)
+
+P: ¿Qué es la tasa de error por carácter (CER)?
+R: La proporción de caracteres mal leídos. 0 es perfecto; 0.05 sería 5 de cada 100. (Nikole)
+
+P: ¿Por qué no usaron una lista blanca de caracteres?
+R: Porque cada campo trae su etiqueta, como "Invoice Date:". Una lista blanca de números la
+   borraría. La corrección por formato cumple ese papel sin borrar nada. (Nikole)
+
+P: ¿Funcionaría con facturas reales?
+R: No directamente: FATURA no tiene fotos, sombras ni arrugas. Habría que reentrenar o agregar
+   ejemplos con esos efectos. Es nuestro siguiente paso. (Davis)
